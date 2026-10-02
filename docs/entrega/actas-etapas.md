@@ -53,7 +53,7 @@ _____________________________________________________________________________
 | LA COOPERATIVA | EL CONTRATISTA |
 |---|---|
 | RICARDO VARÓN PENAGOS, Representante Legal | SEBASTIÁN SANDOVAL |
-| C.C. [cédula retirada] | C.C. ____________________ |
+| C.C. [cédula retirada] | C.C. [cédula retirada] |
 | Firma: ______________________ | Firma: ______________________ |
 
 ---
@@ -93,7 +93,7 @@ _____________________________________________________________________________
 | LA COOPERATIVA | EL CONTRATISTA |
 |---|---|
 | RICARDO VARÓN PENAGOS, Representante Legal | SEBASTIÁN SANDOVAL |
-| C.C. [cédula retirada] | C.C. ____________________ |
+| C.C. [cédula retirada] | C.C. [cédula retirada] |
 | Firma: ______________________ | Firma: ______________________ |
 
 ---
