@@ -39,6 +39,7 @@ type PanelAsesorProps = {
 };
 
 const RUTA_SIMULADOR = "/asesor/demo";
+const RUTA_PDF_CLIENTES = "/asesor/clientes/pdf";
 
 /**
  * Panel del asesor (piezas 2c y 3l): pestañas «Mis clientes» (lista + búsqueda por cédula)
@@ -87,6 +88,15 @@ export function PanelAsesor({ nombre, filas, comisiones, metricas, premios = nul
                 Demo
               </Link>
             </div>
+
+            {/* PDF con los datos principales de mis clientes (lo genera el servidor solo con mis clientes). */}
+            <a
+              href={RUTA_PDF_CLIENTES}
+              download
+              className="inline-flex h-11.5 items-center justify-center gap-2 self-start rounded-full bg-ga-verde px-5 text-15 font-semibold text-white no-underline transition-colors hover:bg-ga-verde-oscuro"
+            >
+              Descargar PDF de mis clientes
+            </a>
 
             <BuscarClientePorCedula accion={buscar} />
             {buscarGeneral ? <BuscarAsociadoGeneral accion={buscarGeneral} /> : null}
