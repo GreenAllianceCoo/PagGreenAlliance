@@ -11,14 +11,14 @@ select plan(10);
 -- Un asociado ya registrado (cédula 3200000001, correo personal y nómina).
 insert into auth.users (id, email, raw_app_meta_data, raw_user_meta_data) values
   ('32000000-0000-4000-a000-00000000000a', 'registrado@prueba.test', '{"cedula":"3200000001","grado":"PT"}', '{"nombre_completo":"Ana Registrada"}');
-update public.perfiles set correo_institucional = 'ana.registrada@policia.gov.co'
+update public.perfiles set correo_institucional = 'ana.registrada@correo.policia.gov.co'
 where id = '32000000-0000-4000-a000-00000000000a';
 
 -- Una solicitud ya en «contactado».
 insert into public.solicitudes_afiliacion (nombres, apellidos, cedula, grado, institucion, celular, nequi, email,
   correo_institucional, foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at, estado)
 values ('Beto', 'Contactado', '3200000002', 'PT', 'policia', '3003200002', '3003200002', 'beto@prueba.test',
-  'beto.c@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now(), 'contactado');
+  'beto.c@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now(), 'contactado');
 
 -- Una rechazada (no bloquea un nuevo intento).
 insert into public.solicitudes_afiliacion (nombres, apellidos, cedula, grado, institucion, celular, nequi, email,
@@ -42,14 +42,14 @@ select throws_ok($$ select pg_temp.nueva('3200000010', 'registrado@prueba.test')
   '23505', 'Solicitud de afiliación repetida', 'correo personal de una cuenta existente: rechazado');
 select throws_ok($$ select pg_temp.nueva('3200000011', 'beto@prueba.test') $$,
   '23505', 'Solicitud de afiliación repetida', 'correo personal de otra solicitud abierta: rechazado');
-select throws_ok($$ select pg_temp.nueva('3200000012', 'otro3@prueba.test', 'ana.registrada@policia.gov.co') $$,
+select throws_ok($$ select pg_temp.nueva('3200000012', 'otro3@prueba.test', 'ana.registrada@correo.policia.gov.co') $$,
   '23505', 'Solicitud de afiliación repetida', 'correo institucional de un asociado: rechazado');
-select throws_ok($$ select pg_temp.nueva('3200000013', 'otro4@prueba.test', 'beto.c@policia.gov.co') $$,
+select throws_ok($$ select pg_temp.nueva('3200000013', 'otro4@prueba.test', 'beto.c@correo.policia.gov.co') $$,
   '23505', 'Solicitud de afiliación repetida', 'correo institucional de otra solicitud abierta: rechazado');
 
 select lives_ok($$ select pg_temp.nueva('3200000003', 'caro@prueba.test') $$,
   'una persona rechazada puede volver a solicitar');
-select lives_ok($$ select pg_temp.nueva('3200000020', 'nueva@prueba.test', 'nueva@policia.gov.co') $$,
+select lives_ok($$ select pg_temp.nueva('3200000020', 'nueva@prueba.test', 'nueva@correo.policia.gov.co') $$,
   'una persona nueva puede solicitar');
 select throws_ok($$ select pg_temp.nueva('3200000020', 'nueva2@prueba.test') $$,
   '23505', null, 'la misma cédula no puede enviar dos veces');

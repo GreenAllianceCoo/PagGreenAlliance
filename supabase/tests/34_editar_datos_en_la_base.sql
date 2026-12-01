@@ -31,17 +31,17 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub":"34000000-0000-4000-a000-0000000000ad","role":"authenticated"}';
 
 select is(
-  pg_temp.editar('34000000-0000-4000-a000-00000000000a', 'Ana Maria Editable', 'ana@policia.gov.co', 'Bancolombia', 'ahorros', '123456'),
+  pg_temp.editar('34000000-0000-4000-a000-00000000000a', 'Ana Maria Editable', 'ana@correo.policia.gov.co', 'Bancolombia', 'ahorros', '123456'),
   array['nombre', 'celular', 'correo_institucional', 'nomina'],
   'la RPC cambia los datos y devuelve las columnas cambiadas'
 );
 select is((select count(*)::int from public.historial_cambio_datos_perfil where perfil_id = '34000000-0000-4000-a000-00000000000a'), 1,
   'el cambio queda en el historial');
-select throws_ok($$ select pg_temp.editar('34000000-0000-4000-a000-00000000000a', 'Ana Maria Editable', 'ana@policia.gov.co', 'Bancolombia', 'ahorros', '123456') $$,
+select throws_ok($$ select pg_temp.editar('34000000-0000-4000-a000-00000000000a', 'Ana Maria Editable', 'ana@correo.policia.gov.co', 'Bancolombia', 'ahorros', '123456') $$,
   'P0001', 'No hay cambios para guardar', 'sin cambios no se guarda nada');
 select throws_ok($$ select pg_temp.editar('34000000-0000-4000-a000-00000000000a', 'Ana', 'ana@gmail.com') $$,
   'P0001', 'El correo institucional no es del dominio de su institución', 'el correo debe ser del dominio de su institución');
-select throws_ok($$ select pg_temp.editar('34000000-0000-4000-a000-00000000000c', 'Caro', 'caro@policia.gov.co') $$,
+select throws_ok($$ select pg_temp.editar('34000000-0000-4000-a000-00000000000c', 'Caro', 'caro@correo.policia.gov.co') $$,
   'P0001', 'El asociado no tiene institución registrada: no se puede guardar un correo institucional',
   'sin institución no se acepta correo institucional');
 select throws_ok($$ select pg_temp.editar('34000000-0000-4000-a000-0000000000ad', 'Yo Mismo') $$,

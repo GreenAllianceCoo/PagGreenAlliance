@@ -5,7 +5,7 @@ import { editarDatosAsociado, type EstadoEditarDatosAsociado } from "@/app/admin
 import { Modal } from "@/components/ui/Modal";
 import { NOMBRE_TIPO_CUENTA } from "@/lib/afiliacion/entidades";
 import type { DatosEditablesAsociado } from "@/lib/admin/asociados";
-import { DOMINIOS_INSTITUCIONALES } from "@/lib/validaciones/dominiosInstitucionales";
+import { CampoCorreoInstitucional } from "@/components/ui/CampoCorreoInstitucional";
 import { Button } from "@/components/ui/Button";
 import { CampoModal, CamposCuentaNomina, CLASE_CAMPO_MODAL, entidadInicial } from "./CamposModal";
 
@@ -137,8 +137,6 @@ function FormularioDatos({
     formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"], [data-error-general]')?.focus();
   }, [estado]);
 
-  const dominios = datos.institucion ? DOMINIOS_INSTITUCIONALES[datos.institucion].map((d) => `@${d}`).join(" o ") : null;
-
   return (
     <Modal abierto={!estado.mensaje} onCerrar={onCerrar} tituloId={tituloId} variante="centrado">
       {/* Se envía con onSubmit (sin `action`): React 19 reinicia el <form> después de una Server
@@ -181,17 +179,21 @@ function FormularioDatos({
         <CampoModal
           id={`${tituloId}-correo`}
           etiqueta="Correo institucional"
-          ayuda={dominios ? `Debe terminar en ${dominios}. Vacío = sin correo institucional.` : undefined}
+          ayuda={
+            datos.institucion
+              ? "Escribe solo lo de antes de la @: el dominio es fijo según su institución. Vacío = sin correo institucional."
+              : "El asociado no tiene institución registrada: no se puede poner correo institucional."
+          }
           error={errores.correoInstitucional}
         >
           {(p) => (
-            <input
+            <CampoCorreoInstitucional
               {...p}
-              {...campo("correoInstitucional")}
-              type="email"
-              maxLength={254}
-              autoComplete="off"
-              className={CLASE_CAMPO_MODAL}
+              name="correoInstitucional"
+              institucion={datos.institucion ?? ""}
+              valor={valores.correoInstitucional}
+              onCambio={(correo) => setValores((v) => ({ ...v, correoInstitucional: correo }))}
+              variante="modal"
             />
           )}
         </CampoModal>
