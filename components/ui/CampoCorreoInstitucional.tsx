@@ -103,8 +103,8 @@ export function CampoCorreoInstitucional({
           // El dominio no se puede editar: es texto, no un campo.
           title="El dominio es fijo según tu institución"
           className={cx(
-            "flex shrink-0 select-none items-center gap-1.5 border-l border-ga-linea bg-ga-fondo-suave px-3 font-semibold text-ga-texto-2",
-            variante === "publico" ? "text-15 sm:text-16" : "text-14 bg-white/60",
+            "flex shrink-0 select-none items-center gap-1.5 border-l border-ga-linea bg-ga-fondo-suave px-2.5 font-semibold sm:px-3 text-ga-texto-2",
+            variante === "publico" ? "text-14 sm:text-16" : "text-14 bg-white/60",
           )}
         >
           <IconoCandado tamano={14} className="shrink-0 text-ga-texto-3" />

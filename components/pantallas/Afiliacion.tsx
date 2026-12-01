@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState, type ChangeEvent } from "react";
 import { Button } from "@/components/ui/Button";
@@ -7,7 +8,7 @@ import { CampoCorreoInstitucional } from "@/components/ui/CampoCorreoInstitucion
 import { Checkbox } from "@/components/ui/Checkbox";
 import { cx } from "@/components/ui/cx";
 import { Field } from "@/components/ui/Field";
-import { IconoInfo, IconoVolver } from "@/components/ui/Iconos";
+import { IconoCandado, IconoInfo, IconoVolver } from "@/components/ui/Iconos";
 import { Input } from "@/components/ui/Input";
 import { ListaNumerada } from "@/components/ui/ListaNumerada";
 import { Logo } from "@/components/ui/Logo";
@@ -114,9 +115,10 @@ export function Afiliacion({
 
   return (
     <div className="min-h-dvh bg-white lg:bg-ga-fondo-suave">
-      {/* Celular: la maqueta usa 52 px arriba para simular la barra de estado del teléfono;
-          en el navegador se deja en 24 px (mismo margen lateral), como en /ingresar. */}
-      <header className="flex items-center justify-between gap-3 border-b border-ga-linea px-6 pb-5 pt-6 lg:h-19 lg:bg-white lg:px-14 lg:py-0">
+      {/* Rediseño (dic-2026), con el mismo lenguaje del ingreso: barra blanca con el logo a
+          color, panel verde con mancha orgánica y el formulario en una tarjeta blanca por
+          secciones sobre fondo suave, con el sello como marca de agua. */}
+      <header className="relative z-10 flex items-center justify-between gap-3 border-b border-ga-linea bg-white px-6 pb-5 pt-6 lg:h-19 lg:px-14 lg:py-0">
         <Link href="/" aria-label="Ir al inicio" className="block h-11 w-logo min-w-0 shrink">
           <Logo tone="dark" />
         </Link>
@@ -132,19 +134,33 @@ export function Afiliacion({
         </Link>
       </header>
 
-      <main className="flex flex-col lg:flex-row lg:items-start lg:gap-12 lg:px-14 lg:py-12">
-        <aside className="flex flex-col gap-4.5 px-6 pt-6 md:mx-auto md:w-full md:max-w-2xl lg:mx-0 lg:w-aside-afiliacion lg:max-w-none lg:shrink-0 lg:gap-5 lg:p-0">
-          <div className="flex flex-col gap-2 lg:gap-5">
-            <h1 className="m-0 font-display text-28 font-semibold leading-115 text-ga-navy lg:text-40 lg:leading-110 lg:tracking-titular">
+      <main className="relative flex flex-col lg:flex-row lg:items-start lg:gap-10 lg:overflow-hidden lg:px-14 lg:py-12 xl:gap-12">
+        {/* Sello de la cooperativa como marca de agua (igual que en /ingresar). */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-16 -right-16 hidden h-[300px] w-[300px] rotate-12 items-center justify-center rounded-full border-4 border-dashed border-ga-verde opacity-[0.07] lg:flex"
+        >
+          <Image src="/logos/vector/green-alliance-isotipo.svg" alt="" width={160} height={160} />
+        </span>
+
+        <aside className="relative flex flex-col gap-4.5 overflow-hidden bg-ga-verde px-6 pb-7 pt-6 text-white md:px-[max(1.5rem,calc((100%-42rem)/2))] lg:w-aside-afiliacion lg:shrink-0 lg:gap-6 lg:rounded-24 lg:p-9">
+          {/* Mancha orgánica decorativa (pieza 3b), primero en el DOM para quedar debajo. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-[70px] -right-[50px] h-[170px] w-[190px] bg-ga-verde-oscuro lg:-bottom-20 lg:-right-15 lg:h-[240px] lg:w-[260px]"
+            style={{ borderRadius: "52% 48% 44% 56% / 55% 45% 55% 45%" }}
+          />
+          <div className="relative flex flex-col gap-2 lg:gap-3.5">
+            <h1 className="m-0 text-balance font-display text-32 font-semibold leading-110 lg:text-40 lg:leading-108 lg:tracking-titular">
               Quiero afiliarme
             </h1>
-            <p className="m-0 text-15 leading-150 text-ga-texto-2 lg:text-17 lg:leading-155">
+            <p className="m-0 text-16 leading-145 text-ga-verde-claro lg:text-17 lg:leading-155">
               Déjanos tus datos y el equipo de la cooperativa te contactará para completar tu
               afiliación.
             </p>
           </div>
-          <div className="flex items-start gap-2.5 rounded-12 bg-ga-fondo-suave p-3.5 text-14 leading-150 text-ga-texto-2 lg:rounded-14 lg:bg-white lg:p-4 lg:text-15">
-            <IconoInfo tamano={20} className="mt-px shrink-0 text-ga-verde lg:mt-0.5" />
+          <div className="relative flex items-start gap-2.5 rounded-14 bg-ga-blanco-translucido p-3.5 text-14 leading-150 text-white lg:p-4 lg:text-15">
+            <IconoInfo tamano={20} className="mt-px shrink-0 text-ga-verde-claro lg:mt-0.5" />
             <span className="flex flex-col gap-1.5">
               <span>
                 Esto no crea tu cuenta todavía. Cuando tu afiliación quede activa, podrás ingresar con tu cédula.
@@ -155,13 +171,18 @@ export function Afiliacion({
             </span>
           </div>
           <ListaNumerada
-            className="hidden lg:flex"
+            tono="claro"
+            className="relative hidden lg:flex"
             items={[
               "Envías este formulario.",
               "El equipo te contacta por WhatsApp o correo.",
               "Ya activo, ingresas con tu cédula.",
             ]}
           />
+          <p className="relative m-0 hidden items-center gap-2 text-13 text-ga-verde-claro lg:flex">
+            <IconoCandado tamano={16} className="shrink-0" />
+            <span>Tus datos están protegidos por la cooperativa.</span>
+          </p>
         </aside>
 
         {/* F-01: a 1024–1279 px el formulario queda en 1 columna (2 columnas solo desde
@@ -170,8 +191,9 @@ export function Afiliacion({
         <form
           action={accion}
           noValidate
-          className="grid grid-cols-1 gap-4.5 px-6 pb-6 pt-4.5 md:mx-auto md:w-full md:max-w-2xl lg:mx-0 lg:max-w-none lg:grow lg:rounded-20 lg:bg-white lg:p-9 xl:grid-cols-2 xl:gap-x-6 xl:gap-y-5"
+          className="relative grid grid-cols-1 gap-4.5 px-6 pb-6 pt-6 md:mx-auto md:w-full md:max-w-2xl lg:mx-0 lg:max-w-none lg:grow lg:rounded-24 lg:border lg:border-ga-linea lg:bg-white lg:p-10 xl:grid-cols-2 xl:gap-x-6 xl:gap-y-5"
         >
+          <TituloSeccion numero={1} primero>Tus datos</TituloSeccion>
           <Field id="af-nombres" label="Nombres" error={errores.nombres}>
             {(control) => (
               <Input
@@ -208,6 +230,7 @@ export function Afiliacion({
             )}
           </Field>
 
+          <TituloSeccion numero={2}>Tu institución</TituloSeccion>
           {/* Institución → Grado (pieza 3j): el grado depende de la institución. */}
           <Field id="af-institucion" label="Institución" error={errores.institucion}>
             {(control) => (
@@ -259,8 +282,9 @@ export function Afiliacion({
             )}
           </Field>
 
+          <TituloSeccion numero={3}>Contacto y nómina</TituloSeccion>
           {/* Cuenta de nómina en cascada (pieza 3j): entidad → tipo → número. Billetera: sin tipo. */}
-          <fieldset className="m-0 flex min-w-0 flex-col gap-3 rounded-16 border-0 bg-ga-fondo-suave p-3.5 xl:col-span-2 xl:p-4.5">
+          <fieldset className="m-0 flex min-w-0 flex-col gap-3 rounded-16 border border-ga-linea bg-ga-fondo-suave p-3.5 xl:col-span-2 xl:p-4.5">
             <legend className="float-left mb-3 w-full p-0 text-15 font-semibold text-ga-navy">
               Cuenta de nómina
             </legend>
@@ -444,6 +468,7 @@ export function Afiliacion({
             )}
           </Field>
 
+          <TituloSeccion numero={4}>Fotos y autorización</TituloSeccion>
           <div className="flex flex-col gap-4.5 xl:col-span-2">
             <p className="m-0 text-15 font-semibold text-ga-navy">Fotos de tu documento</p>
             <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-3">
@@ -531,5 +556,25 @@ export function Afiliacion({
         </form>
       </main>
     </div>
+  );
+}
+
+/** Encabezado de sección del formulario: número en círculo verde claro + título. */
+function TituloSeccion({ numero, primero = false, children }: { numero: number; primero?: boolean; children: string }) {
+  return (
+    <h2
+      className={cx(
+        "m-0 flex items-center gap-2.5 font-display text-18 font-semibold text-ga-navy xl:col-span-2 lg:text-20",
+        !primero && "mt-2 border-t border-ga-linea pt-5",
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ga-verde-claro font-sans text-14 font-bold text-ga-verde"
+      >
+        {numero}
+      </span>
+      {children}
+    </h2>
   );
 }
