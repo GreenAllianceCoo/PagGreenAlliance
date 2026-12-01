@@ -1,6 +1,6 @@
 {
   "parametros": {
-    "actualizado": "2026-10-23",
+    "actualizado": "2026-12-01",
     "bloques_por_semana": 10,
     "nota_bloque": "1 bloque = 1 punto de peso ≈ media jornada de trabajo. Se puede cambiar en la hoja Resumen."
   },
@@ -1726,6 +1726,19 @@
       "origen": "Agregado",
       "agente": "ga-revisor-seguridad",
       "nota": "18-oct: revisión de seguridad hecha (RS-A1, M1 a M4, B2 y B3 atendidos o aceptados; npm audit 0) y QA e2e en verde (395, spec r-cambios-18oct). Quedan 4.23 y 4.25 (migración 20261018100000) y 2.17 (celular real). 23-oct: 2.17 Hecho (celular real). Falta la revisión de seguridad y QA de lo nuevo (4.26 y 4.27, migraciones 20261022000000 y 20261023000000)."
+    },
+    {
+      "id": "4.28",
+      "fase": 4,
+      "actividad": "Asesor de cada asociado en /admin/asociados y ficha, «Ver sus clientes» (/admin/asesores/[id]) y PDF de clientes sobre la plantilla de la cooperativa (admin y «Mis clientes» del asesor)",
+      "peso": 3,
+      "depende": [
+        "4.7"
+      ],
+      "estado": "En curso",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "01-dic: pedido de Sebas. Lista y buscador por asesor, ficha con enlace al asesor, página de clientes por asesor (asignados y afiliaciones en trámite) y PDF (lib/plantillaPdf.ts: logo grande arriba a la izquierda, marca de agua central en cada página, pie Ley 1581 y numeración; A4 horizontal). PDF del admin con celular y último crédito; PDF del asesor sin celular ni correo y con cédula enmascarada, vía resumen_clientes_asesor(). Sin migración. Unitarias 995/995, tsc y eslint ok. Falta probar con sesión real de admin y de asesor tras el despliegue."
     }
   ],
   "pendientes": [
@@ -3323,6 +3336,17 @@
       "estado": "Pendiente",
       "gantt": "6.44",
       "nota": "23-oct: migraciones aplicadas y verificadas con migration list --linked; queda solo pgTAP."
+    },
+    {
+      "id": "P-146",
+      "categoria": "Configuración",
+      "area": "Despliegue",
+      "tarea": "Probar con sesión real de admin y de asesor el PDF de clientes y «Ver sus clientes» después del despliegue",
+      "responsable": "Sebas",
+      "prioridad": "Media",
+      "estado": "Pendiente",
+      "gantt": "4.28",
+      "nota": "01-dic: código listo en la rama asesor-clientes-pdf; sin migración."
     }
   ],
   "bitacora": [
@@ -4235,6 +4259,13 @@
       "tareas": "6.43 (P-144)",
       "cambio": "PR #13 develop → main fusionado y desplegado en Vercel",
       "detalle": "Sebas fusionó el PR #13; Vercel desplegó a producción (commit 10b8b8a, estado READY). La corrección de solicitudes de afiliación y el aviso por cambio de datos ya están en producción. Siguen pendientes pgTAP 35 y 36 (6.44, P-145) y la revisión de seguridad y QA (6.42) hasta que haya virtualización."
+    },
+    {
+      "fecha": "2026-12-01",
+      "agente": "sesión principal",
+      "tareas": "4.28 (P-146)",
+      "cambio": "Asesor por asociado, clientes por asesor y PDF de clientes con plantilla de la cooperativa",
+      "detalle": "Actividad nueva 4.28 En curso (peso 3): /admin/asociados muestra y busca por asesor, /admin/asesores/[id] lista sus clientes y descarga PDF; el asesor descarga el PDF de sus clientes (sin celular ni correo, cédula enmascarada). Plantilla PDF con logo grande y marca de agua central. Permisos en el servidor (admin activo; asesor por resumen_clientes_asesor). Sin migración; unitarias 995/995, tsc y eslint ok. Nuevo P-146: probar con sesiones reales tras el despliegue."
     }
   ]
 }
