@@ -90,7 +90,7 @@ function formulario(cambios: Record<string, string> = {}) {
     nomina_tipo: "",
     nomina_numero: "3001234567",
     celular: "3001234567",
-    correo_institucional: "laura.gomez@policia.gov.co",
+    correo_institucional: "laura.gomez@correo.policia.gov.co",
     email: PERSONAL,
     asesor_id: "",
     mensaje: "",
@@ -133,7 +133,7 @@ describe("enviarAfiliacion · envío exitoso", () => {
       cedula: CEDULA,
       grado: "PT",
       email: PERSONAL,
-      correo_institucional: "laura.gomez@policia.gov.co",
+      correo_institucional: "laura.gomez@correo.policia.gov.co",
       nomina_entidad: "Nequi",
       nomina_tipo: "deposito_electronico",
       nomina_numero: "3001234567",
@@ -184,7 +184,7 @@ describe("enviarAfiliacion · cuando el envío no sigue", () => {
   });
 
   it("errores de validación: devuelve errores por campo, conserva lo escrito y descarta las fotos", async () => {
-    const r = await enviarAfiliacion({}, formulario({ email: "laura.gomez@policia.gov.co" }));
+    const r = await enviarAfiliacion({}, formulario({ email: "laura.gomez@correo.policia.gov.co" }));
     expect(r.errores?.email).toBe("Tu correo personal debe ser distinto del institucional.");
     expect(r.valores?.cedula).toBe(CEDULA);
     expect(r.valores).not.toHaveProperty("fotos_ticket");

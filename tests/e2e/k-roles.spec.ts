@@ -330,7 +330,7 @@ test("asociado entra a /cuenta y ve el botón del sorteo", async ({ page }) => {
   expect(r?.status()).toBe(200);
 });
 
-test("afiliación nueva v3: correo personal de cualquier dominio, institucional @policia.gov.co y 3 fotos", async ({
+test("afiliación nueva v3: correo personal de cualquier dominio, institucional @correo.policia.gov.co y 3 fotos", async ({
   page,
 }) => {
   await limpiarLimites();
@@ -338,7 +338,7 @@ test("afiliación nueva v3: correo personal de cualquier dominio, institucional 
   await page.goto("/afiliacion");
   await llenarAfiliacion(page, {
     ...datosValidos(cedula),
-    correoInstitucional: `laura.${cedula}@policia.gov.co`,
+    correoInstitucional: `laura.${cedula}@correo.policia.gov.co`,
     email: `laura.gomez.${cedula}@gmail.com`,
     acepto: true,
   });
@@ -351,7 +351,7 @@ test("afiliación nueva v3: correo personal de cualquier dominio, institucional 
   expect(cuerpo).toEqual([
     {
       email: `laura.gomez.${cedula}@gmail.com`,
-      correo_institucional: `laura.${cedula}@policia.gov.co`,
+      correo_institucional: `laura.${cedula}@correo.policia.gov.co`,
       nomina_entidad: "Bancolombia",
       nomina_tipo: "ahorros",
       nomina_numero: "12345678901",

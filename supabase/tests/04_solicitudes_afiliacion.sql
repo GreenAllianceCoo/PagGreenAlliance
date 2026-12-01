@@ -27,7 +27,7 @@ insert into public.solicitudes_afiliacion (
   foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
 ) values (
   'Pedro', 'Pérez', '1234567001', 'PT', 'policia', '3001234567', '3001234567',
-  'pedro.perez@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+  'pedro.perez@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
 );
 
 -- ------------------------------------------------------------
@@ -48,7 +48,7 @@ select throws_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Ana', 'Ruiz', '1122334455', 'PT', 'policia', '3109876543', '3109876543',
-       'ana.ruiz@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'ana.ruiz@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   '42501', null,
   'anon no puede insertar directo en solicitudes de afiliación'
@@ -71,7 +71,7 @@ select throws_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Ana', 'Ruiz', '1122334455', 'PT', 'policia', '3109876543', '3109876543',
-       'ana.ruiz@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'ana.ruiz@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   '42501', null,
   'un asociado no puede insertar directo en solicitudes de afiliación'
@@ -127,7 +127,7 @@ insert into public.solicitudes_afiliacion (
   foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
 ) values (
   'Luis', 'Gómez', '1111111111', 'SI', 'policia', '3111111111', '3111111111',
-  'luis.gomez@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+  'luis.gomez@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
 );
 
 select throws_ok(
@@ -136,7 +136,7 @@ select throws_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Luis', 'Gómez', '1111111111', 'SI', 'policia', '3111111111', '3111111111',
-       'luis.gomez@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'luis.gomez@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   '23505', null,
   'no se permiten dos solicitudes pendientes con la misma cédula'
@@ -149,7 +149,7 @@ select throws_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Cédula', 'Corta', '12345', 'PT', 'policia', '3000000005', '3000000005',
-       'c5@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'c5@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   '23514', null,
   'rechaza cédula de 5 dígitos'
@@ -160,7 +160,7 @@ select lives_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Cédula', 'Seis', '123456', 'PT', 'policia', '3000000006', '3000000006',
-       'c6@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'c6@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   'acepta cédula de 6 dígitos'
 );
@@ -170,7 +170,7 @@ select lives_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Cédula', 'Diez', '2222222222', 'PT', 'policia', '3000000007', '3000000007',
-       'c10@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'c10@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   'acepta cédula de 10 dígitos'
 );
@@ -180,7 +180,7 @@ select throws_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Cédula', 'Larga', '12345670011', 'PT', 'policia', '3000000008', '3000000008',
-       'c11@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'c11@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   '23514', null,
   'rechaza cédula de 11 dígitos'
@@ -191,7 +191,7 @@ select throws_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Cédula', 'Puntos', '1.234.567', 'PT', 'policia', '3000000009', '3000000009',
-       'cp@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'cp@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   '23514', null,
   'rechaza cédula con puntos sin normalizar'
@@ -204,7 +204,7 @@ select throws_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Celular', 'Fijo', '2000000010', 'PT', 'policia', '2001234567', '3000000010',
-       'cf@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'cf@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   '23514', null,
   'rechaza celular que no empieza por 3'
@@ -215,7 +215,7 @@ select throws_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Celular', 'Corto', '2000000011', 'PT', 'policia', '300123456', '3000000011',
-       'cc@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'cc@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   '23514', null,
   'rechaza celular de 9 dígitos'
@@ -252,7 +252,7 @@ select lives_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Mensaje', 'Quinientos', '2000000014', 'PT', 'policia', '3000000014', '3000000014',
-       'm500@policia.gov.co', repeat('x', 500), 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'm500@correo.policia.gov.co', repeat('x', 500), 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   'acepta mensaje de 500 caracteres'
 );
@@ -262,7 +262,7 @@ select throws_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Mensaje', 'QuinientosUno', '2000000015', 'PT', 'policia', '3000000015', '3000000015',
-       'm501@policia.gov.co', repeat('x', 501), 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'm501@correo.policia.gov.co', repeat('x', 501), 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   '23514', null,
   'rechaza mensaje de 501 caracteres'
@@ -275,7 +275,7 @@ select throws_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Sin', 'Autorizar', '2000000016', 'PT', 'policia', '3000000016', '3000000016',
-       'sa@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', null
+       'sa@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', null
      ) $$,
   '23502', null,
   'rechaza la solicitud sin autorización de tratamiento de datos'
@@ -288,7 +288,7 @@ select throws_ok(
        foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
      ) values (
        'Grado', 'Malo', '2000000017', 'XX', 'policia', '3000000017', '3000000017',
-       'gm@policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
+       'gm@correo.policia.gov.co', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now()
      ) $$,
   '22P02', null,
   'rechaza un grado que no existe'

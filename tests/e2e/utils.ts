@@ -421,7 +421,7 @@ export function datosValidos(cedula = cedulaUnica()): DatosFormulario {
     nominaNumero: "12345678901",
     nequi: "3009998877",
     celular: "3104567890",
-    correoInstitucional: `laura.qa.${cedula}@policia.gov.co`,
+    correoInstitucional: `laura.qa.${cedula}@correo.policia.gov.co`,
     email: `laura.qa.${cedula}@gmail.com`,
     asesor: "",
     mensaje: "Prueba automática de QA.",

@@ -5,7 +5,7 @@ import { editarAfiliacion, type EstadoEditarAfiliacion } from "@/app/admin/afili
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { gradosDeInstitucion, gradoTrasCambiarInstitucion, type GradoCatalogo } from "@/lib/gradosCatalogo";
-import { DOMINIOS_INSTITUCIONALES } from "@/lib/validaciones/dominiosInstitucionales";
+import { CampoCorreoInstitucional } from "@/components/ui/CampoCorreoInstitucional";
 import { esInstitucion, INSTITUCIONES, NOMBRE_INSTITUCION } from "@/lib/validaciones/instituciones";
 import { CampoModal, CamposCuentaNomina, CLASE_CAMPO_MODAL, entidadInicial, type PropsControl } from "./CamposModal";
 
@@ -129,7 +129,6 @@ function Formulario({
   const errores = estado.errores ?? {};
   const institucion = esInstitucion(valores.institucion) ? valores.institucion : "";
   const opcionesGrado = gradosDeInstitucion(grados, institucion);
-  const dominios = institucion ? DOMINIOS_INSTITUCIONALES[institucion].map((d) => `@${d}`).join(" o ") : null;
 
   useEffect(() => {
     if (estado.mensaje) onGuardado(estado.mensaje);
@@ -224,12 +223,23 @@ function Formulario({
           { type: "email", maxLength: 254 },
           "Es el correo de ingreso: ahí le llega el código para entrar.",
         )}
-        {texto(
-          "correo_institucional",
-          "Correo institucional",
-          { type: "email", maxLength: 254 },
-          dominios ? `Debe terminar en ${dominios}.` : undefined,
-        )}
+        <CampoModal
+          id={`${tituloId}-correo_institucional`}
+          etiqueta="Correo institucional"
+          ayuda="Escribe solo lo de antes de la @: el dominio es fijo según la institución."
+          error={errores.correo_institucional}
+        >
+          {(p) => (
+            <CampoCorreoInstitucional
+              {...p}
+              name="correo_institucional"
+              institucion={institucion}
+              valor={valores.correo_institucional}
+              onCambio={(correo) => setValores((v) => ({ ...v, correo_institucional: correo }))}
+              variante="modal"
+            />
+          )}
+        </CampoModal>
 
         <CamposCuentaNomina idBase={tituloId} control={control} errores={errores} opcionVacia="Elige la entidad" />
 

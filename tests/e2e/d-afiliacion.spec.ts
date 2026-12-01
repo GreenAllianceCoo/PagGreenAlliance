@@ -498,54 +498,36 @@ test.describe("D3 · Reglas de validación por campo", () => {
   }
 });
 
-test.describe("D4 · Correos v3: institucional con dominio de la institución (§12.3) y personal de cualquier dominio", () => {
+test.describe("D4 · Correos v3: institucional con dominio FIJO según la institución y personal de cualquier dominio", () => {
+  test("El dominio queda bloqueado a la derecha y cambia con la institución", async ({ page }) => {
+    await page.goto("/afiliacion");
+    const casilla = page.locator("#af-correo-inst");
+    const oculto = page.locator('input[type="hidden"][name="correo_institucional"]');
+    await expect(casilla).toBeDisabled();
+    await page.locator("#af-institucion").selectOption("policia");
+    await expect(casilla).toBeEnabled();
+    // Si pegan el correo completo, la casilla se queda solo con lo de antes de la @.
+    await casilla.fill("Agente.QA@gmail.com");
+    await expect(casilla).toHaveValue("agente.qa");
+    await expect(page.getByText("@correo.policia.gov.co", { exact: true })).toBeVisible();
+    await expect(oculto).toHaveValue("agente.qa@correo.policia.gov.co");
+    await page.locator("#af-institucion").selectOption("ejercito");
+    await expect(page.getByText("@ejercito.mil.co", { exact: true })).toBeVisible();
+    await expect(oculto).toHaveValue("agente.qa@ejercito.mil.co");
+  });
+
   const casos = [
     {
-      nombre: "Policía + institucional @policia.gov.co",
+      nombre: "Policía + usuario con espacios internos (se limpian)",
       institucion: "policia" as const,
-      inst: "agente.qa@policia.gov.co",
+      inst: "agente qa",
       campo: "correoInstitucional" as const,
       valido: true,
     },
     {
-      nombre: "Policía + institucional @correo.policia.gov.co",
-      institucion: "policia" as const,
-      inst: "agente.qa@correo.policia.gov.co",
-      campo: "correoInstitucional" as const,
-      valido: true,
-    },
-    {
-      nombre: "Policía + institucional @gmail.com",
-      institucion: "policia" as const,
-      inst: "agente.qa@gmail.com",
-      campo: "correoInstitucional" as const,
-      valido: false,
-    },
-    {
-      nombre: "Policía + institucional del Ejército",
-      institucion: "policia" as const,
-      inst: "agente.qa@ejercito.mil.co",
-      campo: "correoInstitucional" as const,
-      valido: false,
-    },
-    {
-      nombre: "Ejército + institucional @buzonejercito.mil.co",
+      nombre: "Ejército + usuario que empieza con punto",
       institucion: "ejercito" as const,
-      inst: "soldado.qa@buzonejercito.mil.co",
-      campo: "correoInstitucional" as const,
-      valido: true,
-    },
-    {
-      nombre: "Ejército + institucional @ejercito.mil.co",
-      institucion: "ejercito" as const,
-      inst: "soldado.qa@ejercito.mil.co",
-      campo: "correoInstitucional" as const,
-      valido: true,
-    },
-    {
-      nombre: "Ejército + institucional @policia.gov.co",
-      institucion: "ejercito" as const,
-      inst: "soldado.qa@policia.gov.co",
+      inst: ".soldado",
       campo: "correoInstitucional" as const,
       valido: false,
     },
@@ -589,7 +571,7 @@ test.describe("D4 · Correos v3: institucional con dominio de la institución (�
         if (caso.campo === "correoInstitucional") {
           await expect(page.locator(ERROR.correoInstitucional)).toContainText(
             caso.institucion === "policia"
-              ? "@policia.gov.co"
+              ? "@correo.policia.gov.co"
               : "@ejercito.mil.co",
           );
         }
@@ -664,7 +646,7 @@ test.describe("D5 · Autorización de datos", () => {
     await expect(page.locator("#af-cel")).toHaveValue(d.celular);
     await expect(page.locator("#af-email")).toHaveValue(d.email);
     await expect(page.locator("#af-correo-inst")).toHaveValue(
-      d.correoInstitucional,
+      d.correoInstitucional.split("@")[0],
     );
     expect(await filasPorCedula(d.cedula)).toHaveLength(0);
   });

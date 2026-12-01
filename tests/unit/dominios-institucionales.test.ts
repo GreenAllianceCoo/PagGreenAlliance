@@ -1,21 +1,42 @@
 import { describe, expect, it } from "vitest";
-import { correoInstitucionalValido } from "@/lib/validaciones/dominiosInstitucionales";
+import {
+  armarCorreoInstitucional,
+  correoInstitucionalValido,
+  limpiarParteLocal,
+  parteLocalDe,
+} from "@/lib/validaciones/dominiosInstitucionales";
 import { esquemaCambiarEstadoAsociado, esquemaMarcarDesembolso, esquemaRealizarSorteo } from "@/lib/validaciones/admin";
 
 describe("correo institucional por institución (§12.3)", () => {
   it.each([
-    ["a@policia.gov.co", "policia", true],
+    ["a@correo.policia.gov.co", "policia", true],
     ["A@CORREO.Policia.gov.co", "policia", true],
-    ["a@buzonejercito.mil.co", "ejercito", true],
     ["a@ejercito.mil.co", "ejercito", true],
+    ["a@policia.gov.co", "policia", false],
+    ["a@buzonejercito.mil.co", "ejercito", false],
+    [".a@ejercito.mil.co", "ejercito", false],
+    ["a b@ejercito.mil.co", "ejercito", false],
     ["a@ejercito.mil.co", "policia", false],
-    ["a@policia.gov.co", "ejercito", false],
+    ["a@correo.policia.gov.co", "ejercito", false],
     ["a@otro.policia.gov.co", "policia", false],
     ["a@mindefensa.gov.co", "ejercito", false],
     ["sin-arroba", "policia", false],
     ["@policia.gov.co", "policia", false],
   ] as const)("%s en %s → %s", (correo, inst, esperado) => {
     expect(correoInstitucionalValido(correo, inst)).toBe(esperado);
+  });
+});
+
+describe("dominio fijo: casilla de la izquierda + dominio bloqueado", () => {
+  it("arma el correo con el dominio de la institución", () => {
+    expect(armarCorreoInstitucional("Juan.Perez", "policia")).toBe("juan.perez@correo.policia.gov.co");
+    expect(armarCorreoInstitucional("juan", "ejercito")).toBe("juan@ejercito.mil.co");
+    expect(armarCorreoInstitucional("", "ejercito")).toBe("");
+  });
+  it("si pegan el correo completo se queda con lo de antes de la @", () => {
+    expect(limpiarParteLocal(" juan perez@gmail.com")).toBe("juanperez");
+    expect(parteLocalDe("ana@ejercito.mil.co")).toBe("ana");
+    expect(parteLocalDe(null)).toBe("");
   });
 });
 
