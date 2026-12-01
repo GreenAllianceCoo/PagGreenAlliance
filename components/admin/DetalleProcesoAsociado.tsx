@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { actualizarProcesoEjecutivo, type EstadoActualizarProceso } from "@/app/admin/asociados/actions";
 import type { DetalleProcesoAsociado as Detalle } from "@/lib/admin/asociados";
@@ -41,6 +42,21 @@ export function DetalleProcesoAsociado({
         <span className="hidden font-display text-24 font-semibold leading-115 lg:inline">{asociado.nombre}</span>
         <span className="text-14 text-admin-texto-2">
           C.C. {asociado.cedula} · {asociado.grado ?? "Sin grado"} · {asociado.institucion ?? "—"}
+        </span>
+        <span className="text-14 text-admin-texto-2">
+          Asesor:{" "}
+          {asociado.asesorNombre ? (
+            // Solo el admin abre la ficha del asesor (/admin/asesores es solo-admin).
+            !soloProceso && asociado.asesorId ? (
+              <Link href={`/admin/asesores/${asociado.asesorId}`} className="font-semibold text-admin-texto underline-offset-2 hover:underline">
+                {asociado.asesorNombre}
+              </Link>
+            ) : (
+              <span className="font-semibold text-admin-texto">{asociado.asesorNombre}</span>
+            )
+          ) : (
+            <span className="text-admin-texto-3">Sin asesor</span>
+          )}
         </span>
       </div>
       <form action={despachar} noValidate className="flex flex-col gap-4">
