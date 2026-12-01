@@ -1,5 +1,6 @@
 -- ============================================================
 -- 2026-12-01 — Dominio FIJO del correo institucional (pedido de Sebas).
+-- APLICADA en producción el 2026-12-01 (autorizada por Sebas).
 --
 -- En el registro y en las ediciones del admin el dominio queda bloqueado
 -- según la institución; la base acepta solo ese dominio:
