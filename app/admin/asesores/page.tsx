@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { FormularioAsesor } from "@/components/admin/FormularioAsesor";
 import { GestionEquipo } from "@/components/admin/GestionEquipo";
@@ -77,7 +78,10 @@ export default async function AsesoresPage() {
                   </span>
                   <span className="text-14 text-admin-texto-2">
                     {a.clientes} {a.clientes === 1 ? "cliente" : "clientes"} · {a.afiliaciones}{" "}
-                    {a.afiliaciones === 1 ? "afiliación referida" : "afiliaciones referidas"}
+                    {a.afiliaciones === 1 ? "afiliación referida" : "afiliaciones referidas"} ·{" "}
+                    <Link href={`/admin/asesores/${a.id}`} className="font-semibold text-admin-verde underline-offset-2 hover:underline">
+                      Ver sus clientes
+                    </Link>
                   </span>
                   {(() => {
                     const p = premios.get(a.id);

@@ -26,6 +26,9 @@ export type FilaAsociadoAdmin = {
   /** «Operando» o «Sin iniciar». */
   estadoProcesoTexto: string;
   fechaInicioEmbargo: string | null;
+  /** Asesor que lo trajo o al que está asignado (null = sin asesor). */
+  asesorId: string | null;
+  asesorNombre: string | null;
 };
 
 /** Lista de asociados (rol asociado) con el estado de su proceso. */
@@ -34,7 +37,7 @@ export async function listarAsociadosConProceso(
 ): Promise<{ filas: FilaAsociadoAdmin[]; error: boolean }> {
   const { data: perfiles, error } = await supabase
     .from("perfiles")
-    .select("id, nombre_completo, cedula, grado, institucion, activo")
+    .select("id, nombre_completo, cedula, grado, institucion, activo, asesor_id")
     .eq("rol", "asociado")
     .is("eliminado_at", null) // los eliminados (anonimizados) no salen en la lista
     .order("nombre_completo");
@@ -47,6 +50,11 @@ export async function listarAsociadosConProceso(
     ? await supabase.from("procesos_ejecutivos").select("asociado_id, estado, fecha_inicio_embargo").in("asociado_id", ids)
     : { data: [] };
   const porId = new Map((procesos ?? []).map((p) => [p.asociado_id as string, p]));
+  const asesorIds = [...new Set((perfiles ?? []).map((p) => p.asesor_id as string | null).filter(Boolean))] as string[];
+  const { data: asesores } = asesorIds.length
+    ? await supabase.from("perfiles").select("id, nombre_completo").in("id", asesorIds)
+    : { data: [] };
+  const nombreAsesor = new Map((asesores ?? []).map((a) => [a.id as string, a.nombre_completo as string]));
 
   return {
     error: false,
@@ -63,6 +71,8 @@ export async function listarAsociadosConProceso(
         estadoProceso: estado,
         estadoProcesoTexto: estado ? ETIQUETA_ESTADO_PROCESO[estado] : "Sin iniciar",
         fechaInicioEmbargo: (proceso?.fecha_inicio_embargo as string | null) ?? null,
+        asesorId: (p.asesor_id as string | null) ?? null,
+        asesorNombre: p.asesor_id ? (nombreAsesor.get(p.asesor_id as string) ?? null) : null,
       };
     }),
   };
@@ -88,6 +98,8 @@ export type DetalleProcesoAsociado = {
     institucion: string | null;
     /** Asesor del asociado (RS-01: si es el admin en sesión, no puede cambiar el proceso). */
     asesorId: string | null;
+    /** Nombre del asesor (null = sin asesor). */
+    asesorNombre: string | null;
     /** §12.6: false = dado de baja. */
     activo: boolean;
     /** Rol del perfil: solo los asociados se eliminan desde la ficha. */
@@ -127,6 +139,10 @@ export async function cargarDetalleProceso(
   ]);
   if (!perfil) return null;
 
+  const { data: asesorPerfil } = perfil.asesor_id
+    ? await supabase.from("perfiles").select("nombre_completo").eq("id", perfil.asesor_id as string).maybeSingle()
+    : { data: null };
+
   // §13.2: ¿la última está rechazada y sin habilitar? (el historial solo lo lee el admin)
   const ultima = ultimas?.[0] as { id: string; estado: string } | undefined;
   let puedeHabilitarCredito = false;
@@ -156,6 +172,7 @@ export async function cargarDetalleProceso(
       grado: (perfil.grado as string | null) ?? null,
       institucion: nombreInstitucion(perfil.institucion),
       asesorId: (perfil.asesor_id as string | null) ?? null,
+      asesorNombre: (asesorPerfil?.nombre_completo as string | null | undefined) ?? null,
       activo: perfil.activo !== false,
       rol: String(perfil.rol),
       eliminado: Boolean(perfil.eliminado_at),

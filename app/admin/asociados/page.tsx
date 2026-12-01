@@ -16,7 +16,9 @@ export default async function AsociadosPage({ searchParams }: { searchParams: Pr
   const texto = q.trim().toLowerCase();
   const digitos = texto.replace(/\D/g, "");
   const visibles = texto
-    ? filas.filter((f) => f.nombre.toLowerCase().includes(texto) || (digitos !== "" && f.cedula.includes(digitos)))
+    ? filas.filter((f) => f.nombre.toLowerCase().includes(texto) ||
+          (f.asesorNombre ?? "").toLowerCase().includes(texto) ||
+          (digitos !== "" && f.cedula.includes(digitos)))
     : filas;
 
   return (
@@ -24,14 +26,14 @@ export default async function AsociadosPage({ searchParams }: { searchParams: Pr
       <h1 className="m-0 font-display text-30 font-semibold tracking-titular lg:text-34">Asociados</h1>
       <form role="search" className="flex">
         <label htmlFor="buscar-asociado" className="sr-only">
-          Buscar por nombre o cédula
+          Buscar por nombre, cédula o asesor
         </label>
         <input
           id="buscar-asociado"
           name="q"
           type="search"
           defaultValue={q}
-          placeholder="Buscar por nombre o cédula"
+          placeholder="Buscar por nombre, cédula o asesor"
           className="h-11.5 w-full rounded-full bg-admin-superficie px-4.5 text-16 text-admin-texto shadow-[inset_0_0_0_1px_var(--ga-admin-borde)] outline-none placeholder:text-admin-texto-3 focus-visible:shadow-[inset_0_0_0_1.5px_var(--ga-admin-verde)] lg:w-80"
         />
       </form>
@@ -62,6 +64,9 @@ export default async function AsociadosPage({ searchParams }: { searchParams: Pr
                   <span className="text-15 font-semibold text-white">{f.nombre}</span>
                   <span className="text-13 text-admin-texto-3">
                     {enmascararCedula(f.cedula)} · {f.grado ?? "Sin grado"}
+                  </span>
+                  <span className="text-13 text-admin-texto-2">
+                    Asesor: {f.asesorNombre ?? <span className="text-admin-texto-3">Sin asesor</span>}
                   </span>
                 </span>
                 <span className="flex flex-wrap items-center gap-2">
