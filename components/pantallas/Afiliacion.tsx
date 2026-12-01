@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type ChangeEvent } from "react";
 import { Button } from "@/components/ui/Button";
+import { CampoCorreoInstitucional } from "@/components/ui/CampoCorreoInstitucional";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { cx } from "@/components/ui/cx";
 import { Field } from "@/components/ui/Field";
@@ -402,15 +403,18 @@ export function Afiliacion({
             )}
           </Field>
 
-          <Field id="af-correo-inst" label="Correo institucional" error={errores.correo_institucional}>
+          <Field
+            id="af-correo-inst"
+            label="Correo institucional"
+            error={errores.correo_institucional}
+            ayuda={institucion ? "Escribe solo lo de antes de la @: el dominio va según tu institución." : "Primero elige tu institución."}
+          >
             {(control) => (
-              <Input
+              <CampoCorreoInstitucional
                 {...control}
                 name="correo_institucional"
-                type="email"
-                autoComplete="off"
-                placeholder="nombre@correo.com"
-                defaultValue={valores.correo_institucional}
+                institucion={institucion}
+                valorInicial={valores.correo_institucional}
               />
             )}
           </Field>

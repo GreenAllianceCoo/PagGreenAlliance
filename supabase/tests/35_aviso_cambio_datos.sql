@@ -26,7 +26,7 @@ select is((select count(*)::int from public.avisos_asociados where destinatario_
 
 -- Nómina y correo institucional: un aviso personal que nombra ambos.
 select lives_ok($$ select public.admin_editar_datos_asociado('35000000-0000-4000-a000-00000000000a', 'Ana Avisada', '3001112233',
-                     'ana@policia.gov.co', 'Bancolombia', 'ahorros', '123456') $$,
+                     'ana@correo.policia.gov.co', 'Bancolombia', 'ahorros', '123456') $$,
   'cambiar correo institucional y nómina funciona');
 select is((select count(*)::int from public.avisos_asociados where destinatario_id = '35000000-0000-4000-a000-00000000000a'), 1,
   'se crea un aviso personal');

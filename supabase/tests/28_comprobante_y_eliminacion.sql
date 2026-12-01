@@ -27,7 +27,7 @@ update public.perfiles set atiende_asociados = true where id = '28000000-0000-40
 
 -- Datos personales de A
 update public.perfiles
-   set telefono = '3001112233', correo_institucional = 'a.real@policia.gov.co',
+   set telefono = '3001112233', correo_institucional = 'a.real@correo.policia.gov.co',
        nomina_entidad = 'Bancolombia', nomina_tipo = 'ahorros', nomina_numero = '12345678901',
        avisar_apertura_sorteo = true
  where id = '28000000-0000-4000-a000-00000000000a';

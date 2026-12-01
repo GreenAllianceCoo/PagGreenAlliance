@@ -37,14 +37,14 @@ describe("crearEsquemaEditarDatosAsociado", () => {
   });
 
   it("el correo institucional debe ser del dominio de su institución", () => {
-    expect(policia.safeParse({ ...BASE, correoInstitucional: "Ana@Policia.gov.co" }).data?.correoInstitucional).toBe(
-      "ana@policia.gov.co",
+    expect(policia.safeParse({ ...BASE, correoInstitucional: "Ana@Correo.Policia.gov.co" }).data?.correoInstitucional).toBe(
+      "ana@correo.policia.gov.co",
     );
     const malo = policia.safeParse({ ...BASE, correoInstitucional: "ana@gmail.com" });
     expect(malo.error?.issues[0].path).toEqual(["correoInstitucional"]);
     expect(malo.error?.issues[0].message).toContain("Usa el correo institucional de la Policía");
     const ejercito = crearEsquemaEditarDatosAsociado("ejercito");
-    expect(ejercito.safeParse({ ...BASE, correoInstitucional: "ana@policia.gov.co" }).success).toBe(false);
+    expect(ejercito.safeParse({ ...BASE, correoInstitucional: "ana@correo.policia.gov.co" }).success).toBe(false);
   });
 
   it("cuenta de banco: exige tipo y número de 6 a 20 dígitos", () => {
