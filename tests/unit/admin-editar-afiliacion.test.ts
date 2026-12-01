@@ -21,7 +21,7 @@ const BASE = {
   nequi: "300 111 2233",
   celular: "+57 300 111 2233",
   email: "Ana@Gmail.com",
-  correo_institucional: "ana.ruiz@policia.gov.co",
+  correo_institucional: "ana.ruiz@correo.policia.gov.co",
   nomina_entidad: "Bancolombia",
   nomina_entidad_otra: "",
   nomina_tipo: "ahorros",
@@ -40,14 +40,14 @@ describe("crearEsquemaEditarAfiliacion", () => {
   });
 
   it("el grado debe corresponder a la institución", () => {
-    const r = esquema.safeParse({ ...BASE, institucion: "ejercito", correo_institucional: "ana@buzonejercito.mil.co" });
+    const r = esquema.safeParse({ ...BASE, institucion: "ejercito", correo_institucional: "ana@ejercito.mil.co" });
     expect(r.error?.issues.map((i) => i.path[0])).toContain("grado_id");
-    expect(esquema.safeParse({ ...BASE, institucion: "ejercito", grado_id: "SLP", correo_institucional: "ana@buzonejercito.mil.co" }).success).toBe(true);
+    expect(esquema.safeParse({ ...BASE, institucion: "ejercito", grado_id: "SLP", correo_institucional: "ana@ejercito.mil.co" }).success).toBe(true);
   });
 
   it("el correo institucional debe ser del dominio de la institución y distinto del personal", () => {
     expect(esquema.safeParse({ ...BASE, correo_institucional: "ana@gmail.com" }).error?.issues[0].path).toEqual(["correo_institucional"]);
-    const iguales = esquema.safeParse({ ...BASE, email: "ana.ruiz@policia.gov.co" });
+    const iguales = esquema.safeParse({ ...BASE, email: "ana.ruiz@correo.policia.gov.co" });
     expect(iguales.error?.issues.map((i) => i.path[0])).toContain("email");
   });
 

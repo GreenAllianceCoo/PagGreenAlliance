@@ -31,19 +31,19 @@ $f$;
 -- ------------------------------------------------------------
 -- Afiliación: cuenta de nómina y dos correos
 -- ------------------------------------------------------------
-select lives_ok($$ select pg_temp.afiliar('1500000101', 'personal@correo.test', 'inst@policia.gov.co', 'Bancolombia', 'ahorros', '123456') $$,
+select lives_ok($$ select pg_temp.afiliar('1500000101', 'personal@correo.test', 'inst@correo.policia.gov.co', 'Bancolombia', 'ahorros', '123456') $$,
   'acepta cuenta de ahorros de 6 dígitos y dos correos distintos');
-select lives_ok($$ select pg_temp.afiliar('1500000102', 'p2@correo.test', 'i2@policia.gov.co', 'Nequi', 'deposito_electronico', '3101234567') $$,
+select lives_ok($$ select pg_temp.afiliar('1500000102', 'p2@correo.test', 'i2@correo.policia.gov.co', 'Nequi', 'deposito_electronico', '3101234567') $$,
   'acepta billetera (depósito electrónico) con el celular');
-select throws_ok($$ select pg_temp.afiliar('1500000103', 'p3@correo.test', 'i3@policia.gov.co', 'Nequi', 'deposito_electronico', '1234567') $$,
+select throws_ok($$ select pg_temp.afiliar('1500000103', 'p3@correo.test', 'i3@correo.policia.gov.co', 'Nequi', 'deposito_electronico', '1234567') $$,
   '23514', null, 'depósito electrónico exige un celular (3 + 9 dígitos)');
-select throws_ok($$ select pg_temp.afiliar('1500000104', 'p4@correo.test', 'i4@policia.gov.co', 'Davivienda', 'corriente', '12345') $$,
+select throws_ok($$ select pg_temp.afiliar('1500000104', 'p4@correo.test', 'i4@correo.policia.gov.co', 'Davivienda', 'corriente', '12345') $$,
   '23514', null, 'rechaza una cuenta de 5 dígitos');
-select throws_ok($$ select pg_temp.afiliar('1500000105', 'p5@correo.test', 'i5@policia.gov.co', 'Davivienda', 'corriente', '123456789012345678901') $$,
+select throws_ok($$ select pg_temp.afiliar('1500000105', 'p5@correo.test', 'i5@correo.policia.gov.co', 'Davivienda', 'corriente', '123456789012345678901') $$,
   '23514', null, 'rechaza una cuenta de 21 dígitos');
-select throws_ok($$ select pg_temp.afiliar('1500000106', 'p6@correo.test', 'i6@policia.gov.co', null, 'ahorros', '123456') $$,
+select throws_ok($$ select pg_temp.afiliar('1500000106', 'p6@correo.test', 'i6@correo.policia.gov.co', null, 'ahorros', '123456') $$,
   '23514', null, 'la cuenta de nómina va completa (entidad, tipo y número)');
-select throws_ok($$ select pg_temp.afiliar('1500000107', 'mismo@policia.gov.co', 'mismo@policia.gov.co', 'BBVA Colombia', 'ahorros', '123456') $$,
+select throws_ok($$ select pg_temp.afiliar('1500000107', 'mismo@correo.policia.gov.co', 'mismo@correo.policia.gov.co', 'BBVA Colombia', 'ahorros', '123456') $$,
   '23514', null, 'el correo institucional y el personal deben ser distintos');
 select throws_ok($$ select pg_temp.afiliar('1500000108', 'p8@correo.test', 'Inst@Policia.gov.co', 'BBVA Colombia', 'ahorros', '123456') $$,
   '23514', null, 'el correo institucional se guarda en minúsculas');
@@ -60,7 +60,7 @@ select throws_ok(
   'el admin no cambia la cuenta de nómina de una afiliación'
 );
 select throws_ok(
-  $$ update public.solicitudes_afiliacion set correo_institucional = 'otro@policia.gov.co' where cedula = '1500000101' $$,
+  $$ update public.solicitudes_afiliacion set correo_institucional = 'otro@correo.policia.gov.co' where cedula = '1500000101' $$,
   'P0001', 'Solo se puede cambiar el estado de la solicitud de afiliación',
   'el admin no cambia el correo institucional de una afiliación'
 );
@@ -77,7 +77,7 @@ select throws_ok(
   'el asociado no cambia su cuenta de nómina'
 );
 select throws_ok(
-  $$ update public.perfiles set correo_institucional = 'yo@policia.gov.co' where id = '15000000-0000-4000-a000-00000000000a' $$,
+  $$ update public.perfiles set correo_institucional = 'yo@correo.policia.gov.co' where id = '15000000-0000-4000-a000-00000000000a' $$,
   'P0001', 'No puede modificar su correo institucional; solicítelo a la administración',
   'el asociado no cambia su correo institucional'
 );

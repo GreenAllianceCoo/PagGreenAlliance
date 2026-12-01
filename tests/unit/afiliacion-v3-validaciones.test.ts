@@ -52,7 +52,7 @@ const VALIDO = {
   nomina_tipo: "ahorros",
   nomina_numero: "123-456 789",
   celular: "300 123 4567",
-  correo_institucional: "Juan.Perez@Policia.Gov.Co",
+  correo_institucional: "Juan.Perez@Correo.Policia.Gov.Co",
   email: "  JUAN.perez@gmail.com ",
   asesor_id: "",
   mensaje: "   ",
@@ -82,7 +82,7 @@ describe("afiliación v3 · formulario válido", () => {
       grado_id: "PT",
       nequi: "3010000000",
       celular: "3001234567",
-      correo_institucional: "juan.perez@policia.gov.co",
+      correo_institucional: "juan.perez@correo.policia.gov.co",
       email: "juan.perez@gmail.com",
       asesor_id: null,
       mensaje: null,
@@ -201,15 +201,16 @@ describe("afiliación v3 · dos correos (§2.8)", () => {
     expect(errorDe("email", conCambio({ email: "no-es-correo" }))).toMatch(/no es válido/);
   });
   it("deben ser distintos (sin importar mayúsculas ni espacios)", () => {
-    expect(errorDe("email", conCambio({ email: " juan.PEREZ@policia.gov.co " }))).toBe(
+    expect(errorDe("email", conCambio({ email: " juan.PEREZ@correo.policia.gov.co " }))).toBe(
       "Tu correo personal debe ser distinto del institucional.",
     );
   });
   it("exigen el dominio de la institución (§12.3)", () => {
     expect(errorDe("correo_institucional", conCambio({ correo_institucional: "juan@hotmail.com" }))).toBe(
-      "Usa tu correo institucional de la Policía (@policia.gov.co)",
+      "Usa tu correo institucional de la Policía (@correo.policia.gov.co)",
     );
-    expect(errorDe("correo_institucional", conCambio({ correo_institucional: "Juan@Policia.gov.co" }))).toBeUndefined();
+    expect(errorDe("correo_institucional", conCambio({ correo_institucional: "Juan@Correo.Policia.gov.co" }))).toBeUndefined();
+    expect(errorDe("correo_institucional", conCambio({ correo_institucional: "juan@policia.gov.co" }))).toBeDefined();
   });
 });
 

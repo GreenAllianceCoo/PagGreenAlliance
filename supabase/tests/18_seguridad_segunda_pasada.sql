@@ -83,7 +83,7 @@ insert into public.solicitudes_afiliacion (
   nomina_entidad, nomina_tipo, nomina_numero,
   foto_cedula_frente, foto_cedula_reverso, foto_selfie, acepto_datos_at
 ) values ('18000000-0000-4000-c000-000000000001', 'Con', 'Solicitud', '1800000099', 'PT', 'policia',
-          '3001800000', '3001800000', 'con.sol@prueba.test', 'con.sol@policia.gov.co',
+          '3001800000', '3001800000', 'con.sol@prueba.test', 'con.sol@correo.policia.gov.co',
           'Bancolombia', 'ahorros', '123456', 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now());
 
 insert into storage.objects (bucket_id, name, created_at) values

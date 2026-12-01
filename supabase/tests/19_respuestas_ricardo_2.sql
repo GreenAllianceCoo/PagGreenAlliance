@@ -147,16 +147,16 @@ returns void language sql as $f$
             'personal.' || p_cedula || '@correo.test', p_correo, 'x/f.jpg', 'x/r.jpg', 'x/s.jpg', now());
 $f$;
 select throws_ok($$ select pg_temp.afiliar('1900000101', 'PT', 'policia', 'yo@gmail.com') $$,
-  'P0001', 'Usa tu correo institucional de la Policía (@policia.gov.co)', 'Policía rechaza gmail');
-select throws_ok($$ select pg_temp.afiliar('1900000102', 'CS', 'ejercito', 'yo@policia.gov.co') $$,
-  'P0001', 'Usa tu correo institucional del Ejército (@buzonejercito.mil.co o @ejercito.mil.co)',
+  'P0001', 'Usa tu correo institucional de la Policía (@correo.policia.gov.co)', 'Policía rechaza gmail');
+select throws_ok($$ select pg_temp.afiliar('1900000102', 'CS', 'ejercito', 'yo@correo.policia.gov.co') $$,
+  'P0001', 'Usa tu correo institucional del Ejército (@ejercito.mil.co)',
   'Ejército rechaza el dominio de la Policía');
-select throws_ok($$ select pg_temp.afiliar('1900000103', 'PT', 'policia', 'yo@x.policia.gov.co') $$,
-  'P0001', 'Usa tu correo institucional de la Policía (@policia.gov.co)', 'sin comodines de subdominio');
+select throws_ok($$ select pg_temp.afiliar('1900000103', 'PT', 'policia', 'yo@x.correo.policia.gov.co') $$,
+  'P0001', 'Usa tu correo institucional de la Policía (@correo.policia.gov.co)', 'sin comodines de subdominio');
 select lives_ok($$ select pg_temp.afiliar('1900000104', 'PT', 'policia', 'yo@correo.policia.gov.co') $$,
   'Policía acepta correo.policia.gov.co');
-select lives_ok($$ select pg_temp.afiliar('1900000105', 'CS', 'ejercito', 'yo@buzonejercito.mil.co') $$,
-  'Ejército acepta buzonejercito.mil.co');
+select throws_ok($$ select pg_temp.afiliar('1900000105', 'CS', 'ejercito', 'yo@buzonejercito.mil.co') $$,
+  'P0001', 'Usa tu correo institucional del Ejército (@ejercito.mil.co)', 'dominio fijo: ya no acepta buzonejercito.mil.co');
 select lives_ok($$ select pg_temp.afiliar('1900000106', 'CS', 'ejercito', 'yo2@ejercito.mil.co') $$,
   'Ejército acepta ejercito.mil.co');
 

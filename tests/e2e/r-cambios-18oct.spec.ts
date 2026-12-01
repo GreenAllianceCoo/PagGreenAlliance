@@ -85,7 +85,7 @@ test.describe("1 · Editar datos del asociado", () => {
     // b) errores por campo
     await dialogo.getByLabel("Nombre completo").fill("A1");
     await dialogo.getByLabel("Celular").fill("2001234567");
-    await dialogo.getByLabel("Correo institucional").fill("persona@gmail.com");
+    await dialogo.getByLabel("Correo institucional").fill(".persona");
     await dialogo.getByLabel("Entidad", { exact: true }).selectOption("Bancolombia");
     await dialogo.getByLabel("Tipo de cuenta").selectOption("");
     await dialogo.getByLabel("Número de cuenta").fill("abc");
@@ -104,10 +104,10 @@ test.describe("1 · Editar datos del asociado", () => {
 
     // nombre de 1 letra y 121 caracteres, correo mal formado
     await dialogo.getByLabel("Nombre completo").fill("A");
-    await dialogo.getByLabel("Correo institucional").fill("mal");
+    await dialogo.getByLabel("Correo institucional").fill("mal..correo");
     await guardar();
     await expect(dialogo).toContainText(/al menos 2 caracteres/i);
-    await expect(dialogo).toContainText(/Revisa el correo/i);
+    await expect(dialogo.getByLabel("Correo institucional")).toHaveAttribute("aria-invalid", "true");
     // El tope de 120 lo impone maxLength en el navegador (fill respeta maxLength): se verifica el atributo.
     await expect(dialogo.getByLabel("Nombre completo")).toHaveAttribute("maxlength", "120");
     // «Otra» sin nombre
@@ -125,7 +125,7 @@ test.describe("1 · Editar datos del asociado", () => {
     await abrir();
     await dialogo.getByLabel("Nombre completo").fill("  Asociado   Operando Editado ");
     await dialogo.getByLabel("Celular").fill("310 555 0003");
-    await dialogo.getByLabel("Correo institucional").fill("Operando.Editado@BuzonEjercito.mil.co");
+    await dialogo.getByLabel("Correo institucional").fill("Operando.Editado@gmail.com");
     await dialogo.getByLabel("Entidad", { exact: true }).selectOption("Nequi");
     await expect(dialogo.getByLabel("Tipo de cuenta")).toHaveCount(0);
     await dialogo.getByLabel(/Número/).fill("3105550003");
@@ -136,7 +136,7 @@ test.describe("1 · Editar datos del asociado", () => {
     expect(p).toMatchObject({
       nombre_completo: "Asociado Operando Editado",
       telefono: "3105550003",
-      correo_institucional: "operando.editado@buzonejercito.mil.co",
+      correo_institucional: "operando.editado@ejercito.mil.co",
       nomina_entidad: "Nequi",
       nomina_tipo: "deposito_electronico",
       nomina_numero: "3105550003",
@@ -226,7 +226,7 @@ test.describe("2 · Afiliación con cédula o correo ya registrados", () => {
   const casos = [
     { nombre: "cédula de un asociado", cambios: () => ({ cedula: USUARIOS.conSolicitud.cedula }), cedulaFila: () => USUARIOS.conSolicitud.cedula },
     { nombre: "correo personal de un asociado", cambios: () => ({ email: USUARIOS.conSolicitud.correo }) },
-    { nombre: "correo institucional de un asociado", cambios: () => ({ correoInstitucional: "operando.prueba@buzonejercito.mil.co", institucion: "ejercito" as const, grado: "TE" }) },
+    { nombre: "correo institucional de un asociado", cambios: () => ({ correoInstitucional: "operando.prueba@ejercito.mil.co", institucion: "ejercito" as const, grado: "TE" }) },
   ];
   for (const caso of casos) {
     test(`${caso.nombre} → «¡Solicitud enviada!» sin crear solicitud`, async ({ page }) => {
