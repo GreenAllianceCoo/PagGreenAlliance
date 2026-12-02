@@ -51,10 +51,11 @@ function LogoMarca({ convenio, tamano }: { convenio: Convenio; tamano: 32 | 56 |
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-12 bg-white p-1 shadow-[inset_0_0_0_1px_var(--ga-linea)] ${caja}`}
+      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-12 bg-white shadow-[inset_0_0_0_1px_var(--ga-linea)] ${caja}`}
     >
-      {/* Logo del sitio (WebP con respaldo PNG) o subido desde /admin/convenios (bucket público). */}
-      <ImagenCompatible src={convenio.logoUrl} claseMarco="block h-full w-full" className="h-full w-full object-contain" />
+      {/* Logo del sitio (WebP con respaldo PNG) o subido desde /admin/convenios (bucket público).
+          Medidas fijas, sin alturas en %: Safari viejo las calcula mal (ver LogoTarjeta). */}
+      <ImagenCompatible src={convenio.logoUrl} claseMarco="block" className={`block object-contain p-1 ${caja}`} />
     </span>
   );
 }
@@ -70,11 +71,14 @@ function LogoTarjeta({ convenio }: { convenio: Convenio }) {
       className="flex h-28 w-full items-center justify-center overflow-hidden rounded-16 bg-ga-fondo-suave sm:h-32 xl:h-36"
     >
       {convenio.logoUrl ? (
+        // Alto fijo igual al del cuadro, sin `h-full`: en Safari viejo (Mac antiguos) la
+        // altura en % dentro de <picture> se calcula con el tamaño real del PNG y la
+        // tarjeta se desborda sobre la sección de sedes.
         <ImagenCompatible
           src={convenio.logoUrl}
           loading="lazy"
-          claseMarco="block h-full w-full"
-          className="h-full w-full object-contain p-3"
+          claseMarco="block w-full"
+          className="block h-28 w-full object-contain p-3 sm:h-32 xl:h-36"
         />
       ) : (
         <span className="font-display text-44 font-semibold leading-none text-ga-verde">{inicialesConvenio(convenio.nombre)}</span>
@@ -230,12 +234,14 @@ export function ListaConvenios({ convenios, variante, publicaciones }: ListaConv
       >
         {convenios.map((convenio) =>
           variante === "landing" ? (
+            // Sin `h-full`: la grilla ya estira cada tarjeta al alto de su fila, y en Safari
+            // viejo la altura en % hacía que la fila midiera menos que su contenido.
             <button
               key={convenio.nombre}
               type="button"
               aria-haspopup="dialog"
               onClick={() => setAbierto(convenio)}
-              className="group flex h-full flex-col gap-2.5 rounded-24 bg-white p-4 text-left transition-colors duration-200 hover:bg-ga-verde-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:rounded-28 lg:p-5 xl:gap-3 xl:p-6"
+              className="group flex flex-col gap-2.5 rounded-24 bg-white p-4 text-left transition-colors duration-200 hover:bg-ga-verde-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:rounded-28 lg:p-5 xl:gap-3 xl:p-6"
             >
               <LogoTarjeta convenio={convenio} />
               <span className="mt-1.5 text-13 font-semibold text-ga-verde xl:text-14">
