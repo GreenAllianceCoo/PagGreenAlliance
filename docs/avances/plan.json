@@ -1,6 +1,6 @@
 {
   "parametros": {
-    "actualizado": "2026-12-01",
+    "actualizado": "2026-12-02",
     "bloques_por_semana": 10,
     "nota_bloque": "1 bloque = 1 punto de peso ≈ media jornada de trabajo. Se puede cambiar en la hoja Resumen."
   },
@@ -1739,6 +1739,47 @@
       "origen": "Agregado",
       "agente": "sesión principal",
       "nota": "01-dic: pedido de Sebas. Lista y buscador por asesor, ficha con enlace al asesor, página de clientes por asesor (asignados y afiliaciones en trámite) y PDF (lib/plantillaPdf.ts: logo grande arriba a la izquierda, marca de agua central en cada página, pie Ley 1581 y numeración; A4 horizontal). PDF del admin con celular y último crédito; PDF del asesor sin celular ni correo y con cédula enmascarada, vía resumen_clientes_asesor(). Sin migración. Unitarias 995/995, tsc y eslint ok. Falta probar con sesión real de admin y de asesor tras el despliegue."
+    },
+    {
+      "id": "4.29",
+      "fase": 4,
+      "actividad": "Códigos de referido con bono: código por asociado (aleatorio, personalizable una vez), cuadro en /cuenta, casilla en /afiliacion, código en la ficha de solicitud del admin, sección /admin/referidos (bono por revisar, verificado, pagado, anulado) y términos /terminos-referidos",
+      "peso": 5,
+      "depende": [
+        "4.7"
+      ],
+      "estado": "En curso",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "02-dic: pedido de Sebas. Implementado y probado en local: migración 20261202000000 (sin aplicar en producción), pgTAP 40_codigos_referido 26/26, unitarias 1005/1005, tsc y next build ok, capturas a 1280 y 390. Falta aplicar la migración, desplegar y probar con sesiones reales. Las listas blancas de 00_rls_y_privilegios y 15_ ya estaban desactualizadas antes (fallan por funciones anteriores)."
+    },
+    {
+      "id": "6.45",
+      "fase": 6,
+      "actividad": "Aplicar la migración 20261202000000 (códigos de referido) en producción ANTES de desplegar, y desplegar",
+      "peso": 1,
+      "depende": [
+        "4.29"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "simultanea": false,
+      "nota": "02-dic: el registro y la aprobación ya usan las columnas nuevas, por eso la migración va primero."
+    },
+    {
+      "id": "6.46",
+      "fase": 6,
+      "actividad": "Revisión jurídica de los términos de referidos (/terminos-referidos): plazo de pago y retenciones quedan «Por definir»",
+      "peso": 1,
+      "depende": [
+        "4.29"
+      ],
+      "estado": "Bloqueado",
+      "origen": "Agregado",
+      "agente": "Cooperativa",
+      "bloqueo": "Falta del abogado de la cooperativa: revisar el borrador y definir plazo de pago y retenciones.",
+      "nota": "02-dic: términos publicados como BORRADOR; meta y monto se muestran en vivo."
     }
   ],
   "pendientes": [
@@ -3347,6 +3388,28 @@
       "estado": "Pendiente",
       "gantt": "4.28",
       "nota": "01-dic: código listo en la rama asesor-clientes-pdf; sin migración."
+    },
+    {
+      "id": "P-147",
+      "categoria": "Configuración",
+      "area": "Base de datos",
+      "tarea": "Aplicar la migración 20261202000000 (códigos de referido) en producción antes de desplegar, y desplegar",
+      "responsable": "Sebas",
+      "prioridad": "Alta",
+      "estado": "Pendiente",
+      "gantt": "6.45",
+      "nota": "02-dic: probada en Postgres local (pgTAP 40: 26/26)."
+    },
+    {
+      "id": "P-148",
+      "categoria": "Legal",
+      "area": "Referidos",
+      "tarea": "Revisión jurídica de los términos de referidos (plazo de pago y retenciones por definir)",
+      "responsable": "Cooperativa",
+      "prioridad": "Alta",
+      "estado": "Bloqueado",
+      "gantt": "6.46",
+      "nota": "02-dic: borrador en /terminos-referidos."
     }
   ],
   "bitacora": [
@@ -4266,6 +4329,13 @@
       "tareas": "4.28 (P-146)",
       "cambio": "Asesor por asociado, clientes por asesor y PDF de clientes con plantilla de la cooperativa",
       "detalle": "Actividad nueva 4.28 En curso (peso 3): /admin/asociados muestra y busca por asesor, /admin/asesores/[id] lista sus clientes y descarga PDF; el asesor descarga el PDF de sus clientes (sin celular ni correo, cédula enmascarada). Plantilla PDF con logo grande y marca de agua central. Permisos en el servidor (admin activo; asesor por resumen_clientes_asesor). Sin migración; unitarias 995/995, tsc y eslint ok. Nuevo P-146: probar con sesiones reales tras el despliegue."
+    },
+    {
+      "fecha": "2026-12-02",
+      "agente": "sesión principal",
+      "tareas": "4.29, 6.45, 6.46 (P-147, P-148)",
+      "cambio": "Códigos de referido con bono implementados; falta migrar, desplegar y revisión jurídica",
+      "detalle": "Actividad nueva 4.29 En curso (peso 5): código por asociado, cuadro en /cuenta, casilla en /afiliacion, código en la ficha de solicitud, /admin/referidos con flujo del bono de $500.000 al 5.º referido y términos en borrador. Migración 20261202000000 sin aplicar (pgTAP 40 26/26, unitarias 1005/1005, tsc y build ok). Nuevas 6.45 (aplicar migración y desplegar, Sebas) y 6.46 (revisión jurídica, Bloqueada por el abogado). Listas blancas de 00_ y 15_ ya desactualizadas antes del cambio."
     }
   ]
 }

@@ -35,6 +35,7 @@ const m = vi.hoisted(() => ({
   insertados: [] as Record<string, unknown>[],
 }));
 
+vi.mock("server-only", () => ({}));
 vi.mock("next/navigation", () => ({ redirect: m.redirect }));
 // RS-04: after() solo existe dentro de una petición; aquí se registra la llamada y se ejecuta al instante.
 vi.mock("next/server", () => ({

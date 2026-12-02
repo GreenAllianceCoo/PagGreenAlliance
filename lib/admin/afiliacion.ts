@@ -1,7 +1,8 @@
 /**
  * Lo que pasa de una afiliación aprobada al perfil del asociado
  * (spec-requerimientos-ricardo §2.12): cédula, grado, institución, correo
- * institucional, cuenta de nómina y asesor. El correo PERSONAL no se copia:
+ * institucional, cuenta de nómina, asesor y quién lo refirió (código de
+ * referido, 20261202000000). El correo PERSONAL no se copia:
  * es el correo del usuario en Auth (una sola fuente).
  * Función pura (la usa aprobarAfiliacion y se prueba sola).
  */
@@ -14,6 +15,7 @@ export type SolicitudParaPerfil = {
   nomina_tipo?: string | null;
   nomina_numero?: string | null;
   asesor_id?: string | null;
+  referido_por?: string | null;
 };
 
 export type DatosPerfilDeAfiliacion = {
@@ -25,6 +27,7 @@ export type DatosPerfilDeAfiliacion = {
   nomina_tipo?: string;
   nomina_numero?: string;
   asesor_id?: string;
+  referido_por?: string;
 };
 
 export function datosPerfilDeAfiliacion(solicitud: SolicitudParaPerfil): DatosPerfilDeAfiliacion {
@@ -39,6 +42,7 @@ export function datosPerfilDeAfiliacion(solicitud: SolicitudParaPerfil): DatosPe
     datos.nomina_numero = solicitud.nomina_numero;
   }
   if (solicitud.asesor_id) datos.asesor_id = solicitud.asesor_id;
+  if (solicitud.referido_por) datos.referido_por = solicitud.referido_por;
   return datos;
 }
 
