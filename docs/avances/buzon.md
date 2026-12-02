@@ -117,3 +117,9 @@ Formato (copiar debajo de la línea, uno por tarea):
 - Estado: Completado
 - Qué se hizo: migración 20261202000000 (códigos de referido) aplicada en producción por Sebas el 2026-12-02 desde el SQL Editor. Revisado: 4 tablas, 18 funciones, 3 triggers, programa activo (meta 5, $500.000) y ninguna función SECURITY DEFINER abierta a anónimos. El código no había llegado a main; se sube en un PR nuevo, rebasado sobre el PR #30. Unitarias 1007/1007.
 - Bloqueos o trabajo nuevo: los términos siguen como borrador hasta que conteste el abogado.
+
+## 2026-12-02 · sesion-principal
+- Actividades: P-xx (en Mac antiguos los convenios de la landing se montan sobre la sección de sedes)
+- Estado: En curso
+- Qué se hizo: las tarjetas de convenio y sus logos usaban alturas en % (`h-full` en la tarjeta dentro de la grilla y en el logo dentro de <picture>), que Safari viejo calcula mal: la fila de la grilla mide menos que su contenido y las tarjetas se desbordan sobre las sedes. Ahora la grilla estira las tarjetas por sí sola y los logos tienen alto fijo igual al de su cuadro. En Chrome se ve igual (mismos altos a 390, 768, 1280 y 1440). tsc, eslint y build ok.
+- Bloqueos o trabajo nuevo: confirmar en el Mac antiguo después del despliegue (versión de Safari por confirmar con Sebas).
