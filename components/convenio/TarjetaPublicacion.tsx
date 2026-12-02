@@ -1,4 +1,5 @@
 import { IconoDocumento } from "@/components/ui/Iconos";
+import { ImagenCompatible } from "@/components/ui/ImagenCompatible";
 import { fechaCorta, type TipoPublicacion } from "@/lib/convenio/publicaciones";
 
 export type DatosTarjetaPublicacion = {
@@ -45,8 +46,7 @@ export function TarjetaPublicacion({ datos }: { datos: DatosTarjetaPublicacion }
       <div className="flex flex-col gap-2 p-4">
         <div className="flex items-center gap-2 text-13 text-ga-texto-2">
           {convenio.logoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={convenio.logoUrl} alt="" className="h-6 w-6 shrink-0 rounded-6 bg-white object-contain" />
+            <ImagenCompatible src={convenio.logoUrl} claseMarco="shrink-0" className="h-6 w-6 shrink-0 rounded-6 bg-white object-contain" />
           ) : null}
           <span className="truncate">{convenio.nombre}</span>
         </div>

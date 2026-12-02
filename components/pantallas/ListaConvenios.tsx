@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { IconoWhatsapp } from "@/components/ui/Iconos";
+import { ImagenCompatible } from "@/components/ui/ImagenCompatible";
 import { Modal } from "@/components/ui/Modal";
 import type { ResumenPublicacion } from "@/lib/beneficios/beneficios";
 import type { Convenio } from "@/lib/convenios";
@@ -52,9 +53,8 @@ function LogoMarca({ convenio, tamano }: { convenio: Convenio; tamano: 32 | 56 |
       aria-hidden="true"
       className={`flex shrink-0 items-center justify-center overflow-hidden rounded-12 bg-white p-1 shadow-[inset_0_0_0_1px_var(--ga-linea)] ${caja}`}
     >
-      {/* Logo subido desde /admin/convenios (bucket público). */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={convenio.logoUrl} alt="" className="h-full w-full object-contain" />
+      {/* Logo del sitio (WebP con respaldo PNG) o subido desde /admin/convenios (bucket público). */}
+      <ImagenCompatible src={convenio.logoUrl} claseMarco="block h-full w-full" className="h-full w-full object-contain" />
     </span>
   );
 }
@@ -70,8 +70,12 @@ function LogoTarjeta({ convenio }: { convenio: Convenio }) {
       className="flex h-28 w-full items-center justify-center overflow-hidden rounded-16 bg-ga-fondo-suave sm:h-32 xl:h-36"
     >
       {convenio.logoUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={convenio.logoUrl} alt="" loading="lazy" className="h-full w-full object-contain p-3" />
+        <ImagenCompatible
+          src={convenio.logoUrl}
+          loading="lazy"
+          claseMarco="block h-full w-full"
+          className="h-full w-full object-contain p-3"
+        />
       ) : (
         <span className="font-display text-44 font-semibold leading-none text-ga-verde">{inicialesConvenio(convenio.nombre)}</span>
       )}

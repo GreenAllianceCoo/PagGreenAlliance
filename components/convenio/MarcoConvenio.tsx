@@ -4,6 +4,7 @@ import Link from "next/link";
 import { cerrarSesionConvenio } from "@/app/convenio/actions";
 import { IconoInicio, IconoSalir, IconoTienda } from "@/components/ui/Iconos";
 import { cx } from "@/components/ui/cx";
+import { ImagenCompatible } from "@/components/ui/ImagenCompatible";
 
 type Seccion = "inicio" | "empresa" | "publicacion";
 
@@ -45,8 +46,7 @@ export function MarcoConvenio({
           <header className="flex items-center justify-between gap-3">
             <Link href="/convenio" className="flex min-w-0 items-center gap-3 text-white no-underline">
               {logoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={logoUrl} alt="" className="h-12 w-12 shrink-0 rounded-14 bg-white object-contain p-1" />
+                <ImagenCompatible src={logoUrl} claseMarco="shrink-0" className="h-12 w-12 shrink-0 rounded-14 bg-white object-contain p-1" />
               ) : (
                 <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-14 bg-ga-menta font-display text-22 font-semibold text-ga-verde-oscuro">
                   {inicial}

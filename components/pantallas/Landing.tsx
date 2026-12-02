@@ -88,9 +88,9 @@ const SEDES_CON_VIDEO: Array<{ nombre: string; direccion: string; video: string;
     nombre: "Sede principal · Bogotá",
     direccion: "Carrera 10 # 26-21, oficina 821, Bogotá D.C.",
     video: "/sedes/bogota.mp4",
-    portada: "/sedes/bogota.webp",
+    portada: "/sedes/bogota.jpg",
   },
-  { nombre: "Sede Valledupar", direccion: "Valledupar, Cesar", video: "/sedes/valledupar.mp4", portada: "/sedes/valledupar.webp" },
+  { nombre: "Sede Valledupar", direccion: "Valledupar, Cesar", video: "/sedes/valledupar.mp4", portada: "/sedes/valledupar.jpg" },
 ];
 
 export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilancia, horario }: LandingProps) {

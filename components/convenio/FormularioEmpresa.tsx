@@ -8,6 +8,7 @@ import { IconoCandado, IconoDocumento, IconoUbicacion, IconoWhatsapp } from "@/c
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { cx } from "@/components/ui/cx";
+import { ImagenCompatible } from "@/components/ui/ImagenCompatible";
 import { inicialesConvenio } from "@/components/pantallas/ListaConvenios";
 import type { FichaConvenio } from "@/lib/convenio/servidor";
 
@@ -128,8 +129,12 @@ export function FormularioEmpresa({ ficha }: { ficha: FichaConvenio }) {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-20 bg-ga-fondo-suave shadow-[inset_0_0_0_1px_var(--ga-linea)]">
               {logoVista ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={logoVista} alt="Vista previa del logo" className="h-full w-full object-contain p-2" />
+                <ImagenCompatible
+                  src={logoVista}
+                  alt="Vista previa del logo"
+                  claseMarco="block h-full w-full"
+                  className="h-full w-full object-contain p-2"
+                />
               ) : (
                 <span className="font-display text-34 font-semibold text-ga-verde">{inicialesConvenio(ficha.nombre)}</span>
               )}
@@ -241,8 +246,11 @@ export function FormularioEmpresa({ ficha }: { ficha: FichaConvenio }) {
           </span>
           <div className="flex items-center gap-3.5">
             {logoVista ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={logoVista} alt="" className="h-16 w-16 shrink-0 rounded-12 bg-white object-contain p-1 shadow-[inset_0_0_0_1px_var(--ga-linea)]" />
+              <ImagenCompatible
+                src={logoVista}
+                claseMarco="shrink-0"
+                className="h-16 w-16 shrink-0 rounded-12 bg-white object-contain p-1 shadow-[inset_0_0_0_1px_var(--ga-linea)]"
+              />
             ) : (
               <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-12 bg-ga-verde-claro font-display text-20 font-semibold text-ga-verde">
                 {inicialesConvenio(ficha.nombre)}
