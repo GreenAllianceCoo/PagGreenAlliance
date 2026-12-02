@@ -11,6 +11,7 @@ import {
   type EstadoAccionConvenio,
   type EstadoGuardarConvenio,
 } from "@/app/admin/convenios/actions";
+import { ImagenCompatible } from "@/components/ui/ImagenCompatible";
 import type { ConvenioAdmin } from "@/lib/admin/convenios";
 
 const VACIO: EstadoGuardarConvenio = {};
@@ -336,8 +337,7 @@ export function GestorConvenios({ convenios }: { convenios: ConvenioAdmin[] }) {
               <li key={c.id} className={"flex flex-col gap-3 rounded-14 bg-admin-superficie-2 p-3.5" + (c.visible ? "" : " opacity-85")}>
                 <div className="flex items-start gap-3">
                   {c.logoUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={c.logoUrl} alt="" className="h-11 w-11 shrink-0 rounded-10 bg-white p-0.5 object-contain" />
+                    <ImagenCompatible src={c.logoUrl} claseMarco="shrink-0" className="h-11 w-11 shrink-0 rounded-10 bg-white p-0.5 object-contain" />
                   ) : (
                     <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center text-24">
                       {c.emoji || "🤝"}
