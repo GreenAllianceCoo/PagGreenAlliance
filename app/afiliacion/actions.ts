@@ -13,6 +13,7 @@ import {
   type SubidasAfiliacion,
 } from "@/lib/afiliacion/fotos";
 import { cargarCatalogoGrados } from "@/lib/grados";
+import { buscarReferente, cargarProgramaReferidos } from "@/lib/referidos/servidor";
 import { VERSION_POLITICA_DATOS } from "@/lib/politica-datos";
 import { dentroDelLimite, ipDelCliente } from "@/lib/servidor/limite";
 import { registrar } from "@/lib/servidor/registro";
@@ -22,13 +23,14 @@ import {
   crearEsquemaAfiliacion,
   esquemaPrepararSubida,
   leerFormularioAfiliacion,
+  MENSAJES_AFILIACION,
   valoresDeTextoAfiliacion,
   type CampoAfiliacion,
   type CampoFoto,
   type EntradaAfiliacion,
   type ValoresAfiliacion,
 } from "@/lib/validaciones/afiliacion";
-import { erroresPorCampo, textoDe } from "@/lib/validaciones/comunes";
+import { erroresPorCampo, normalizarCedula, textoDe } from "@/lib/validaciones/comunes";
 
 export type EstadoAfiliacion = {
   errores?: Partial<Record<CampoAfiliacion, string>>;
@@ -43,6 +45,49 @@ export type EstadoAfiliacion = {
 export type ResultadoPrepararSubida =
   | ({ ok: true } & SubidasAfiliacion)
   | { ok: false; error: string };
+
+type ReferidoResuelto =
+  | { ok: true; referidoPor: string | null; codigo: string | null }
+  | { ok: false; error: string; campo: boolean };
+
+/**
+ * Código de referido opcional (20261202000000): debe existir, su dueño debe
+ * seguir activo y no puede ser la misma persona (cédula). Con el programa
+ * apagado el código se ignora (el campo ni se muestra).
+ */
+async function resolverReferido(codigo: string | null, cedula: string | null): Promise<ReferidoResuelto> {
+  if (!codigo) return { ok: true, referidoPor: null, codigo: null };
+  try {
+    const programa = await cargarProgramaReferidos();
+    if (!programa.activo) return { ok: true, referidoPor: null, codigo: null };
+    const referente = await buscarReferente(codigo);
+    if (!referente) return { ok: false, error: MENSAJES_AFILIACION.codigoReferidoNoExiste, campo: true };
+    if (cedula && referente.cedula === cedula) {
+      return { ok: false, error: MENSAJES_AFILIACION.codigoReferidoPropio, campo: true };
+    }
+    return { ok: true, referidoPor: referente.asociadoId, codigo: referente.codigo };
+  } catch {
+    return { ok: false, error: "No pudimos revisar el código de referido. Intenta de nuevo en unos minutos.", campo: false };
+  }
+}
+
+/**
+ * Revisión del código de referido ANTES de subir las fotos (para no hacerlas
+ * subir dos veces si el código está mal). Solo dice si sirve; nunca de quién
+ * es. Límite: 30 por hora por IP. El envío final lo vuelve a revisar.
+ */
+export async function verificarCodigoReferido(
+  codigo: unknown,
+  cedula: unknown,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (typeof codigo !== "string" || codigo.trim() === "") return { ok: true };
+  const ip = await ipDelCliente();
+  if (!(await dentroDelLimite("afiliacion-referido-ip", ip, 30, 60 * 60))) {
+    return { ok: false, error: "Revisaste muchos códigos desde esta conexión. Intenta de nuevo en una hora." };
+  }
+  const r = await resolverReferido(codigo, typeof cedula === "string" ? normalizarCedula(cedula) : null);
+  return r.ok ? { ok: true } : { ok: false, error: r.error };
+}
 
 const MENSAJE_FOTOS_FALLO = "No pudimos recibir tus fotos. Revisa tu conexión e intenta de nuevo.";
 
@@ -150,6 +195,15 @@ export async function enviarAfiliacion(
     };
   }
 
+  // 2b. Código de referido (opcional).
+  const referido = await resolverReferido(datos.codigo_referido, datos.cedula);
+  if (!referido.ok) {
+    await descartarFotos();
+    return referido.campo
+      ? { errores: { codigo_referido: referido.error }, valores }
+      : { errorGeneral: referido.error, valores };
+  }
+
   // 3. Las 3 fotos ya subidas: del prefijo del ticket, existen, ≤ 5 MB, bytes reales de imagen.
   const fotos = await verificarFotosSubidas(admin, datos.fotos_ticket, {
     foto_cedula_frente: datos.foto_cedula_frente,
@@ -188,6 +242,8 @@ export async function enviarAfiliacion(
       nomina_tipo: datos.nomina.tipo,
       nomina_numero: datos.nomina.numero,
       asesor_id: datos.asesor_id,
+      referido_por: referido.referidoPor,
+      codigo_referido: referido.codigo,
       ...fotos.columnas,
       mensaje: datos.mensaje,
       acepto_datos_at: new Date().toISOString(),

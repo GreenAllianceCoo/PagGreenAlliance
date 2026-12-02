@@ -21,7 +21,7 @@ export default async function DetalleAfiliacionPage({ params }: { params: Promis
   const { data: solicitud } = await supabase
     .from("solicitudes_afiliacion")
     .select(
-      "id, nombre, nombres, apellidos, cedula, grado, grados(nombre), institucion, celular, nequi, email, correo_institucional, nomina_entidad, nomina_tipo, nomina_numero, mensaje, asesor_id, estado, foto_cedula_frente, foto_cedula_reverso, foto_selfie, created_at",
+      "id, nombre, nombres, apellidos, cedula, grado, grados(nombre), institucion, celular, nequi, email, correo_institucional, nomina_entidad, nomina_tipo, nomina_numero, mensaje, asesor_id, referido_por, codigo_referido, estado, foto_cedula_frente, foto_cedula_reverso, foto_selfie, created_at",
     )
     .eq("id", id)
     .single();
@@ -30,9 +30,12 @@ export default async function DetalleAfiliacionPage({ params }: { params: Promis
 
   const estadoValido = esEstadoAfiliacionValido(solicitud.estado) ? solicitud.estado : "pendiente";
 
-  const [{ data: asesor }, fotos, { filas: hermanas }] = await Promise.all([
+  const [{ data: asesor }, { data: referente }, fotos, { filas: hermanas }] = await Promise.all([
     solicitud.asesor_id
       ? supabase.from("perfiles").select("nombre_completo").eq("id", solicitud.asesor_id).single()
+      : Promise.resolve({ data: null }),
+    solicitud.referido_por
+      ? supabase.from("perfiles").select("nombre_completo").eq("id", solicitud.referido_por).maybeSingle()
       : Promise.resolve({ data: null }),
     urlsFirmadasAfiliacion(solicitud),
     listarSolicitudesAfiliacion(supabase, estadoValido),
@@ -136,6 +139,12 @@ export default async function DetalleAfiliacionPage({ params }: { params: Promis
         perfilAsociado={perfilAsociado}
         asesores={asesores}
         edicion={edicion}
+        referido={{
+          codigo: solicitud.codigo_referido ?? null,
+          nombreReferente: referente?.nombre_completo ?? null,
+          // Mismo criterio que «Editar datos»: solo admin y antes de aprobar o rechazar.
+          editable,
+        }}
       />
     </AdminShell>
   );

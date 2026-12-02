@@ -68,6 +68,8 @@ export type CuentaProps = {
    * agente). Solo se pinta cuando la solicitud está «Desembolsado».
    */
   accionDesembolso?: ReactNode;
+  /** Cuadro del código de referido (components/cuenta/TarjetaReferidos.tsx), debajo del carné. */
+  referidos?: ReactNode;
 };
 
 /** «Aprobada» → verde, «Rechazada» → rojo, «En revisión» / cualquier otro → ámbar (pieza 3a, Badge). */
@@ -250,6 +252,7 @@ export function Cuenta({
   perfilAsociado,
   ganadorSorteo,
   accionDesembolso,
+  referidos,
 }: CuentaProps) {
   // D-16: mensaje si NO puede pedir crédito (no operando, inactivo, sin cupo…); null = puede.
   const creditoBloqueado = perfilAsociado && !perfilAsociado.credito.puedeSolicitar ? perfilAsociado.credito.mensaje : null;
@@ -382,6 +385,8 @@ export function Cuenta({
           activo={activo}
           fotoUrl={fotoCarneUrl}
         />
+
+        {referidos}
 
         <section
           id="convenios"

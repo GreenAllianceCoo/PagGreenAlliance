@@ -18,6 +18,7 @@ import { Textarea } from "@/components/ui/Textarea";
 import { CampoFoto } from "@/components/pantallas/afiliacion/CampoFoto";
 import { CampoSelfie } from "@/components/pantallas/afiliacion/CampoSelfie";
 import type { Asesor } from "@/lib/afiliacion/asesores";
+import { RUTA_TERMINOS_REFERIDOS } from "@/lib/referidos/codigo";
 import {
   NOMBRE_TIPO_CUENTA,
   OPCIONES_ENTIDAD,
@@ -46,6 +47,8 @@ export type AfiliacionProps = {
   grados: GradoCatalogo[];
   /** Opciones del select «Asesor» (public.obtener_asesores_publico()). */
   asesores: Asesor[];
+  /** Programa de referidos encendido: muestra el campo opcional «Código de referido». */
+  referidos?: { meta: number; monto: number; codigoInicial: string } | null;
   /** Errores por campo, en español (se muestran bajo cada control). */
   errores?: Partial<Record<CampoAfiliacion, string>>;
   /** Error que no es de un campo (p. ej. límite de envíos). Mismo estilo que los errores de campo. */
@@ -75,6 +78,7 @@ function esInstitucion(valor: string | undefined): valor is CodigoInstitucion {
 export function Afiliacion({
   grados,
   asesores,
+  referidos = null,
   errores = {},
   errorGeneral,
   cargando = false,
@@ -467,6 +471,38 @@ export function Afiliacion({
               </Select>
             )}
           </Field>
+
+          {referidos ? (
+            <Field
+              id="af-referido"
+              label="Código de referido"
+              opcional
+              error={errores.codigo_referido}
+              className="xl:col-span-2"
+              ayuda={
+                <>
+                  Si un compañero afiliado te invitó, escribe su código.{" "}
+                  <a href={RUTA_TERMINOS_REFERIDOS} target="_blank" rel="noopener" className="enlace font-semibold">
+                    Términos y condiciones
+                  </a>
+                </>
+              }
+            >
+              {(control) => (
+                <Input
+                  {...control}
+                  name="codigo_referido"
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  maxLength={20}
+                  placeholder="Ej.: K7P3QX"
+                  defaultValue={valores.codigo_referido ?? referidos.codigoInicial}
+                  className="uppercase"
+                />
+              )}
+            </Field>
+          ) : null}
 
           <TituloSeccion numero={4}>Fotos y autorización</TituloSeccion>
           <div className="flex flex-col gap-4.5 xl:col-span-2">
