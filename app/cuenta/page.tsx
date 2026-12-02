@@ -16,6 +16,10 @@ import { vistaSorteo, type FilaBoletaSorteo } from "@/lib/sorteo/vista";
 import { createClient } from "@/lib/supabase/server";
 import { Cuenta } from "@/components/pantallas/Cuenta";
 import { ComprobanteDesembolso } from "@/components/cuenta/ComprobanteDesembolso";
+import { TarjetaReferidos } from "@/components/cuenta/TarjetaReferidos";
+import { rutaAfiliacionConCodigo } from "@/lib/referidos/codigo";
+import { cargarMiCodigoReferido } from "@/lib/referidos/servidor";
+import { urlDelSitio } from "@/lib/servidor/sitio";
 import { cerrarSesion } from "./actions";
 
 export const metadata: Metadata = {
@@ -84,11 +88,15 @@ export default async function CuentaPage({
   // S-13: solo los asociados participan en el sorteo.
   const esAsociado = perfil?.rol === "asociado";
 
-  const [fotoCarne, publicacionesConvenios] = await Promise.all([
+  const [fotoCarne, publicacionesConvenios, miReferido] = await Promise.all([
     esAsociado ? urlFotoCarneDeAsociado(user.id) : null,
     // §B5: el detalle de cada convenio muestra sus publicaciones activas (solo asociados; RLS).
     esAsociado ? resumenesPorConvenio(supabase) : {},
+    // Código de referido (20261202000000): solo asociados activos; la base lo crea la primera vez.
+    esAsociado ? cargarMiCodigoReferido(supabase) : null,
   ]);
+  // Con el programa apagado solo se muestra si ya tiene un bono (para ver su estado).
+  const mostrarReferidos = miReferido && (miReferido.programaActivo || miReferido.bonoEstado);
 
   const topes = perfil?.cupo.estado === "con_cupo" ? perfil.cupo.paquetes : null;
 
@@ -119,6 +127,13 @@ export default async function CuentaPage({
       accionSalir={cerrarSesion}
       perfilAsociado={perfil}
       ganadorSorteo={ganadorSorteo}
+      referidos={
+        mostrarReferidos ? (
+          <TarjetaReferidos
+            datos={{ ...miReferido, enlaceRegistro: await urlDelSitio(rutaAfiliacionConCodigo(miReferido.codigo)) }}
+          />
+        ) : undefined
+      }
       accionDesembolso={
         ultima ? (
           <ComprobanteDesembolso solicitudId={ultima.id} disponible={Boolean(ultima.comprobante_subido_at)} />

@@ -13,6 +13,7 @@ import { enviarIngresoAceptado } from "@/lib/correo/ingreso";
 import { destinatariosAviso } from "@/lib/correo/destinatarios";
 import { avisarCorreoInstitucional } from "@/lib/correo/institucional";
 import { datosPerfilDeAfiliacion } from "@/lib/admin/afiliacion";
+import { formatoCodigoValido, normalizarCodigoReferido } from "@/lib/referidos/codigo";
 import {
   esquemaAprobarAfiliacion,
   esquemaAsignarAsesor,
@@ -93,7 +94,7 @@ export async function aprobarAfiliacion(
   const { data: solicitud, error: errorConsulta } = await supabase
     .from("solicitudes_afiliacion")
     .select(
-      "id, nombre, cedula, grado, institucion, email, correo_institucional, nomina_entidad, nomina_tipo, nomina_numero, celular, asesor_id, estado",
+      "id, nombre, cedula, grado, institucion, email, correo_institucional, nomina_entidad, nomina_tipo, nomina_numero, celular, asesor_id, referido_por, estado",
     )
     .eq("id", id)
     .single();
@@ -377,4 +378,41 @@ export async function editarAfiliacion(
   revalidatePath("/admin/afiliaciones");
   revalidatePath(`/admin/afiliaciones/${d.id}`);
   return { mensaje: "Datos de la solicitud actualizados." };
+}
+
+/** Mensajes de admin_cambiar_referido_solicitud() que se muestran tal cual. */
+const MENSAJES_REFERIDO_BASE = [
+  "Ese código de referido no existe o ya no está vigente",
+  "Una persona no puede usar su propio código de referido",
+  "Solo se cambia el código de una solicitud que todavía no se ha aprobado ni rechazado",
+];
+
+/**
+ * «Código de referido» de una solicitud sin aprobar (pedido de Sebas,
+ * 2026-12-02): el admin lo agrega, lo corrige o lo quita (vacío). Solo admin;
+ * la base revisa que el código exista, que no sea de la misma persona y el
+ * estado de la solicitud (admin_cambiar_referido_solicitud).
+ */
+export async function cambiarReferidoSolicitud(
+  _previo: EstadoAccionAfiliacion,
+  formData: FormData,
+): Promise<EstadoAccionAfiliacion> {
+  const { supabase, userId } = await exigirAdmin();
+  const id = textoDe(formData, "id");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return { error: "Datos inválidos." };
+  const codigo = normalizarCodigoReferido(textoDe(formData, "codigo_referido"));
+  if (codigo && !formatoCodigoValido(codigo)) return { error: "El código tiene de 4 a 12 letras o números." };
+  if (!(await dentroDelLimite("admin-referido-solicitud", userId, 30, 60 * 60))) {
+    return { error: "Hiciste muchos cambios seguidos. Intenta de nuevo más tarde." };
+  }
+
+  const { error } = await supabase.rpc("admin_cambiar_referido_solicitud", { p_solicitud: id, p_codigo: codigo || null });
+  if (error) {
+    const conocido = MENSAJES_REFERIDO_BASE.find((m) => error.message?.includes(m));
+    if (!conocido) registrar("error", { evento: "admin_referido_solicitud_fallo", codigo: error.code, mensaje: error.message });
+    return { error: conocido ? `${conocido}.` : "No pudimos guardar el código. Intenta de nuevo." };
+  }
+
+  revalidatePath(`/admin/afiliaciones/${id}`);
+  return { mensaje: codigo ? `Código de referido guardado: ${codigo}.` : "Código de referido quitado." };
 }

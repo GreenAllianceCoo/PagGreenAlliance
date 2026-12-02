@@ -11,6 +11,7 @@ import {
   type TipoCuentaNomina,
 } from "@/lib/afiliacion/entidades";
 import { gradoAplicaA, type GradoCatalogo } from "@/lib/gradosCatalogo";
+import { formatoCodigoValido, normalizarCodigoReferido } from "@/lib/referidos/codigo";
 import { esquemaCedula, normalizarCelular, normalizarCorreo, textoDe } from "./comunes";
 import { esInstitucion, INSTITUCIONES } from "./instituciones";
 
@@ -56,6 +57,9 @@ export const MENSAJES_AFILIACION = {
   correoPersonal: "Escribe tu correo personal.",
   correoFormato: "Revisa el correo: no es válido.",
   correosIguales: "Tu correo personal debe ser distinto del institucional.",
+  codigoReferidoFormato: "El código de referido tiene de 4 a 12 letras o números. Revísalo o déjalo vacío.",
+  codigoReferidoNoExiste: "Ese código de referido no existe. Revísalo o déjalo vacío.",
+  codigoReferidoPropio: "No puedes usar tu propio código de referido.",
 } as const;
 
 /** Texto opcional: sin espacios sobrantes; vacío → null. */
@@ -116,6 +120,18 @@ const esquemaAsesorId = z
   .string()
   .transform((v) => (v.trim() === "" ? null : v.trim()))
   .pipe(z.union([z.null(), z.uuid({ error: MENSAJES_AFILIACION.asesorLista })]));
+
+/**
+ * Código de referido opcional (20261202000000): vacío → null; en mayúsculas,
+ * sin espacios ni guiones. Aquí solo el formato: si existe lo revisa el
+ * servidor (lib/referidos/servidor.ts).
+ */
+const esquemaCodigoReferido = z
+  .string()
+  .optional()
+  .transform((v) => normalizarCodigoReferido(v ?? ""))
+  .refine((v) => v === "" || formatoCodigoValido(v), { error: MENSAJES_AFILIACION.codigoReferidoFormato })
+  .transform((v) => (v === "" ? null : v));
 
 /** Número de cuenta tal como lo escriben: se quitan espacios, puntos y guiones. */
 function normalizarNumeroCuenta(valor: string) {
@@ -210,6 +226,7 @@ const camposTexto = {
   /** CORREO PERSONAL: es el de Auth (el código de ingreso llega aquí). Columna `email`. */
   email: esquemaCorreoCon(MENSAJES_AFILIACION.correoPersonal),
   asesor_id: esquemaAsesorId,
+  codigo_referido: esquemaCodigoReferido,
   mensaje: textoOpcional(500, "El mensaje puede tener máximo 500 caracteres."),
   acepto_datos: z.literal(true, {
     error: "Debes autorizar el tratamiento de tus datos para enviar la solicitud.",
@@ -408,6 +425,7 @@ export function leerTextoAfiliacion(formData: FormData) {
     correo_institucional: textoDe(formData, "correo_institucional"),
     email: textoDe(formData, "email"),
     asesor_id: textoDe(formData, "asesor_id"),
+    codigo_referido: textoDe(formData, "codigo_referido"),
     mensaje: textoDe(formData, "mensaje"),
     acepto_datos: formData.get("acepto_datos") === "on",
   };
@@ -458,6 +476,7 @@ export function valoresDeTextoAfiliacion(entrada: EntradaAfiliacion | ValoresAfi
     correo_institucional: entrada.correo_institucional,
     email: entrada.email,
     asesor_id: entrada.asesor_id,
+    codigo_referido: entrada.codigo_referido,
     mensaje: entrada.mensaje,
     acepto_datos: entrada.acepto_datos,
   };

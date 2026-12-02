@@ -16,7 +16,7 @@ import {
   type TipoFotoPermitido,
 } from "@/lib/validaciones/afiliacion";
 import { erroresPorCampo } from "@/lib/validaciones/comunes";
-import { enviarAfiliacion, prepararSubidaFotos, type EstadoAfiliacion } from "./actions";
+import { enviarAfiliacion, prepararSubidaFotos, verificarCodigoReferido, type EstadoAfiliacion } from "./actions";
 
 const ESTADO_INICIAL: EstadoAfiliacion = {};
 const MENSAJE_SUBIDA_FALLO = "No pudimos subir tus fotos. Revisa tu conexión e intenta de nuevo.";
@@ -33,7 +33,16 @@ const MENSAJE_SUBIDA_FALLO = "No pudimos subir tus fotos. Revisa tu conexión e 
  * Pieza 3j (institución → grado, cuenta de nómina, dos correos, verificador de foto y
  * selfie con cámara) maquetada en components/pantallas/Afiliacion.tsx.
  */
-export function FormularioAfiliacion({ grados, asesores }: { grados: GradoCatalogo[]; asesores: Asesor[] }) {
+export function FormularioAfiliacion({
+  grados,
+  asesores,
+  referidos = null,
+}: {
+  grados: GradoCatalogo[];
+  asesores: Asesor[];
+  /** Programa de referidos encendido (con el código que traía el enlace) o null = sin campo. */
+  referidos?: { meta: number; monto: number; codigoInicial: string } | null;
+}) {
   const esquemaDatos = crearEsquemaDatosAfiliacion({ grados, asesores });
 
   async function procesar(previo: EstadoAfiliacion, formData: FormData): Promise<EstadoAfiliacion> {
@@ -54,6 +63,12 @@ export function FormularioAfiliacion({ grados, asesores }: { grados: GradoCatalo
         };
       }
       const fotos = localArchivos.data;
+
+      // 1b. Código de referido: se revisa antes de subir las fotos.
+      if (localTexto.data.codigo_referido) {
+        const revision = await verificarCodigoReferido(localTexto.data.codigo_referido, localTexto.data.cedula);
+        if (!revision.ok) return { errores: { codigo_referido: revision.error }, valores: texto };
+      }
       const campos = Object.keys(CAMPOS_FOTO) as CampoFoto[];
 
       // 2. URLs firmadas + subida directa.
@@ -110,6 +125,7 @@ export function FormularioAfiliacion({ grados, asesores }: { grados: GradoCatalo
       key={estado.n ?? 0}
       grados={grados}
       asesores={asesores}
+      referidos={referidos}
       accion={accion}
       cargando={enviando}
       errores={estado.errores}
