@@ -1,7 +1,7 @@
 -- ============================================================
 -- 2026-12-02 — Códigos de referido con bono (pedido de Sebas).
--- PROPUESTA: NO APLICADA en producción. Sebas la revisa y la aplica
--- (después de 20261201000000_dominio_correo_institucional_fijo). Idempotente.
+-- APLICADA en producción el 2026-12-02 (Sebas, desde el SQL Editor).
+-- Va después de 20261201000000_dominio_correo_institucional_fijo. Idempotente.
 --
 -- Reglas (decididas por Sebas el 2026-12-02):
 --  * Cada asociado activo tiene un código de referido. Al principio es
