@@ -6,6 +6,7 @@ import Link from "next/link";
 import { AccionesAfiliacion } from "./AccionesAfiliacion";
 import { AsignarAsesor } from "./AsignarAsesor";
 import { EditarSolicitudAfiliacion, type DatosSolicitudEditable } from "./EditarSolicitudAfiliacion";
+import { ReferidoSolicitud, type ReferidoDeSolicitud } from "./ReferidoSolicitud";
 import type { GradoCatalogo } from "@/lib/gradosCatalogo";
 import { ChipEstado, type EstadoAdmin } from "./ChipEstado";
 import { FotoAfiliacion } from "./FotoAfiliacion";
@@ -56,6 +57,8 @@ type Props = {
   asesores?: { id: string; nombre: string }[];
   /** «Editar datos de la solicitud»: solo llega para el admin con la solicitud pendiente o contactada. */
   edicion?: { datos: DatosSolicitudEditable; grados: GradoCatalogo[] } | null;
+  /** Código de referido de la solicitud (programa de referidos, 20261202000000). */
+  referido?: ReferidoDeSolicitud | null;
 };
 
 /**
@@ -65,7 +68,15 @@ type Props = {
  * propia URL (cada una es una página de servidor distinta, a diferencia de
  * créditos que no cambia de ruta).
  */
-export function PanelAfiliacionDetalle({ solicitud, fotos, hermanas, perfilAsociado, asesores = [], edicion = null }: Props) {
+export function PanelAfiliacionDetalle({
+  solicitud,
+  fotos,
+  hermanas,
+  perfilAsociado,
+  asesores = [],
+  edicion = null,
+  referido = null,
+}: Props) {
   const router = useRouter();
   const [toast, setToast] = useState<string | null>(null);
   const enlaceWhatsapp = enlaceWhatsappAfiliacion(solicitud.celular, solicitud.nombre);
@@ -189,6 +200,10 @@ export function PanelAfiliacionDetalle({ solicitud, fotos, hermanas, perfilAsoci
             selfie son de la misma persona. Si tienes dudas, contáctala por WhatsApp antes de aprobar.
           </span>
         </div>
+
+        {referido && (referido.codigo || referido.editable) ? (
+          <ReferidoSolicitud solicitudId={solicitud.id} referido={referido} onGuardado={setToast} />
+        ) : null}
 
         {edicion ? (
           <EditarSolicitudAfiliacion solicitud={edicion.datos} grados={edicion.grados} onGuardado={setToast} />

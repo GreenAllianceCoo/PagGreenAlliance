@@ -111,3 +111,9 @@ Formato (copiar debajo de la línea, uno por tarea):
 - Estado: En curso
 - Qué se hizo: causa: los 8 logos de convenios (public/convenios/logos, usados desde logo_path en producción) son WebP, y Safari en macOS 10.15 Catalina o anterior no abre WebP aunque sea Safari 14 o 15 (llega con macOS 11). Cada logo tiene ahora su copia PNG al lado y el componente ImagenCompatible sirve el WebP a navegadores modernos y el PNG a los viejos (landing, /cuenta, panel del convenio, Mi empresa, tarjetas de publicaciones y /admin/convenios). Las portadas de los videos de sedes pasan de WebP a JPG. Prueba unitaria que exige un PNG por cada WebP de public/. Unitarias 997/997, tsc, eslint y build ok; captura de la landing forzando los PNG.
 - Bloqueos o trabajo nuevo: fusionar y probar en el Mac antiguo después del despliegue. Pendiente aparte: las imágenes de promociones que suben los convenios se guardan en WebP (también fallarían en esos Mac) y un logo subido en WebP desde /admin tampoco se vería.
+
+## 2026-12-02 · sesion-principal
+- Actividades: 4.29, 6.45, 6.46 (programa de códigos de referido con bono)
+- Estado: Completado
+- Qué se hizo: migración 20261202000000 (códigos de referido) aplicada en producción por Sebas el 2026-12-02 desde el SQL Editor. Revisado: 4 tablas, 18 funciones, 3 triggers, programa activo (meta 5, $500.000) y ninguna función SECURITY DEFINER abierta a anónimos. El código no había llegado a main; se sube en un PR nuevo, rebasado sobre el PR #30. Unitarias 1007/1007.
+- Bloqueos o trabajo nuevo: los términos siguen como borrador hasta que conteste el abogado.

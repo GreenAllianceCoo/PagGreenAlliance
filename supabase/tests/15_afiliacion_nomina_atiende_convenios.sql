@@ -181,6 +181,10 @@ select set_eq(
                               'admin_cambiar_rol_equipo', 'admin_historial_equipo',
                               'estado_pausa_cuenta', 'admin_cambiar_pausa_cuenta', 'mis_avisos_pendientes',
                               'marcar_aviso_visto', 'admin_crear_aviso', 'admin_desactivar_aviso',
+                              -- Códigos de referido (20261202000000): se validan solas.
+                              'estado_programa_referidos', 'mi_codigo_referido', 'personalizar_codigo_referido',
+                              'admin_configurar_referidos', 'admin_actualizar_bono_referido', 'admin_cambiar_referido_solicitud',
+                              'admin_referidos', 'admin_referidos_de',
                               'admin_editar_datos_asociado', 'admin_editar_afiliacion'],
   'solo estas funciones security definer (que se validan solas) las ejecuta authenticated'
 );
