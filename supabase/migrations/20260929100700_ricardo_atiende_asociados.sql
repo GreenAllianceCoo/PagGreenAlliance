@@ -1,28 +1,21 @@
 -- ============================================================
 -- ga-auditor-supabase, 2026-09-29 — Requerimientos de Ricardo (spec §2.9, §6).
--- PROPUESTA DE DATOS: NO APLICADA en producción. Sebas la revisa y la aplica.
 -- Va después de 20260929100000_perfiles_atiende_asociados.sql.
 --
--- Ricardo Varón (cédula 1124998852) sigue siendo ADMIN y además atiende
--- asociados: aparece en el desplegable «Asesor» de /afiliacion y puede
--- tener clientes (asesor_id).
+-- Ricardo Varón sigue siendo ADMIN y además atiende asociados: aparece en
+-- el desplegable «Asesor» de /afiliacion y puede tener clientes (asesor_id).
 --
--- Solo toca su fila, y solo si sigue siendo admin. No cambia su rol.
--- En una base local (sin esa cédula) no hace nada.
+-- 2026-12-03 (revisión de seguridad): esta migración ya se aplicó en
+-- producción el 2026-09-29 y marcó su fila con atiende_asociados = true.
+-- Buscaba la fila por la cédula real, que se quitó del repositorio porque
+-- es público. Ahora no hace nada: el dato vive en la base (y en sus
+-- respaldos). Para marcar a otro admin, usa el interruptor «Atiende
+-- asociados» de /admin/asesores.
 -- Los asesores nuevos (Miguel Rueda, Rafael González, Nany Barón) NO se
 -- crean aquí: los crea Sebas desde /admin/asesores (spec §6).
--- Idempotente.
 -- ============================================================
 
 do $$
-declare
-  v_filas integer;
 begin
-  update public.perfiles
-     set atiende_asociados = true
-   where cedula = '1124998852'
-     and rol = 'admin'::public.rol_usuario
-     and not atiende_asociados;
-  get diagnostics v_filas = row_count;
-  raise notice 'Ricardo Varón (1124998852): % fila(s) actualizada(s) a atiende_asociados = true', v_filas;
+  raise notice '20260929100700: sin cambios (ya aplicada; ver comentario).';
 end $$;
