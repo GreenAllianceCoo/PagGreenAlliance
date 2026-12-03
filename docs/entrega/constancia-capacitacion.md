@@ -53,7 +53,7 @@ Marque con una **X** los temas vistos y anote en qué sesión.
 
 | N.º | Nombre completo | Cédula | Cargo o rol en la plataforma | Sesiones a las que asistió | Firma |
 |---|---|---|---|---|---|
-| 1 | Ricardo Varón Penagos | [cédula retirada] | Representante legal · administrador | ____________ | ______________ |
+| 1 | Ricardo Varón Penagos | ______________ | Representante legal · administrador | ____________ | ______________ |
 | 2 | ______________________ | ______________ | ______________ | ____________ | ______________ |
 | 3 | ______________________ | ______________ | ______________ | ____________ | ______________ |
 | 4 | ______________________ | ______________ | ______________ | ____________ | ______________ |
@@ -87,7 +87,7 @@ Nombre: Ricardo Varón Penagos
 
 Cargo: Representante legal
 
-C.C.: [cédula retirada] de Cumaribo, Vichada
+C.C.: ______________________
 
 &nbsp;
 
