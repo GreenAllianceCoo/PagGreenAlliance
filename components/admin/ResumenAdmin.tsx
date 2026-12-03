@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { TarjetaKpi } from "@/components/admin/TarjetaKpi";
 import { IconoSeccion } from "@/components/admin/IconoSeccion";
-import { IconoBilletera, IconoPersonaMas, IconoPersonas, IconoRegalo, IconoReloj } from "@/components/ui/Iconos";
+import { IconoBilletera, IconoInstitucion, IconoPersonaMas, IconoPersonas, IconoRegalo, IconoReloj } from "@/components/ui/Iconos";
 import { formatearPesos } from "@/lib/cuenta";
 import { GRUPOS_CREDITO } from "@/lib/gradosCatalogo";
 import type { MetricasAdmin } from "@/lib/admin/metricas";
@@ -106,7 +106,7 @@ export function ResumenAdmin({ metricas, alertasPendientes, soloLectura = false 
 
           <div className="flex flex-col gap-4">
             <section aria-labelledby="por-institucion" className="flex flex-col gap-3 rounded-20 bg-admin-superficie p-5">
-              <h2 id="por-institucion" className="m-0 flex items-center gap-2.5 font-display text-18 font-semibold"><IconoSeccion seccion="plataforma" />Por institución</h2>
+              <h2 id="por-institucion" className="m-0 flex items-center gap-2.5 font-display text-18 font-semibold"><IconoSeccion seccion="plataforma" icono={IconoInstitucion} />Por institución</h2>
               <div className="flex h-3 gap-1 overflow-hidden rounded-full" aria-hidden="true">
                 {instituciones.map(([inst, n], i) => (
                   <div key={inst} style={{ width: `${(n / totalInst) * 100}%` }} className="h-full">

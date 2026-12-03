@@ -196,18 +196,6 @@ export function IconoLibro(props: IconoProps) {
   );
 }
 
-/** Cuadrícula: resumen del admin. */
-export function IconoCuadricula(props: IconoProps) {
-  return (
-    <Base {...props}>
-      <rect x="4" y="4" width="7" height="7" rx="2" />
-      <rect x="13" y="4" width="7" height="7" rx="2" />
-      <rect x="4" y="13" width="7" height="7" rx="2" />
-      <rect x="13" y="13" width="7" height="7" rx="2" />
-    </Base>
-  );
-}
-
 /** Persona con «+»: afiliaciones. */
 export function IconoPersonaMas(props: IconoProps) {
   return (
@@ -242,37 +230,6 @@ export function IconoPersonas(props: IconoProps) {
   );
 }
 
-/** Insignia: asesores. */
-export function IconoInsignia(props: IconoProps) {
-  return (
-    <Base {...props}>
-      <circle cx="12" cy="9" r="5" />
-      <path d="M9 13.5L8 21l4-2 4 2-1-7.5" />
-    </Base>
-  );
-}
-
-/** Campana: alertas. */
-export function IconoCampana(props: IconoProps) {
-  return (
-    <Base {...props}>
-      <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z" />
-      <path d="M10 21h4" />
-    </Base>
-  );
-}
-
-/** Apretón de manos: convenios. */
-export function IconoApreton(props: IconoProps) {
-  return (
-    <Base {...props}>
-      <path d="M2 12l4-4 4 2 2-2 4 0 6 6" />
-      <path d="M7 13l4 4c.8.8 2 .8 2.8 0l4.2-4.2" />
-      <path d="M10 16l1.5 1.5" />
-    </Base>
-  );
-}
-
 /** Regalo: sorteo. */
 export function IconoRegalo(props: IconoProps) {
   return (
@@ -281,17 +238,6 @@ export function IconoRegalo(props: IconoProps) {
       <path d="M5 12v8h14v-8" />
       <path d="M12 8v12" />
       <path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8c3 0 6-.5 6-1.5S14 4 12 8z" />
-    </Base>
-  );
-}
-
-/** Controles deslizantes: plataforma. */
-export function IconoAjustes(props: IconoProps) {
-  return (
-    <Base {...props}>
-      <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
-      <circle cx="16" cy="7" r="2" />
-      <circle cx="10" cy="17" r="2" />
     </Base>
   );
 }
@@ -306,34 +252,178 @@ export function IconoReloj(props: IconoProps) {
   );
 }
 
-/** Flechas en ciclo: cambios. */
-export function IconoCambios(props: IconoProps) {
-  return (
-    <Base {...props}>
-      <path d="M20 8a8 8 0 0 0-14.5-2L4 8" />
-      <path d="M4 4v4h4" />
-      <path d="M4 16a8 8 0 0 0 14.5 2l1.5-2" />
-      <path d="M20 20v-4h-4" />
-    </Base>
-  );
-}
-
-/** Pantalla: demostración. */
-export function IconoPantalla(props: IconoProps) {
-  return (
-    <Base {...props}>
-      <rect x="3" y="4" width="18" height="12" rx="2" />
-      <path d="M8 20h8M12 16v4" />
-    </Base>
-  );
-}
-
 /** Lápiz: editar. */
 export function IconoLapiz(props: IconoProps) {
   return (
     <Base {...props}>
       <path d="M4 20l1-4L16 5l3 3L8 19l-4 1z" />
       <path d="M14 7l3 3" />
+    </Base>
+  );
+}
+
+/* Íconos del menú del admin (dic-2026): uno por pestaña, según lo que hace cada una. */
+
+/** Panel con barras: tablero de cifras (Resumen del admin). */
+export function IconoTablero(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="4" />
+      <path d="M8 16v-3" />
+      <path d="M12 16V8" />
+      <path d="M16 16v-5" />
+    </Base>
+  );
+}
+
+/** Hoja con «+»: solicitudes de afiliación. */
+export function IconoSolicitud(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5" />
+      <path d="M12 11v6" />
+      <path d="M9 14h6" />
+    </Base>
+  );
+}
+
+/** Billete: créditos. */
+export function IconoBillete(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <rect x="2.5" y="6" width="19" height="12" rx="2.5" />
+      <circle cx="12" cy="12" r="2.5" />
+      <path d="M6 12h.01" />
+      <path d="M18 12h.01" />
+    </Base>
+  );
+}
+
+/** Carné con foto: directorio de asociados. */
+export function IconoCarne(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+      <circle cx="8.5" cy="10.5" r="2" />
+      <path d="M5.5 15.5a3 3 0 0 1 6 0" />
+      <path d="M14.5 10h4" />
+      <path d="M14.5 14h3" />
+    </Base>
+  );
+}
+
+/** Persona con diadema de atención: asesores. */
+export function IconoAsesor(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <circle cx="12" cy="10" r="3" />
+      <path d="M5.5 10.5a6.5 6.5 0 0 1 13 0" />
+      <path d="M5.5 10.5v2" />
+      <path d="M18.5 10.5v2a2.5 2.5 0 0 1-2.5 2.5h-1.5" />
+      <path d="M6.5 21a5.5 5.5 0 0 1 11 0" />
+    </Base>
+  );
+}
+
+/** Campana con punto de pendiente: alertas. */
+export function IconoAviso(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <path d="M18 11.5V16l2 2H4l2-2v-5a6 6 0 0 1 8.4-5.5" />
+      <path d="M10 21h4" />
+      <circle cx="18.5" cy="5.5" r="2.5" />
+    </Base>
+  );
+}
+
+/** Local con toldo: empresas en convenio. */
+export function IconoLocal(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <path d="M4 11v9h16v-9" />
+      <path d="M3 8l2-4h14l2 4" />
+      <path d="M3 8a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
+      <path d="M10 20v-5h4v5" />
+    </Base>
+  );
+}
+
+/** Boleta de rifa troquelada: sorteo. */
+export function IconoBoleta(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" />
+      <path d="M15 7v2" />
+      <path d="M15 11v2" />
+      <path d="M15 15v2" />
+    </Base>
+  );
+}
+
+/** Persona que invita a otra: referidos. */
+export function IconoInvitar(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <circle cx="8" cy="8" r="3.5" />
+      <path d="M2 20a6 6 0 0 1 10.5-4" />
+      <path d="M15 13.5h6.5" />
+      <path d="M18.5 10.5l3 3-3 3" />
+    </Base>
+  );
+}
+
+/** Interruptor: abrir o pausar la plataforma. */
+export function IconoInterruptor(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <rect x="2" y="7" width="20" height="10" rx="5" />
+      <circle cx="16" cy="12" r="2.5" />
+    </Base>
+  );
+}
+
+/** Reloj con flecha hacia atrás: historial. */
+export function IconoHistorial(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" />
+      <path d="M3 4v4h4" />
+      <path d="M12 8v4l3 2" />
+    </Base>
+  );
+}
+
+/** Hoja con lápiz: cambios en los datos de un asociado. */
+export function IconoHojaEditada(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <path d="M12 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v3" />
+      <path d="M14 3v5h5" />
+      <path d="M19.5 14.5l1.5 1.5-5 5h-1.5V19.5z" />
+    </Base>
+  );
+}
+
+/** Pantalla con «play»: demostración. */
+export function IconoPantallaPlay(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8" />
+      <path d="M12 16v4" />
+      <path d="M10.5 7.8l3.6 2.2-3.6 2.2z" />
+    </Base>
+  );
+}
+
+/** Edificio con columnas: institución (Policía, Ejército). */
+export function IconoInstitucion(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <path d="M3 9l9-5 9 5" />
+      <path d="M4 20h16" />
+      <path d="M6 10v7M10 10v7M14 10v7M18 10v7" />
     </Base>
   );
 }
