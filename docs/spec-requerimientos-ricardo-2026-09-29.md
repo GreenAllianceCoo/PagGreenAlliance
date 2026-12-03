@@ -202,11 +202,13 @@ Los textos van **literales** de «REQUERIMIENTO DE PAGINA WEB 2.pdf», páginas 
 
 | Nombre | Cédula | Correo |
 |---|---|---|
-| Miguel Rueda | [cédula retirada] | [correo retirado] |
-| Rafael González | [cédula retirada] | [correo retirado] |
-| Nany Barón | [cédula retirada] | [correo retirado] |
+| Miguel Rueda | (en el panel) | (en el panel) |
+| Rafael González | (en el panel) | (en el panel) |
+| Nany Barón | (en el panel) | (en el panel) |
 
-Ricardo Varón (cédula [cédula retirada]) sigue como admin y queda con `atiende_asociados = true`. Eso lo hace la migración propuesta, con un `update` por cédula que Sebas revisa.
+Las cédulas y correos de los asesores no se guardan en el repositorio (es público): están en /admin/asesores.
+
+Ricardo Varón sigue como admin y queda con `atiende_asociados = true`. Eso lo hace la migración propuesta, con un `update` sobre su fila que Sebas revisa.
 
 ## 7. Selfie en vivo: opciones (solo informativo)
 
