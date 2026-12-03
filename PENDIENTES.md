@@ -1,6 +1,6 @@
 # Green Alliance — pendientes
 
-Actualizado: 23-oct-2026 (PR #13 develop → main fusionado y desplegado en Vercel; migraciones 20261022000000 y 20261023000000 aplicadas, falta correr pgTAP 35 y 36 cuando haya Docker).
+Actualizado: 3-dic-2026 (revisión de seguridad hecha; PR #33 y #34 fusionados; pendientes: confirmar registro libre apagado en Supabase y decidir repositorio privado o reescribir historial).
 
 ## Dónde quedamos
 
