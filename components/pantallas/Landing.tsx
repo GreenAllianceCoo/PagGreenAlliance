@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ComprobanteSolicitud } from "@/components/pantallas/landing/ComprobanteSolicitud";
+import { MenuEncabezado } from "@/components/pantallas/landing/MenuEncabezado";
 import { ListaConvenios } from "@/components/pantallas/ListaConvenios";
 import { MatrizCirculos } from "@/components/pantallas/landing/MatrizCirculos";
 import { IconoAbajo, IconoUbicacion, IconoWhatsapp } from "@/components/ui/Iconos";
@@ -39,9 +40,6 @@ const PILDORA_BASE =
   "inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full px-7 text-17 font-semibold no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:px-8";
 const PILDORA_PRIMARIA = `${PILDORA_BASE} bg-ga-verde text-white hover:bg-ga-verde-oscuro`;
 const PILDORA_SECUNDARIA = `${PILDORA_BASE} bg-white text-ga-navy shadow-[inset_0_0_0_1.5px_var(--ga-navy)] hover:bg-ga-fondo-suave`;
-
-const ENLACE_NAV_DESKTOP =
-  "hidden text-16 font-semibold text-ga-navy no-underline hover:text-ga-verde lg:inline";
 
 // Mancha orgánica de la casa (fase 2): una sola forma, siempre abajo a la
 // derecha y tono sobre tono, para que todas las secciones lleven el mismo
@@ -98,23 +96,14 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
     <div className="flex min-h-dvh flex-col overflow-x-clip bg-ga-fondo-suave">
       {/* Encabezado: píldora blanca flotante (pieza 2a), del mismo ancho que las secciones. */}
       <header className={`${CONTENEDOR} pb-0 pt-4`}>
-        <div className="flex h-15 items-center justify-between gap-3 rounded-full bg-white pl-4 pr-2 lg:h-[68px] lg:pl-5 lg:pr-3 lg:shadow-pildora">
-          <Link href="/" aria-label="Cooperativa Green Alliance, inicio" className="block h-11 w-logo min-w-0 shrink">
-            <Logo tone="dark" />
-          </Link>
-          <nav aria-label="Principal" className="flex shrink-0 items-center gap-7">
-            <a href="#c-apoyos" className={ENLACE_NAV_DESKTOP}>
-              Apoyos
-            </a>
-            <a href="#c-como-funciona" className={ENLACE_NAV_DESKTOP}>
-              Cómo funciona
-            </a>
-            <a href="#c-convenios" className={ENLACE_NAV_DESKTOP}>
-              Convenios
-            </a>
-            <Link href="/afiliacion" className={ENLACE_NAV_DESKTOP}>
-              Afíliate
+        <div className="flex h-15 items-center justify-between gap-3 rounded-full bg-white pl-3 pr-2 lg:h-[68px] lg:pl-4 lg:pr-3 lg:shadow-pildora">
+          <div className="flex min-w-0 items-center gap-2.5 lg:gap-3">
+            <MenuEncabezado />
+            <Link href="/" aria-label="Cooperativa Green Alliance, inicio" className="block h-11 w-logo min-w-0 shrink">
+              <Logo tone="dark" />
             </Link>
+          </div>
+          <nav aria-label="Principal" className="flex shrink-0 items-center">
             {/* Con sesión activa, proxy.ts redirige /ingresar → /cuenta. */}
             <Link
               href="/ingresar"
