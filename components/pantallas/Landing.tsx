@@ -41,6 +41,8 @@ const PILDORA_BASE =
 const PILDORA_PRIMARIA = `${PILDORA_BASE} bg-ga-verde text-white hover:bg-ga-verde-oscuro`;
 const PILDORA_SECUNDARIA = `${PILDORA_BASE} bg-white text-ga-navy shadow-[inset_0_0_0_1.5px_var(--ga-navy)] hover:bg-ga-fondo-suave`;
 
+const ENLACE_NAV_DESKTOP = "hidden text-16 font-semibold text-ga-navy no-underline hover:text-ga-verde lg:inline";
+
 // Mancha orgánica de la casa (fase 2): una sola forma, siempre abajo a la
 // derecha y tono sobre tono, para que todas las secciones lleven el mismo
 // decorado. El hero conserva sus manchas propias.
@@ -103,11 +105,14 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
               <Logo tone="dark" />
             </Link>
           </div>
-          <nav aria-label="Principal" className="flex shrink-0 items-center">
+          <nav aria-label="Principal" className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <Link href="/afiliacion" className={ENLACE_NAV_DESKTOP}>
+              Afíliate
+            </Link>
             {/* Con sesión activa, proxy.ts redirige /ingresar → /cuenta. */}
             <Link
               href="/ingresar"
-              className="inline-flex h-11 items-center rounded-full bg-ga-verde px-5 text-15 font-semibold text-white no-underline hover:bg-ga-verde-oscuro lg:h-12 lg:px-6 lg:text-16"
+              className="inline-flex h-11 items-center rounded-full bg-ga-verde px-4 text-15 font-semibold text-white no-underline hover:bg-ga-verde-oscuro lg:h-12 lg:px-6 lg:text-16"
             >
               Ingresar
             </Link>
