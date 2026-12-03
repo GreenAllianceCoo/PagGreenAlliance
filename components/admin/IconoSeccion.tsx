@@ -1,16 +1,17 @@
 import {
-  IconoAjustes,
-  IconoApreton,
-  IconoBilletera,
-  IconoCambios,
-  IconoCampana,
-  IconoCuadricula,
-  IconoInsignia,
-  IconoPantalla,
-  IconoPersonaMas,
-  IconoPersonas,
-  IconoRegalo,
-  IconoReloj,
+  IconoAsesor,
+  IconoAviso,
+  IconoBillete,
+  IconoBoleta,
+  IconoCarne,
+  IconoHistorial,
+  IconoHojaEditada,
+  IconoInterruptor,
+  IconoInvitar,
+  IconoLocal,
+  IconoPantallaPlay,
+  IconoSolicitud,
+  IconoTablero,
 } from "@/components/ui/Iconos";
 import { cx } from "@/components/ui/cx";
 import type { Seccion } from "./secciones";
@@ -32,25 +33,39 @@ export const TONO_SECCION: Record<Seccion, { texto: string; fondo: string }> = {
   demo: { texto: "text-admin-texto-2", fondo: "bg-admin-gris-fondo" },
 };
 
-const ICONOS: Record<Seccion, typeof IconoCuadricula> = {
-  resumen: IconoCuadricula,
-  afiliaciones: IconoPersonaMas,
-  creditos: IconoBilletera,
-  asociados: IconoPersonas,
-  asesores: IconoInsignia,
-  alertas: IconoCampana,
-  convenios: IconoApreton,
-  sorteo: IconoRegalo,
-  referidos: IconoApreton,
-  plataforma: IconoAjustes,
-  historial: IconoReloj,
-  cambios: IconoCambios,
-  demo: IconoPantalla,
+/** Un ícono por pestaña, según lo que se hace en ella (ninguno se repite). */
+const ICONOS: Record<Seccion, typeof IconoTablero> = {
+  resumen: IconoTablero,
+  afiliaciones: IconoSolicitud,
+  creditos: IconoBillete,
+  asociados: IconoCarne,
+  asesores: IconoAsesor,
+  alertas: IconoAviso,
+  convenios: IconoLocal,
+  sorteo: IconoBoleta,
+  referidos: IconoInvitar,
+  plataforma: IconoInterruptor,
+  historial: IconoHistorial,
+  cambios: IconoHojaEditada,
+  demo: IconoPantallaPlay,
 };
 
-/** Ícono de la sección dentro de un cuadro con su tono. Decorativo: la etiqueta va al lado. */
-export function IconoSeccion({ seccion, tamano = "md", className }: { seccion: Seccion; tamano?: "sm" | "md" | "lg"; className?: string }) {
-  const Icono = ICONOS[seccion];
+/**
+ * Ícono de la sección dentro de un cuadro con su tono. Decorativo: la etiqueta va al lado.
+ * `icono` cambia solo el dibujo y conserva el tono de la sección (p. ej. «Por institución» en el Resumen).
+ */
+export function IconoSeccion({
+  seccion,
+  tamano = "md",
+  className,
+  icono,
+}: {
+  seccion: Seccion;
+  tamano?: "sm" | "md" | "lg";
+  className?: string;
+  icono?: typeof IconoTablero;
+}) {
+  const Icono = icono ?? ICONOS[seccion];
   const tono = TONO_SECCION[seccion];
   const caja = { sm: "h-6 w-6 rounded-6", md: "h-8 w-8 rounded-10", lg: "h-11 w-11 rounded-14" }[tamano];
   return (

@@ -1,6 +1,6 @@
 # Green Alliance — pendientes
 
-Actualizado: 3-dic-2026 (revisión de seguridad hecha; PR #33 y #34 fusionados; pendientes: confirmar registro libre apagado en Supabase y decidir repositorio privado o reescribir historial).
+Actualizado: 3-dic-2026 (logos de convenios sin fondo blanco e íconos nuevos del menú admin, en PR #36; revisión de seguridad hecha; pendientes: confirmar registro libre apagado en Supabase y decidir repositorio privado o reescribir historial).
 
 ## Dónde quedamos
 
