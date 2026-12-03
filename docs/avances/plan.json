@@ -1,6 +1,6 @@
 {
   "parametros": {
-    "actualizado": "2026-12-02",
+    "actualizado": "2026-12-03",
     "bloques_por_semana": 10,
     "nota_bloque": "1 bloque = 1 punto de peso ≈ media jornada de trabajo. Se puede cambiar en la hoja Resumen."
   },
@@ -1780,6 +1780,56 @@
       "agente": "Cooperativa",
       "bloqueo": "Falta del abogado de la cooperativa: revisar el borrador y definir plazo de pago y retenciones.",
       "nota": "02-dic: términos publicados como BORRADOR; meta y monto se muestran en vivo."
+    },
+    {
+      "id": "6.47",
+      "fase": 6,
+      "actividad": "Revisión de seguridad del sitio, del repositorio y de Supabase (metodología Claude-BugHunter); PR #33 (Next.js 16.5.0, zod 4.6.7) y PR #34 (datos personales fuera del repositorio)",
+      "peso": 2,
+      "depende": [],
+      "estado": "Hecho",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "03-dic: RLS, funciones SECURITY DEFINER, buckets, Server Actions y rutas protegidas sin fallas; npm audit de 1 crítica y 1 alta a 0."
+    },
+    {
+      "id": "6.48",
+      "fase": 6,
+      "actividad": "Confirmar en Supabase que «Allow new users to sign up» está apagado y revisar los límites de verificación del código",
+      "peso": 1,
+      "depende": [
+        "6.47"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "03-dic: si estuviera encendido, una cuenta nueva quedaría como asociado activo."
+    },
+    {
+      "id": "6.49",
+      "fase": 6,
+      "actividad": "Decidir si se hace privado el repositorio o se reescribe el historial de git para borrar cédulas y correos personales de asesores y admin",
+      "peso": 1,
+      "depende": [
+        "6.47"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "03-dic: los datos ya salieron del código (PR #34) pero siguen en el historial de git."
+    },
+    {
+      "id": "6.50",
+      "fase": 6,
+      "actividad": "Endurecimiento menor: /api/cuenta-inactiva cierra sesión por POST (hoy GET) y poweredByHeader:false en next.config",
+      "peso": 1,
+      "depende": [
+        "6.47"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "03-dic: hallazgos menores de la revisión de seguridad."
     }
   ],
   "pendientes": [
@@ -3410,6 +3460,39 @@
       "estado": "Bloqueado",
       "gantt": "6.46",
       "nota": "02-dic: borrador en /terminos-referidos."
+    },
+    {
+      "id": "P-149",
+      "categoria": "Configuración",
+      "area": "Supabase",
+      "tarea": "Confirmar que el registro libre de usuarios («Allow new users to sign up») está apagado en Supabase y revisar los límites de verificación del código",
+      "responsable": "Sebas",
+      "prioridad": "Alta",
+      "estado": "Pendiente",
+      "gantt": "6.48",
+      "nota": "03-dic: revisión de seguridad."
+    },
+    {
+      "id": "P-150",
+      "categoria": "Seguridad",
+      "area": "Repositorio",
+      "tarea": "Decidir: hacer privado el repositorio o reescribir el historial de git para borrar los datos personales (cédulas y correos)",
+      "responsable": "Sebas",
+      "prioridad": "Alta",
+      "estado": "Pendiente",
+      "gantt": "6.49",
+      "nota": "03-dic: ya quitados del código en el PR #34; siguen en el historial."
+    },
+    {
+      "id": "P-151",
+      "categoria": "Seguridad",
+      "area": "Código",
+      "tarea": "Logout por POST en /api/cuenta-inactiva y poweredByHeader:false (menor)",
+      "responsable": "Sesión principal",
+      "prioridad": "Baja",
+      "estado": "Pendiente",
+      "gantt": "6.50",
+      "nota": "03-dic: hallazgos menores de la revisión."
     }
   ],
   "bitacora": [
@@ -4336,6 +4419,13 @@
       "tareas": "4.29, 6.45, 6.46 (P-147, P-148)",
       "cambio": "Códigos de referido con bono implementados; falta migrar, desplegar y revisión jurídica",
       "detalle": "Actividad nueva 4.29 En curso (peso 5): código por asociado, cuadro en /cuenta, casilla en /afiliacion, código en la ficha de solicitud, /admin/referidos con flujo del bono de $500.000 al 5.º referido y términos en borrador. Migración 20261202000000 sin aplicar (pgTAP 40 26/26, unitarias 1005/1005, tsc y build ok). Nuevas 6.45 (aplicar migración y desplegar, Sebas) y 6.46 (revisión jurídica, Bloqueada por el abogado). Listas blancas de 00_ y 15_ ya desactualizadas antes del cambio."
+    },
+    {
+      "fecha": "2026-12-03",
+      "agente": "sesión principal",
+      "tareas": "6.47, 6.48, 6.49, 6.50 (P-149, P-150, P-151)",
+      "cambio": "Revisión de seguridad hecha; PR #33 y #34 fusionados; quedan 3 pendientes",
+      "detalle": "Revisión de solo lectura sin fallas en RLS, funciones, buckets, Server Actions ni rutas. #33 actualiza Next.js a 16.5.0 y zod a 4.6.7 (npm audit a 0); #34 quita datos personales del repositorio. Nuevas: 6.47 Hecho; 6.48 y 6.49 a cargo de Sebas (confirmar registro libre apagado; decidir repositorio privado o reescribir historial); 6.50 menor (logout por POST y poweredByHeader:false)."
     }
   ]
 }
