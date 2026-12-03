@@ -352,14 +352,14 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
                     </span>
                   </summary>
                   <div className="px-4 pb-4 lg:px-5 lg:pb-5">
-                    {/* Video vertical: alto limitado para que no ocupe toda la pantalla. */}
+                    {/* Video vertical: alto fijo y limitado (sin aspect-ratio, que Safari < 15 ignora). */}
                     <video
                       controls
                       playsInline
                       preload="none"
                       poster={sede.portada}
                       aria-label={`Video de la ${sede.nombre.toLowerCase()}`}
-                      className="mx-auto aspect-[9/16] max-h-[520px] w-full max-w-[300px] rounded-18 bg-black object-contain"
+                      className="mx-auto block h-[520px] max-h-[75vh] w-full max-w-[300px] rounded-18 bg-black object-contain"
                     >
                       <source src={sede.video} type="video/mp4" />
                     </video>

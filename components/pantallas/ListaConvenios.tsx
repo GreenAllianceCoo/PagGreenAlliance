@@ -119,12 +119,14 @@ function DetalleConvenio({
         </div>
         {medio?.tipo === "video" ? (
           // Sin autoplay; el arrastre de la hoja vive solo en el «grip», no captura los gestos del video.
+          // Alto fijo (no aspect-ratio): Safari < 15 lo ignora y el video vertical, al reproducirse,
+          // crecía más que la pantalla y dejaba los controles fuera de la vista.
           <video
             controls
             playsInline
             preload="none"
             aria-label={`Video de ${convenio.nombre}`}
-            className="aspect-video w-full rounded-22 bg-ga-navy object-contain"
+            className="block h-[220px] w-full rounded-22 bg-ga-navy object-contain sm:h-[315px]"
           >
             <source src={medio.src} type="video/mp4" />
           </video>
