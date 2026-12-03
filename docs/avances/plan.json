@@ -1830,6 +1830,32 @@
       "origen": "Agregado",
       "agente": "sesión principal",
       "nota": "03-dic: hallazgos menores de la revisión de seguridad."
+    },
+    {
+      "id": "5.20",
+      "fase": 5,
+      "actividad": "Logos de convenios sin fondo blanco (8 logos transparentes, WebP + PNG; Motofest reescalado x4) e íconos del menú admin rediseñados por función (13)",
+      "peso": 2,
+      "depende": [
+        "5.9"
+      ],
+      "estado": "En curso",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "03-dic: en el PR #36 (https://github.com/GreenAllianceCoo/PagGreenAlliance/pull/36), falta fusionar. Sebas aprobó el prototipo."
+    },
+    {
+      "id": "5.21",
+      "fase": 5,
+      "actividad": "Conseguir de Motofest un logo en mejor calidad (el original es de 246 px)",
+      "peso": 1,
+      "depende": [
+        "5.20"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "03-dic: hoy se usa una versión reescalada con ESRGAN."
     }
   ],
   "pendientes": [
@@ -3493,6 +3519,28 @@
       "estado": "Pendiente",
       "gantt": "6.50",
       "nota": "03-dic: hallazgos menores de la revisión."
+    },
+    {
+      "id": "P-152",
+      "categoria": "Funcionalidad",
+      "area": "Convenios y admin",
+      "tarea": "Fusionar el PR #36: logos de convenios sin fondo blanco e íconos nuevos del menú admin",
+      "responsable": "Sesión principal",
+      "prioridad": "Baja",
+      "estado": "En curso",
+      "gantt": "5.20",
+      "nota": "03-dic: hecho en el PR #36, falta fusionar."
+    },
+    {
+      "id": "P-153",
+      "categoria": "Dato de la cooperativa",
+      "area": "Convenios",
+      "tarea": "Pedir a Motofest un logo en mejor calidad (el original es de 246 px)",
+      "responsable": "Sebas",
+      "prioridad": "Baja",
+      "estado": "Pendiente",
+      "gantt": "5.21",
+      "nota": "03-dic: se usa una versión reescalada x4."
     }
   ],
   "bitacora": [
@@ -4426,6 +4474,13 @@
       "tareas": "6.47, 6.48, 6.49, 6.50 (P-149, P-150, P-151)",
       "cambio": "Revisión de seguridad hecha; PR #33 y #34 fusionados; quedan 3 pendientes",
       "detalle": "Revisión de solo lectura sin fallas en RLS, funciones, buckets, Server Actions ni rutas. #33 actualiza Next.js a 16.5.0 y zod a 4.6.7 (npm audit a 0); #34 quita datos personales del repositorio. Nuevas: 6.47 Hecho; 6.48 y 6.49 a cargo de Sebas (confirmar registro libre apagado; decidir repositorio privado o reescribir historial); 6.50 menor (logout por POST y poweredByHeader:false)."
+    },
+    {
+      "fecha": "2026-12-03",
+      "agente": "sesión principal",
+      "tareas": "5.20, 5.21 (P-152, P-153)",
+      "cambio": "Logos de convenios sin fondo blanco e íconos del admin nuevos, en PR #36",
+      "detalle": "Los 8 logos de public/convenios/logos/ quedaron transparentes, recortados y con WebP + PNG; Motofest reescalado x4 con ESRGAN. Los 13 íconos del menú admin se rediseñaron por función (Convenios y Referidos ya no comparten). Prototipo aprobado por Sebas. Falta fusionar el PR #36. Nueva 5.21: pedir a Motofest un logo mejor (Sebas)."
     }
   ]
 }
