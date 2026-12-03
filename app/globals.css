@@ -233,3 +233,26 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Mac antiguos: Safari < 15.4 no entiende la unidad dvh y descarta la regla
+ * entera. Sin esto, la ventana de un convenio (Modal, max-h-[85dvh]) no tiene
+ * alto máximo, se sale de la pantalla y no se puede llegar a los controles
+ * del video. Con vh se ve casi igual.
+ */
+@supports not (height: 1dvh) {
+  .min-h-dvh {
+    min-height: 100vh;
+  }
+  .max-h-\[85dvh\] {
+    max-height: 85vh;
+  }
+  @media (min-width: 1024px) {
+    .lg\:min-h-dvh {
+      min-height: 100vh;
+    }
+    .lg\:max-h-\[80dvh\] {
+      max-height: 80vh;
+    }
+  }
+}
