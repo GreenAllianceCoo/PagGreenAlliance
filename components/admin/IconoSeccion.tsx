@@ -10,6 +10,7 @@ import {
   IconoInvitar,
   IconoLocal,
   IconoPantallaPlay,
+  IconoPerfil,
   IconoSolicitud,
   IconoTablero,
 } from "@/components/ui/Iconos";
@@ -31,6 +32,7 @@ export const TONO_SECCION: Record<Seccion, { texto: string; fondo: string }> = {
   historial: { texto: "text-admin-violeta", fondo: "bg-admin-violeta-fondo" },
   cambios: { texto: "text-admin-texto-2", fondo: "bg-admin-gris-fondo" },
   demo: { texto: "text-admin-texto-2", fondo: "bg-admin-gris-fondo" },
+  perfil: { texto: "text-admin-verde-2", fondo: "bg-admin-verde-fondo" },
 };
 
 /** Un ícono por pestaña, según lo que se hace en ella (ninguno se repite). */
@@ -48,6 +50,7 @@ const ICONOS: Record<Seccion, typeof IconoTablero> = {
   historial: IconoHistorial,
   cambios: IconoHojaEditada,
   demo: IconoPantallaPlay,
+  perfil: IconoPerfil,
 };
 
 /**

@@ -750,6 +750,18 @@ export function leerFormularioEditarAsesor(formData: FormData) {
   };
 }
 
+/** «Mi perfil» (admin, secretario o asesor, lo suyo): celular, descripción y si quita la foto. El nombre no. */
+export const esquemaMiPerfil = esquemaEditarAsesor.pick({ telefono: true, descripcion: true, quitarFoto: true });
+export type CampoMiPerfil = "telefono" | "descripcion" | "foto";
+
+export function leerFormularioMiPerfil(formData: FormData) {
+  return {
+    telefono: textoDe(formData, "telefono"),
+    descripcion: textoDe(formData, "descripcion"),
+    quitarFoto: textoDe(formData, "quitarFoto") === "true" ? "true" : "false",
+  };
+}
+
 /** «Eliminar» un asesor o secretario: a quién pasan sus clientes (vacío = sin asesor) y motivo. */
 export const esquemaEliminarAsesor = z.object({
   perfilId: z.uuid({ error: "Falta la persona." }),

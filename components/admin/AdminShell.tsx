@@ -41,6 +41,7 @@ const TONO_CHIP: Record<Seccion, string> = {
   historial: "bg-admin-superficie-2 text-admin-texto-2",
   cambios: "bg-admin-superficie-2 text-admin-texto-2",
   demo: "bg-admin-superficie-2 text-admin-texto-2",
+  perfil: "bg-admin-superficie-2 text-admin-texto-2",
 };
 
 /**

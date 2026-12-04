@@ -23,12 +23,14 @@ export const SECCIONES = [
   // Solo admin (8-nov): cada cambio en los asociados (datos con antes/después, fotos, proceso y sus PDF).
   { href: "/admin/cambios", etiqueta: "Cambios", clave: "cambios" },
   { href: "/admin/demo", etiqueta: "Demostración", clave: "demo" },
+  // Admin y secretaría (4-dic): su carné, su foto y sus datos.
+  { href: "/admin/perfil", etiqueta: "Mi perfil", clave: "perfil" },
 ] as const;
 
 export type Seccion = (typeof SECCIONES)[number]["clave"];
 
-/** Lo que ve un secretario en el menú: Créditos y Asociados en solo lectura (el servidor además rechaza el resto). */
-export const SECCIONES_SECRETARIO: readonly Seccion[] = ["resumen", "afiliaciones", "creditos", "asociados"];
+/** Lo que ve un secretario en el menú: Créditos y Asociados en solo lectura, y su perfil (el servidor además rechaza el resto). */
+export const SECCIONES_SECRETARIO: readonly Seccion[] = ["resumen", "afiliaciones", "creditos", "asociados", "perfil"];
 
 /** Secciones que muestra el menú según el rol. */
 export function seccionesDelRol(rol: "admin" | "secretario") {

@@ -32,3 +32,14 @@ export function fotoDemoDeQuienesSomos(
   const directivo = EQUIPO_DIRECTIVO.find((d) => palabras(d.nombre).every((p) => delUsuario.has(p)));
   return directivo?.foto ?? FOTO_EQUIPO_POR_DEFECTO;
 }
+
+/** Cargo del equipo directivo fijo (CEO, COO, CTO) cuyo nombre coincide, o null. Mismo criterio que la foto. */
+export function cargoDirectivo(nombreCompleto: string): string | null {
+  const delUsuario = new Set(palabras(nombreCompleto));
+  return EQUIPO_DIRECTIVO.find((d) => palabras(d.nombre).every((p) => delUsuario.has(p)))?.cargo ?? null;
+}
+
+/** ¿La foto que se ve es la que el propio integrante subió (y no la de la página o el avatar)? */
+export function tieneFotoPropia(fotoPublicaPath: string | null | undefined): boolean {
+  return Boolean(fotoPublicaPath && rutaFotoEquipoValida(fotoPublicaPath));
+}

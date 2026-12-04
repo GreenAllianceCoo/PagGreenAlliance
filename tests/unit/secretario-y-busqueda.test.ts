@@ -91,8 +91,8 @@ describe("rol al crear equipo (esquemaCrearAsesor)", () => {
 
 describe("menú por rol", () => {
   it("el secretario ve Resumen, Afiliaciones, Créditos y Asociados (y nada más)", () => {
-    expect(seccionesDelRol("secretario").map((s) => s.clave)).toEqual(["resumen", "afiliaciones", "creditos", "asociados"]);
-    expect([...SECCIONES_SECRETARIO]).toEqual(["resumen", "afiliaciones", "creditos", "asociados"]);
+    expect(seccionesDelRol("secretario").map((s) => s.clave)).toEqual(["resumen", "afiliaciones", "creditos", "asociados", "perfil"]);
+    expect([...SECCIONES_SECRETARIO]).toEqual(["resumen", "afiliaciones", "creditos", "asociados", "perfil"]);
   });
   it("el Historial del equipo es solo del admin", () => {
     expect(seccionesDelRol("secretario").map((s) => s.clave)).not.toContain("historial");
