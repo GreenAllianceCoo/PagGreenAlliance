@@ -4,7 +4,7 @@ import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { exigirAdmin } from "@/lib/admin/servidor";
 import { referidosDemo, CODIGO_REFERIDO_DEMO } from "@/lib/admin/cuentaDemo";
 import { cargarPaquetesDemo } from "@/lib/asesor/cargarPaquetesDemo";
-import { fotoDemoDeQuienesSomos } from "@/lib/equipo/fotoDemo";
+import { fotoDemoDeQuienesSomos, nombreParaMostrar } from "@/lib/equipo/fotoDemo";
 import { cargarCatalogoGrados } from "@/lib/grados";
 import { cargarConveniosAutenticados } from "@/lib/conveniosServidor";
 import { rutaAfiliacionConCodigo } from "@/lib/referidos/codigo";
@@ -48,10 +48,12 @@ export default async function AdminDemoPage() {
       encabezado={<EncabezadoAdmin nombre={nombre} seccion="demo" />}
       volver={{ href: "/admin", texto: "Volver al panel" }}
       vistaAsociado={{
-        nombre,
+        nombre: nombreParaMostrar(nombre, true),
         fotoUrl: fotoDemoDeQuienesSomos(
           nombre,
           (fotoPerfil as { foto_publica_path?: string | null } | null)?.foto_publica_path ?? null,
+          undefined,
+          true,
         ),
         // Sorteo simulado (no llama a la base ni a Resend; el número de prueba es 123456).
         sorteo: { ...vistaSorteo(null), demo: true, abiertoInicial: false },

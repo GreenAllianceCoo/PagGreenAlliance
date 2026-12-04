@@ -2,13 +2,16 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { registrar } from "@/lib/servidor/registro";
-import { cargoDirectivo, fotoDemoDeQuienesSomos, tieneFotoPropia } from "./fotoDemo";
+import { cargoDirectivo, fotoDemoDeQuienesSomos, nombreParaMostrar, tieneFotoPropia } from "./fotoDemo";
 
 export type RolEquipo = "admin" | "secretario" | "asesor";
 
 /** Lo que muestra «Mi perfil» (carné + datos editables). La cédula llega completa: el carné la enmascara. */
 export type PerfilEquipo = {
+  /** Nombre completo para el carné (si a un directivo le falta el apellido en la base, el de Quiénes somos). */
   nombre: string;
+  /** Foto que queda si la persona quita la suya (la de Quiénes somos o el avatar). */
+  fotoPorDefecto: string;
   rol: RolEquipo;
   /** «CEO», «Asesor», «Secretaría»… */
   cargo: string;
@@ -63,15 +66,17 @@ export async function cargarMiPerfil() {
     mostrar_en_quienes_somos?: boolean | null;
   };
 
-  const nombre = (base.nombre_completo as string | null) ?? "";
+  const nombreBase = (base.nombre_completo as string | null) ?? "";
+  const esAdmin = rol === "admin";
   const perfil: PerfilEquipo = {
-    nombre,
+    nombre: nombreParaMostrar(nombreBase, esAdmin),
+    fotoPorDefecto: fotoDemoDeQuienesSomos(nombreBase, null, undefined, esAdmin),
     rol: rol as RolEquipo,
-    cargo: (rol === "admin" ? cargoDirectivo(nombre) : null) ?? ETIQUETA_ROL[rol as RolEquipo],
+    cargo: (esAdmin ? cargoDirectivo(nombreBase, true) : null) ?? ETIQUETA_ROL[rol as RolEquipo],
     cedula: (base.cedula as string | null) ?? "",
     telefono: (base.telefono as string | null) ?? null,
     descripcion: fila.descripcion_publica ?? null,
-    fotoUrl: fotoDemoDeQuienesSomos(nombre, fila.foto_publica_path ?? null),
+    fotoUrl: fotoDemoDeQuienesSomos(nombreBase, fila.foto_publica_path ?? null, undefined, esAdmin),
     fotoPropia: tieneFotoPropia(fila.foto_publica_path),
     enQuienesSomos: fila.mostrar_en_quienes_somos ?? true,
     atiende: Boolean(base.atiende_asociados),
@@ -84,7 +89,13 @@ export async function fotoDePerfil(
   supabase: Awaited<ReturnType<typeof createClient>>,
   userId: string,
   nombre: string,
+  esAdmin = false,
 ): Promise<string> {
   const { data } = await supabase.from("perfiles").select("foto_publica_path").eq("id", userId).maybeSingle();
-  return fotoDemoDeQuienesSomos(nombre, (data as { foto_publica_path?: string | null } | null)?.foto_publica_path ?? null);
+  return fotoDemoDeQuienesSomos(
+    nombre,
+    (data as { foto_publica_path?: string | null } | null)?.foto_publica_path ?? null,
+    undefined,
+    esAdmin,
+  );
 }

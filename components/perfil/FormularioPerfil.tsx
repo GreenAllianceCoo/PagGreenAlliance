@@ -24,9 +24,8 @@ function MensajeError({ id, texto }: { id: string; texto?: string }) {
 
 /**
  * «Mis datos» de Mi perfil: foto (con el mismo editor para acomodarla en el
- * círculo que «Editar» en Asesores, PR 49), celular y descripción. El nombre
- * se muestra pero no se edita aquí: lo cambia otro administrador (misma regla
- * de la base para todos los roles).
+ * círculo que «Editar» en Asesores, PR 49), nombre completo, celular y
+ * descripción (pedido de Sebas: que cada uno ponga su nombre completo).
  */
 export function FormularioPerfil({ perfil, fotoPorDefecto }: { perfil: PerfilEquipo; fotoPorDefecto: string }) {
   const [estado, accion] = useActionState<EstadoMiPerfil, FormData>(editarMiPerfil, {});
@@ -166,11 +165,23 @@ export function FormularioPerfil({ perfil, fotoPorDefecto }: { perfil: PerfilEqu
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <span className="text-14 font-semibold">Nombre completo</span>
-          <span className="flex min-h-12 items-center rounded-12 px-3.5 text-16 shadow-[inset_0_0_0_1px_var(--ga-borde)]">
-            {perfil.nombre}
+          <label htmlFor={`${id}-nombre`} className="text-14 font-semibold">
+            Nombre completo
+          </label>
+          <input
+            id={`${id}-nombre`}
+            name="nombre"
+            defaultValue={perfil.nombre}
+            maxLength={120}
+            autoComplete="name"
+            aria-invalid={e.nombre ? true : undefined}
+            aria-describedby={`${id}-nombre-ayuda${e.nombre ? ` ${id}-nombre-error` : ""}`}
+            className={CLASE_CAMPO}
+          />
+          <span id={`${id}-nombre-ayuda`} className="text-12 text-ga-texto-3">
+            Nombres y apellidos, como quieres que salgan en tu carné.
           </span>
-          <span className="text-12 text-ga-texto-3">Para corregir tu nombre, pídeselo a otro administrador.</span>
+          <MensajeError id={`${id}-nombre-error`} texto={e.nombre} />
         </div>
 
         <div className="flex flex-col gap-1.5">
