@@ -13,6 +13,8 @@ export const TABLAS_REGISTRO = [
   "avisos_asociados",
   "configuracion_referidos",
   "codigos_referido",
+  // No es una tabla: cada descarga de una lista del admin (migración 20261205200000).
+  "exportaciones",
 ] as const;
 
 export type TablaRegistro = (typeof TABLAS_REGISTRO)[number];

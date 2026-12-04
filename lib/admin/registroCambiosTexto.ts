@@ -55,6 +55,7 @@ export const NOMBRE_SECCION: Record<TablaRegistro, string> = {
   avisos_asociados: "Avisos a los asociados",
   configuracion_referidos: "Programa de referidos",
   codigos_referido: "Códigos de referido",
+  exportaciones: "Descargas de listas",
 };
 
 /** «el convenio», «el tope»… para armar la frase. */
@@ -67,6 +68,7 @@ const ARTICULO_OBJETO: Record<TablaRegistro, string> = {
   avisos_asociados: "el aviso",
   configuracion_referidos: "el programa de referidos",
   codigos_referido: "un código de referido",
+  exportaciones: "la lista",
 };
 
 /** Nombre legible de cada columna. Las que no están aquí no se muestran (ids internos). */
@@ -180,8 +182,27 @@ function objetivo(tabla: TablaRegistro, fila: Pick<FilaRegistroCambio, "registro
   return fila.etiqueta ?? "";
 }
 
+const NOMBRE_LISTA_DESCARGADA: Record<string, string> = {
+  asociados: "asociados",
+  creditos: "créditos",
+  afiliaciones: "afiliaciones",
+  referidos: "referidos",
+};
+
+/** «Descargó la lista de créditos en Excel (12 filas)». */
+function describirDescarga(fila: Pick<FilaRegistroCambio, "registro_id" | "etiqueta" | "despues">): string {
+  const lista = NOMBRE_LISTA_DESCARGADA[fila.registro_id] ?? fila.registro_id;
+  const formato = fila.etiqueta === "csv" ? "CSV" : "Excel";
+  const filas = Number((fila.despues as { filas?: unknown } | null)?.filas);
+  const cuantas = Number.isFinite(filas) ? ` (${filas} ${filas === 1 ? "fila" : "filas"})` : "";
+  return `Descargó la lista de ${lista} en ${formato}${cuantas}`;
+}
+
 /** «Cambió el convenio AMB Móvil», «Creó el aviso Cierre de fin de año», «Borró…». */
-export function describirRegistro(fila: Pick<FilaRegistroCambio, "tabla" | "operacion" | "registro_id" | "etiqueta">): string {
+export function describirRegistro(
+  fila: Pick<FilaRegistroCambio, "tabla" | "operacion" | "registro_id" | "etiqueta"> & { despues?: FilaRegistroCambio["despues"] },
+): string {
+  if (fila.tabla === "exportaciones") return describirDescarga({ ...fila, despues: fila.despues ?? null });
   if (!esTabla(fila.tabla)) return "Hizo un cambio";
   const verbo = fila.operacion === "insert" ? "Creó" : fila.operacion === "delete" ? "Borró" : "Cambió";
   const nombre = objetivo(fila.tabla, fila);
@@ -190,6 +211,14 @@ export function describirRegistro(fila: Pick<FilaRegistroCambio, "tabla" | "oper
 
 /** Campos que cambiaron, con su nombre legible y el valor anterior y el nuevo. */
 export function camposCambiados(fila: Pick<FilaRegistroCambio, "tabla" | "operacion" | "antes" | "despues">): CampoCambiado[] {
+  if (fila.tabla === "exportaciones") {
+    // Los filtros con que se descargó: «Estado: pendiente», «Búsqueda: ana».
+    const filtros = ((fila.despues as { filtros?: Record<string, unknown> } | null)?.filtros ?? {}) as Record<string, unknown>;
+    const nombres: Record<string, string> = { estado: "Estado", q: "Búsqueda" };
+    return Object.entries(filtros)
+      .filter(([k, v]) => k in nombres && typeof v === "string" && v)
+      .map(([k, v]) => ({ campo: nombres[k], antes: null, despues: formatearValor(k, v) }));
+  }
   if (!esTabla(fila.tabla)) return [];
   const nombres = NOMBRE_CAMPO[fila.tabla] ?? {};
   const antes = fila.antes ?? {};

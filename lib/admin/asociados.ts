@@ -31,6 +31,19 @@ export type FilaAsociadoAdmin = {
   asesorNombre: string | null;
 };
 
+/** Búsqueda de /admin/asociados (`?q=`): por nombre, asesor o dígitos de la cédula. La usa también la exportación. */
+export function filtrarAsociados(filas: FilaAsociadoAdmin[], q: string): FilaAsociadoAdmin[] {
+  const texto = q.trim().toLowerCase();
+  if (!texto) return filas;
+  const digitos = texto.replace(/\D/g, "");
+  return filas.filter(
+    (f) =>
+      f.nombre.toLowerCase().includes(texto) ||
+      (f.asesorNombre ?? "").toLowerCase().includes(texto) ||
+      (digitos !== "" && f.cedula.includes(digitos)),
+  );
+}
+
 /** Lista de asociados (rol asociado) con el estado de su proceso. */
 export async function listarAsociadosConProceso(
   supabase: SupabaseClient,

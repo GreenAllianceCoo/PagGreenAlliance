@@ -60,7 +60,7 @@ export default async function RegistroCambiosPage({ searchParams }: { searchPara
       <h1 className="m-0 font-display text-30 font-semibold tracking-titular lg:text-34">Registro de cambios</h1>
       <p className="m-0 max-w-[640px] text-14 text-admin-texto-2">
         Quién cambió la configuración y qué había antes: convenios y sus cuentas, topes y tasas de crédito, grados, pausa de la plataforma,
-        avisos, programa de referidos y códigos. Lo más reciente primero. Las horas son de Colombia.
+        avisos, programa de referidos, códigos y las descargas de listas. Lo más reciente primero. Las horas son de Colombia.
       </p>
 
       <form
