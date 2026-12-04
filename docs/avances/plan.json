@@ -1975,6 +1975,32 @@
    "origen": "Agregado",
    "agente": "Sebas",
    "nota": "04-dic: sin aplicar hasta ahora."
+  },
+  {
+   "id": "4.33",
+   "fase": 4,
+   "actividad": "«Mi perfil» del equipo (admins, secretaría en /admin/perfil y asesores en /asesor/perfil): carné, foto con editor de recorte en círculo, celular y «Sobre mí»; foto por defecto de Quiénes somos o la del asesor; cada quien edita solo lo suyo (RPC editar_mi_perfil, migración 20261205000000_perfil_equipo)",
+   "peso": 3,
+   "depende": [
+    "4.30"
+   ],
+   "estado": "En curso",
+   "origen": "Agregado",
+   "agente": "sesión principal",
+   "nota": "04-dic: PR 52 abierto. Migración sin aplicar."
+  },
+  {
+   "id": "6.53",
+   "fase": 6,
+   "actividad": "Aplicar la migración 20261205000000_perfil_equipo en el SQL Editor y fusionar el PR del perfil del equipo",
+   "peso": 1,
+   "depende": [
+    "4.33"
+   ],
+   "estado": "Pendiente",
+   "origen": "Agregado",
+   "agente": "Sebas",
+   "nota": "04-dic: sin aplicar hasta ahora."
   }
  ],
  "pendientes": [
@@ -3759,6 +3785,28 @@
    "estado": "Pendiente",
    "gantt": "6.52",
    "nota": "04-dic"
+  },
+  {
+   "id": "P-163",
+   "categoria": "Funcionalidad",
+   "area": "Panel admin",
+   "tarea": "«Mi perfil» del equipo (/admin/perfil y /asesor/perfil)",
+   "responsable": "sesión principal",
+   "prioridad": "Media",
+   "estado": "En curso",
+   "gantt": "4.33",
+   "nota": "04-dic"
+  },
+  {
+   "id": "P-164",
+   "categoria": "Configuración",
+   "area": "Base de datos",
+   "tarea": "Aplicar migración 20261205000000_perfil_equipo y fusionar el PR",
+   "responsable": "Sebas",
+   "prioridad": "Alta",
+   "estado": "Pendiente",
+   "gantt": "6.53",
+   "nota": "04-dic"
   }
  ],
  "bitacora": [
@@ -4741,6 +4789,13 @@
    "tareas": "4.32, 6.52 (P-160, P-162)",
    "cambio": "Registro de cambios más completo y página /admin/registro",
    "detalle": "Migración 20261204200000 (sin aplicar): registro_cambios inalterable con disparador genérico en 7 áreas, guarda quién, cuándo y campos antes/después. Pendientes futuros: exportar a Excel/CSV, gráficas del Resumen, buscador Ctrl+K, PWA."
+  },
+  {
+   "fecha": "2026-12-04",
+   "agente": "sesión principal",
+   "tareas": "4.33, 6.53 (P-163, P-164)",
+   "cambio": "«Mi perfil» para el equipo (admins, secretaría y asesores)",
+   "detalle": "Carné del equipo, foto con recorte en círculo, celular y «Sobre mí»; foto por defecto de Quiénes somos o la del asesor. Cada quien edita solo lo suyo (RPC editar_mi_perfil). PR 52 abierto; Sebas debe aplicar la migración 20261205000000_perfil_equipo y fusionar."
   }
  ]
 }

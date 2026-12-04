@@ -1,6 +1,6 @@
 # Green Alliance — pendientes
 
-Actualizado: 4-dic-2026 (modo oscuro del sitio, código de referido en la ficha del asociado y registro de cambios completo en /admin/registro; falta aplicar las migraciones 20261204100000 y 20261204200000 y fusionar los PR; animaciones, PR #42; editar y eliminar asesores, PR #40).
+Actualizado: 4-dic-2026 («Mi perfil» del equipo, PR 52, falta aplicar la migración 20261205000000; modo oscuro del sitio, código de referido en la ficha del asociado y registro de cambios completo en /admin/registro; falta aplicar las migraciones 20261204100000 y 20261204200000 y fusionar los PR; animaciones, PR #42; editar y eliminar asesores, PR #40).
 
 ## Dónde quedamos
 

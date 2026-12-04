@@ -11,9 +11,3 @@ Formato (copiar debajo de la línea, uno por tarea):
 - Qué se hizo: una o dos frases.
 - Bloqueos o trabajo nuevo: qué falta, de quién, o «ninguno».
 ```
-
-## 2026-12-04 · sesión principal
-- Actividades: P-perfil-equipo (nuevo)
-- Estado: En curso
-- Qué se hizo: «Mi perfil» para admins, secretaría (/admin/perfil) y asesores (/asesor/perfil): carné del equipo, foto con el editor de recorte en círculo, celular y «Sobre mí». Foto por defecto: la de Quiénes somos (directivos) o la que el asesor ya tiene en la base. Cada quien edita solo lo suyo (RPC editar_mi_perfil). PR abierto.
-- Bloqueos o trabajo nuevo: Sebas debe aplicar la migración 20261205000000_perfil_equipo en el SQL Editor y fusionar el PR.
