@@ -39,6 +39,8 @@ export default function configuracion(phase) {
     }
   }
   return {
+    // Revisión de seguridad 2026-12-03: no anunciar «x-powered-by: Next.js».
+    poweredByHeader: false,
     experimental: {
       serverActions: {
         // S-03 (revisión de seguridad 2026-09-24): la afiliación sube 3 fotos
