@@ -5,7 +5,13 @@ import { personalizarCodigoReferido, type EstadoPersonalizar } from "@/app/cuent
 import { Button, clasesBoton } from "@/components/ui/Button";
 import { IconoWhatsapp } from "@/components/ui/Iconos";
 import { cx } from "@/components/ui/cx";
-import { formatearPesos, LARGO_MAXIMO_CODIGO, RUTA_TERMINOS_REFERIDOS } from "@/lib/referidos/codigo";
+import {
+  formatearPesos,
+  LARGO_MAXIMO_CODIGO,
+  normalizarCodigoReferido,
+  revisarCodigoPersonalizado,
+  RUTA_TERMINOS_REFERIDOS,
+} from "@/lib/referidos/codigo";
 
 export type DatosTarjetaReferidos = {
   codigo: string;
@@ -22,6 +28,13 @@ export type DatosTarjetaReferidos = {
 };
 
 const INICIAL: EstadoPersonalizar = {};
+
+/** Demostración (/admin/demo): revisa el código como el de verdad, pero no llama a la base. */
+async function personalizarDemo(_previo: EstadoPersonalizar, formData: FormData): Promise<EstadoPersonalizar> {
+  const escrito = String(formData.get("codigo") ?? "");
+  const error = revisarCodigoPersonalizado(escrito);
+  return error ? { error } : { codigo: normalizarCodigoReferido(escrito) };
+}
 
 function textoBono(d: DatosTarjetaReferidos): string | null {
   const monto = formatearPesos(d.bonoMonto ?? d.monto);
@@ -44,8 +57,15 @@ function textoBono(d: DatosTarjetaReferidos): string | null {
  * estilo (pedido de Sebas, 2026-12-02): código, copiar, compartir por
  * WhatsApp, avance hacia la meta y «Personalizar» (una sola vez).
  */
-export function TarjetaReferidos({ datos }: { datos: DatosTarjetaReferidos }) {
-  const [estado, accion, guardando] = useActionState(personalizarCodigoReferido, INICIAL);
+export function TarjetaReferidos({
+  datos,
+  demo = false,
+}: {
+  datos: DatosTarjetaReferidos;
+  /** Demostración del admin: «Personalizar» se simula y no guarda nada. */
+  demo?: boolean;
+}) {
+  const [estado, accion, guardando] = useActionState(demo ? personalizarDemo : personalizarCodigoReferido, INICIAL);
   const [editando, setEditando] = useState(false);
   const [copiado, setCopiado] = useState(false);
 
