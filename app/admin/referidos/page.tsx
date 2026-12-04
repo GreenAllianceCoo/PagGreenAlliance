@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { BotonesExportar } from "@/components/admin/BotonesExportar";
 import { AccionesBono, ConfiguracionReferidos } from "@/components/admin/PanelReferidos";
 import { TarjetaKpi } from "@/components/admin/TarjetaKpi";
 import { cx } from "@/components/ui/cx";
@@ -32,7 +33,10 @@ export default async function ReferidosPage() {
 
   return (
     <AdminShell nombre={nombre} seccion="referidos" contadorSeccionActual={porRevisar || undefined}>
-      <h1 className="m-0 font-display text-30 font-semibold tracking-titular lg:text-34">Referidos</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="m-0 font-display text-30 font-semibold tracking-titular lg:text-34">Referidos</h1>
+        {!error && config ? <BotonesExportar lista="referidos" /> : null}
+      </div>
       {error || !config ? (
         <p role="alert" className="m-0 max-w-[640px] rounded-12 bg-admin-superficie p-4 text-15 text-admin-rojo-2">
           No pudimos cargar los referidos. Si es la primera vez, falta aplicar la migración 20261202000000 en la base.

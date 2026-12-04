@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { BotonesExportar } from "@/components/admin/BotonesExportar";
 import { ChipEstado } from "@/components/admin/ChipEstado";
 import { exigirAdminOSecretario } from "@/lib/admin/servidor";
 import { enmascararCedula } from "@/lib/mascara";
@@ -24,7 +25,10 @@ export default async function AfiliacionesPage({
 
   return (
     <AdminShell nombre={nombre} rol={rol} seccion="afiliaciones" contadorSeccionActual={estado === "pendiente" ? solicitudes.length : undefined}>
-      <h1 className="m-0 font-display text-30 font-semibold tracking-titular lg:text-34">Afiliaciones</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="m-0 font-display text-30 font-semibold tracking-titular lg:text-34">Afiliaciones</h1>
+        {rol === "admin" ? <BotonesExportar lista="afiliaciones" filtros={{ estado }} /> : null}
+      </div>
 
       <nav aria-label="Filtrar por estado" className="flex flex-wrap gap-2">
         {ESTADOS_AFILIACION.map((e) => (

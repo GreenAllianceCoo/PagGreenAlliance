@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { BotonesExportar } from "@/components/admin/BotonesExportar";
 import { PanelCreditos, type FilaCreditoPanel } from "@/components/admin/PanelCreditos";
 import { exigirAdminOSecretario } from "@/lib/admin/servidor";
 import { listarConveniosAdmin } from "@/lib/admin/convenios";
@@ -137,21 +138,28 @@ export default async function CreditosPage({ searchParams }: { searchParams: Pro
           No pudimos cargar las solicitudes. Intenta de nuevo.
         </p>
       ) : (
-        <PanelCreditos
-          filas={filas}
-          estadoFiltro={estado}
-          vista={vista}
-          conteoFiltroActual={filas.length}
-          soloLectura={soloLectura}
-          paquetesPorGrado={paquetesPorGrado ?? {}}
-          convenios={(opcionesConvenio?.convenios ?? []).map((c) => ({ id: c.id, nombre: c.nombreEmpresa, visible: c.visible }))}
-          kpis={{
-            creditosPendientes: kpis.creditosPendientes,
-            afiliacionesPendientes: kpis.afiliacionesPendientes,
-            aprobadosEsteMes: kpis.aprobadosEsteMes,
-            montoAprobadoEsteMes: formatearPesos(kpis.montoAprobadoEsteMes),
-          }}
-        />
+        <>
+          {soloLectura ? null : (
+            <div className="flex justify-end">
+              <BotonesExportar lista="creditos" filtros={{ estado }} />
+            </div>
+          )}
+          <PanelCreditos
+            filas={filas}
+            estadoFiltro={estado}
+            vista={vista}
+            conteoFiltroActual={filas.length}
+            soloLectura={soloLectura}
+            paquetesPorGrado={paquetesPorGrado ?? {}}
+            convenios={(opcionesConvenio?.convenios ?? []).map((c) => ({ id: c.id, nombre: c.nombreEmpresa, visible: c.visible }))}
+            kpis={{
+              creditosPendientes: kpis.creditosPendientes,
+              afiliacionesPendientes: kpis.afiliacionesPendientes,
+              aprobadosEsteMes: kpis.aprobadosEsteMes,
+              montoAprobadoEsteMes: formatearPesos(kpis.montoAprobadoEsteMes),
+            }}
+          />
+        </>
       )}
     </AdminShell>
   );

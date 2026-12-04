@@ -97,7 +97,7 @@ select is_empty(
                               'admin_registrar_cambio_correo', 'admin_rechazar_recuperacion', 'admin_validar_cambio_correo',
                               'admin_registrar_comprobante',
                               'es_secretario', 'es_admin_o_secretario', 'secretario_asignar_asesor', 'buscar_asociados_general',
-                              'admin_cambiar_rol_equipo', 'admin_historial_equipo', 'admin_registro_cambios',
+                              'admin_cambiar_rol_equipo', 'admin_historial_equipo', 'admin_registro_cambios', 'admin_registrar_exportacion',
                               -- Pausa del ingreso y avisos (20261018000000): se validan solas.
                               'estado_pausa_cuenta', 'admin_cambiar_pausa_cuenta', 'mis_avisos_pendientes',
                               'marcar_aviso_visto', 'admin_crear_aviso', 'admin_desactivar_aviso',

@@ -11,9 +11,3 @@ Formato (copiar debajo de la línea, uno por tarea):
 - Qué se hizo: una o dos frases.
 - Bloqueos o trabajo nuevo: qué falta, de quién, o «ninguno».
 ```
-
-## 2026-12-04 · sesión principal
-- Actividades: 4.33
-- Estado: En curso
-- Qué se hizo: arreglo de «Mi perfil»: reconoce a Ricardo, Breinner y Sebas aunque su nombre esté incompleto en la base (cargo y foto de Quiénes somos), muestra el nombre completo y deja que cada uno lo corrija (migración 20261205100000_perfil_equipo_nombre, probada en Postgres local).
-- Bloqueos o trabajo nuevo: Sebas aplica la migración 20261205100000 y fusiona el PR.
