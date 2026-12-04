@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { connection } from "next/server";
-import { Logo } from "@/components/ui/Logo";
+import { EncabezadoSitio, PieSitio } from "@/components/pantallas/landing/EncabezadoYPie";
 import { EQUIPO_DIRECTIVO, FOTO_EQUIPO } from "@/components/pantallas/landing/quienesSomosData";
+import { CORREO_CONTACTO, TEXTO_VIGILANCIA, WHATSAPP_NUMERO, WHATSAPP_URL_PIE } from "@/lib/config";
 import { embajadoresQuienesSomos } from "@/lib/equipo/publico";
 import { retraso } from "@/lib/revelar";
 
@@ -18,16 +18,11 @@ export default async function QuienesSomosPage() {
   const embajadores = await embajadoresQuienesSomos();
 
   return (
-    <main className="min-h-dvh bg-ga-fondo-suave">
-      <header className="mx-auto w-full max-w-[1600px] px-4 pb-0 pt-4 sm:px-6 lg:px-10 xl:px-14">
-        <div className="flex h-15 items-center gap-3 rounded-full bg-white pl-3 pr-2 lg:h-[68px] lg:pl-4 lg:pr-3 lg:shadow-pildora">
-          <Link href="/" aria-label="Cooperativa Green Alliance, inicio" className="block h-11 w-logo min-w-0 shrink">
-            <Logo tone="dark" />
-          </Link>
-        </div>
-      </header>
+    <div className="flex min-h-dvh flex-col overflow-x-clip bg-ga-fondo-suave">
+      <EncabezadoSitio desdePagina />
 
-      <div className="px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
+
+      <main className="grow px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
         <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-7 lg:gap-9">
           <Image
             src={FOTO_EQUIPO.src}
@@ -100,7 +95,9 @@ export default async function QuienesSomosPage() {
             </section>
           ) : null}
         </div>
-      </div>
-    </main>
+      </main>
+
+      <PieSitio whatsapp={WHATSAPP_NUMERO} whatsappUrl={WHATSAPP_URL_PIE} correo={CORREO_CONTACTO} textoVigilancia={TEXTO_VIGILANCIA} />
+    </div>
   );
 }
