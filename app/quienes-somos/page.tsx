@@ -62,13 +62,21 @@ export default async function QuienesSomosPage() {
           </section>
 
           {embajadores.length > 0 ? (
-            <section aria-labelledby="embajadores" className="rounded-24 bg-white p-5 sm:p-6 lg:p-8">
-              <h2 id="embajadores" className="m-0 font-display text-28 font-semibold text-ga-navy">
+            // En escritorio el cuadro se ajusta al número de embajadores (self-center lo encoge
+            // a su contenido) y las tarjetas quedan centradas, también en la última fila.
+            // Márgenes en vez de `gap` en flex: los Mac antiguos (Safari < 14.1) no lo entienden.
+            <section aria-labelledby="embajadores" className="max-w-full rounded-24 bg-white p-5 sm:p-6 lg:self-center lg:p-8">
+              <h2 id="embajadores" className="m-0 text-center font-display text-28 font-semibold text-ga-navy lg:text-left">
                 Embajadores
               </h2>
-              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+              <div className="-m-2 mt-2 flex flex-wrap justify-center lg:-m-2.5 lg:mt-1.5">
                 {embajadores.map((embajador, i) => (
-                  <article key={embajador.id} data-revelar style={retraso(i % 4, 90)} className="rounded-24 bg-ga-fondo-suave p-6 text-center lg:p-7">
+                  <article
+                    key={embajador.id}
+                    data-revelar
+                    style={retraso(i % 4, 90)}
+                    className="m-2 w-full rounded-24 bg-ga-fondo-suave p-6 text-center sm:w-[calc(50%-1rem)] lg:m-2.5 lg:w-[250px] lg:p-7"
+                  >
                     <div className="mx-auto flex h-[132px] w-[132px] items-center justify-center overflow-hidden rounded-full bg-[#E6EBEF]">
                       {/* eslint-disable-next-line @next/next/no-img-element -- foto del bucket público de Supabase (JPG/PNG) */}
                       <img
