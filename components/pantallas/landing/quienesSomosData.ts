@@ -1,21 +1,16 @@
-/** Mesa Directiva (fija). `descripcion` vacía = la tarjeta muestra solo foto y nombre. */
-export const PERSONAS_MESA_DIRECTIVA: readonly { nombre: string; foto: string; descripcion: string }[] = [
-  {
-    nombre: "Ricardo Varon",
-    foto: "/avatars/avatar-default.png",
-    descripcion: "",
-  },
-  {
-    nombre: "Breinner Prieto",
-    foto: "/avatars/avatar-default.png",
-    descripcion: "",
-  },
-  {
-    nombre: "Sebastian Sandoval",
-    foto: "/avatars/avatar-default.png",
-    descripcion: "",
-  },
+/**
+ * Equipo directivo de /quienes-somos (fijo; pedido de Sebas, 4-dic: sin el título
+ * «Mesa Directiva», con foto y cargo). Fotos JPG en public/quienes-somos (los Mac
+ * antiguos no abren WebP), recortadas en cuadrado de 528 px.
+ */
+export const EQUIPO_DIRECTIVO: readonly { nombre: string; cargo: string; foto: string }[] = [
+  { nombre: "Ricardo Varon", cargo: "CEO", foto: "/quienes-somos/ricardo-varon.jpg" },
+  { nombre: "Breinner Prieto", cargo: "COO", foto: "/quienes-somos/breinner-prieto.jpg" },
+  { nombre: "Sebastian Sandoval", cargo: "CTO", foto: "/quienes-somos/sebastian-sandoval.jpg" },
 ];
+
+/** Foto del equipo que abre la página. */
+export const FOTO_EQUIPO = { src: "/quienes-somos/equipo.jpg", ancho: 1920, alto: 1080 };
 
 /**
  * RESPALDO de «Embajadores». La lista real sale de la base (asesores activos y
