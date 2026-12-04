@@ -31,7 +31,7 @@ export function Checkbox({ children, className, error, id, ...props }: CheckboxP
             aria-describedby={idError}
             className={cx(
               "peer absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-6 border-1.5 border-ga-borde-input bg-white",
-              "transition-colors duration-150",
+              "transition-colors duration-250",
               "checked:border-ga-verde checked:bg-ga-verde",
               "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde",
               "aria-[invalid=true]:border-ga-error",
@@ -42,7 +42,7 @@ export function Checkbox({ children, className, error, id, ...props }: CheckboxP
           <IconoCheck
             tamano={13}
             grosor={3}
-            className="pointer-events-none relative text-white opacity-0 transition-opacity duration-150 peer-checked:opacity-100"
+            className="pointer-events-none relative text-white opacity-0 transition-opacity duration-250 peer-checked:opacity-100"
           />
         </span>
         <span>{children}</span>

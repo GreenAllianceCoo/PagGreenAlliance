@@ -270,7 +270,7 @@ export function PanelCreditos({
                   onClick={() => setSeleccionadoId(f.id)}
                   style={{ animationDelay: `${indice * 70}ms` }}
                   className={
-                    "grid w-full grid-cols-[2fr_1fr_1fr] items-center gap-2.5 border-b border-admin-borde-sutil px-4.5 py-3.5 text-left transition-colors duration-200 last:border-0 motion-safe:animate-ga-fila-entra lg:grid-cols-[2fr_1.1fr_1fr_1fr_.9fr] " +
+                    "grid w-full grid-cols-[2fr_1fr_1fr] items-center gap-2.5 border-b border-admin-borde-sutil px-4.5 py-3.5 text-left transition-colors duration-250 last:border-0 motion-safe:animate-ga-fila-entra lg:grid-cols-[2fr_1.1fr_1fr_1fr_.9fr] " +
                     (f.id === idEfectivo ? "bg-admin-superficie-2" : "hover:bg-admin-superficie-2/60")
                   }
                 >

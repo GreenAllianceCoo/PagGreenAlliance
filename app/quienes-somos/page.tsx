@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { Logo } from "@/components/ui/Logo";
 import { EQUIPO_DIRECTIVO, FOTO_EQUIPO } from "@/components/pantallas/landing/quienesSomosData";
 import { embajadoresQuienesSomos } from "@/lib/equipo/publico";
+import { retraso } from "@/lib/revelar";
 
 export const metadata: Metadata = {
   title: "¿Quiénes somos? · Cooperativa Green Alliance",
@@ -35,15 +36,15 @@ export default async function QuienesSomosPage() {
             height={FOTO_EQUIPO.alto}
             sizes="(min-width: 1260px) 1180px, 100vw"
             priority
-            className="block h-auto w-full rounded-24"
+            className="block h-auto w-full rounded-24 motion-safe:animate-ga-entrada"
           />
 
-          <h1 className="m-0 font-display text-30 font-semibold tracking-titular text-ga-navy lg:text-34">¿Quiénes somos?</h1>
+          <h1 className="m-0 font-display motion-safe:animate-ga-entrada [animation-delay:120ms] text-30 font-semibold tracking-titular text-ga-navy lg:text-34">¿Quiénes somos?</h1>
 
           <section aria-label="Equipo directivo" className="rounded-24 bg-white p-5 sm:p-6 lg:p-8">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
-              {EQUIPO_DIRECTIVO.map((integrante) => (
-                <article key={integrante.nombre} className="rounded-24 bg-ga-fondo-suave p-6 text-center lg:p-7">
+              {EQUIPO_DIRECTIVO.map((integrante, i) => (
+                <article key={integrante.nombre} data-revelar style={retraso(i, 110)} className="rounded-24 bg-ga-fondo-suave p-6 text-center lg:p-7">
                   <div className="mx-auto h-[132px] w-[132px] overflow-hidden rounded-full bg-[#E6EBEF]">
                     <Image
                       src={integrante.foto}
@@ -66,8 +67,8 @@ export default async function QuienesSomosPage() {
                 Embajadores
               </h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-                {embajadores.map((embajador) => (
-                  <article key={embajador.id} className="rounded-24 bg-ga-fondo-suave p-6 text-center lg:p-7">
+                {embajadores.map((embajador, i) => (
+                  <article key={embajador.id} data-revelar style={retraso(i % 4, 90)} className="rounded-24 bg-ga-fondo-suave p-6 text-center lg:p-7">
                     <div className="mx-auto flex h-[132px] w-[132px] items-center justify-center overflow-hidden rounded-full bg-[#E6EBEF]">
                       {/* eslint-disable-next-line @next/next/no-img-element -- foto del bucket público de Supabase (JPG/PNG) */}
                       <img

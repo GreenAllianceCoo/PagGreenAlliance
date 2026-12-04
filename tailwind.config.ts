@@ -184,10 +184,16 @@ const config: Config = {
         "6": "6px",
       },
       // Curva única de la casa (fase 2: sin rebote; el rebote queda solo en el sello del comprobante): transform/opacity únicamente (docs/Green Alliance C+.dc.html).
+      // Movimiento (dic-2026, pedido de Sebas: «que se sienta familiar, ni tan
+      // rápido ni tan lento»): toda transición sin duración/curva explícita usa
+      // 250 ms con la curva de la casa (antes 150 ms lineal de Tailwind).
       transitionTimingFunction: {
+        DEFAULT: "cubic-bezier(.2,.7,.2,1)",
         ga: "cubic-bezier(.2,.7,.2,1)",
       },
       transitionDuration: {
+        DEFAULT: "250ms",
+        "250": "250ms",
         "320": "320ms",
         "400": "400ms",
         "500": "500ms",
@@ -196,7 +202,7 @@ const config: Config = {
       keyframes: {
         // Titular y tarjetas que entran desde abajo con desvanecido.
         "ga-entrada": {
-          from: { opacity: "0", transform: "translateY(12px)" },
+          from: { opacity: "0", transform: "translateY(16px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
         // Sello del comprobante: gira de −18° a −10° con rebote.
@@ -285,28 +291,35 @@ const config: Config = {
         },
         // Modal de escritorio (piezas 3k, 3n): opacity + scale .96→1.
         "ga-modal": {
-          from: { opacity: "0", transform: "scale(.96)" },
-          to: { opacity: "1", transform: "scale(1)" },
+          from: { opacity: "0", transform: "translateY(8px) scale(.97)" },
+          to: { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        // Cambio de página: solo opacidad (un transform en el envoltorio
+        // movería los elementos `position: fixed`, como la barra inferior).
+        "ga-pagina": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
         },
       },
       animation: {
-        "ga-sello-chico": "ga-sello-chico 150ms ease-out both",
+        "ga-sello-chico": "ga-sello-chico 220ms cubic-bezier(.2,.7,.2,1) both",
         "ga-flash": "ga-flash 100ms linear both",
-        "ga-hoja": "ga-hoja 260ms cubic-bezier(.2,.7,.2,1) both",
-        "ga-modal": "ga-modal 200ms cubic-bezier(.2,.7,.2,1) both",
-        "ga-entrada": "ga-entrada 400ms cubic-bezier(.2,.7,.2,1) both",
-        "ga-sello": "ga-sello 500ms cubic-bezier(.34,1.3,.64,1) both",
+        "ga-hoja": "ga-hoja 380ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-modal": "ga-modal 300ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-entrada": "ga-entrada 650ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-sello": "ga-sello 600ms cubic-bezier(.34,1.3,.64,1) both",
         "ga-sacude": "ga-sacude 240ms linear",
-        "ga-trazo": "ga-trazo 400ms cubic-bezier(.2,.7,.2,1) both",
-        "ga-aparecer": "ga-aparecer 200ms ease-out both",
-        "ga-barra": "ga-barra 400ms cubic-bezier(.2,.7,.2,1) both",
-        "ga-tarjeta-entra": "ga-tarjeta-entra 350ms cubic-bezier(.2,.7,.2,1) both",
-        "ga-fila-entra": "ga-fila-entra 320ms cubic-bezier(.2,.7,.2,1) both",
-        "ga-toast": "ga-toast 220ms ease-out both",
-        "ga-lista": "ga-lista 200ms ease-out both",
-        "ga-formulario": "ga-formulario 200ms cubic-bezier(.2,.7,.2,1) both",
-        "ga-asesor-listo": "ga-asesor-listo 250ms cubic-bezier(.2,.7,.2,1) both",
-        "ga-error-chico": "ga-error-chico 150ms ease-out both",
+        "ga-trazo": "ga-trazo 500ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-aparecer": "ga-aparecer 300ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-barra": "ga-barra 600ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-tarjeta-entra": "ga-tarjeta-entra 500ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-fila-entra": "ga-fila-entra 400ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-toast": "ga-toast 320ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-lista": "ga-lista 320ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-formulario": "ga-formulario 300ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-asesor-listo": "ga-asesor-listo 320ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-pagina": "ga-pagina 400ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-error-chico": "ga-error-chico 220ms cubic-bezier(.2,.7,.2,1) both",
       },
       spacing: {
         "4.5": "1.125rem", // 18px

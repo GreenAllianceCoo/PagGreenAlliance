@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import { BotonWhatsappFlotante } from "@/components/ui/BotonWhatsappFlotante";
+import { SCRIPT_REVELAR } from "@/lib/revelar";
 import "./globals.css";
 
 // Manrope (400/500/600; fase 2: sin 700/800) para todo el texto.
@@ -40,7 +41,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className={`${manrope.variable} ${bricolage.variable}`}>
+    // suppressHydrationWarning: el script de abajo agrega `data-ga-revelar` a
+    // <html> antes de que React hidrate (lib/revelar.ts).
+    <html lang="es" className={`${manrope.variable} ${bricolage.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_REVELAR }} />
+      </head>
       <body>
         {children}
         <BotonWhatsappFlotante />

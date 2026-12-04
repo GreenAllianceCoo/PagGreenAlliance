@@ -84,7 +84,7 @@ export async function AdminShell({ nombre, seccion, contadorSeccionActual, rol =
                 href={s.href}
                 aria-current={activa ? "page" : undefined}
                 className={
-                  "relative flex h-11 items-center justify-between gap-2 rounded-12 pl-1.5 pr-3 no-underline transition-colors duration-200 " +
+                  "relative flex h-11 items-center justify-between gap-2 rounded-12 pl-1.5 pr-3 no-underline transition-colors duration-250 " +
                   (activa ? "bg-admin-superficie-2 text-white" : "text-admin-texto-2 hover:bg-admin-superficie hover:text-admin-texto")
                 }
               >

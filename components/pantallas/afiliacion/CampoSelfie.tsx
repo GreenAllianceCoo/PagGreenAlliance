@@ -150,7 +150,7 @@ export function CampoSelfie({ id, name, label, error }: CampoSelfieProps) {
   }
 
   const botonPrimario =
-    "flex h-11.5 w-full items-center justify-center rounded-full bg-ga-verde text-14 font-semibold text-white transition-colors duration-200 hover:bg-ga-verde-oscuro focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde";
+    "flex h-11.5 w-full items-center justify-center rounded-full bg-ga-verde text-14 font-semibold text-white transition-colors duration-250 hover:bg-ga-verde-oscuro focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde";
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -238,7 +238,7 @@ export function CampoSelfie({ id, name, label, error }: CampoSelfieProps) {
           <button
             type="button"
             onClick={abrirCamara}
-            className="flex h-11.5 w-full items-center justify-center rounded-full border-1.5 border-ga-navy text-14 font-semibold text-ga-navy transition-colors duration-200 hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
+            className="flex h-11.5 w-full items-center justify-center rounded-full border-1.5 border-ga-navy text-14 font-semibold text-ga-navy transition-colors duration-250 hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
           >
             Repetir selfie
           </button>

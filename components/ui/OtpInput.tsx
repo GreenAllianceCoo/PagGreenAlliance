@@ -147,7 +147,7 @@ export function OtpInput({ name = "codigo", valores = [], longitud = 6, error, o
             className={cx(
               "h-13 min-w-0 rounded-10 border-1.5 bg-white text-center text-20 font-semibold text-ga-texto",
               "lg:h-14.5 lg:rounded-12 lg:text-24",
-              "transition-[border-color,box-shadow] duration-150",
+              "transition-[border-color,box-shadow] duration-250",
               "focus:outline-none focus:border-ga-verde focus:shadow-[0_0_0_3px_rgba(30,102,82,0.15)]",
               "aria-[invalid=true]:border-ga-error",
               valor ? "border-ga-verde" : "border-ga-borde-input",

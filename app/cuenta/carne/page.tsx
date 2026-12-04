@@ -93,7 +93,7 @@ export default async function CarneQrPage() {
           <a
             href="/cuenta/carne/pdf"
             download="carne-green-alliance.pdf"
-            className="flex h-12 items-center justify-center rounded-full bg-ga-verde px-8 text-15 font-semibold text-white no-underline transition-colors duration-200 hover:bg-ga-verde-oscuro hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
+            className="flex h-12 items-center justify-center rounded-full bg-ga-verde px-8 text-15 font-semibold text-white no-underline transition-colors duration-250 hover:bg-ga-verde-oscuro hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
           >
             Descargar PDF
           </a>

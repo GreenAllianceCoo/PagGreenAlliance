@@ -57,7 +57,7 @@ export default async function AfiliacionesPage({
               key={s.id}
               href={`/admin/afiliaciones/${s.id}`}
               style={{ animationDelay: `${indice * 70}ms` }}
-              className="flex flex-col gap-2 border-b border-admin-borde-sutil px-4.5 py-3.5 no-underline transition-colors duration-200 last:border-0 hover:bg-admin-superficie-2 motion-safe:animate-ga-fila-entra sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-2 border-b border-admin-borde-sutil px-4.5 py-3.5 no-underline transition-colors duration-250 last:border-0 hover:bg-admin-superficie-2 motion-safe:animate-ga-fila-entra sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex flex-col gap-0.5">
                 <span className="text-16 font-semibold text-white">{s.nombre}</span>

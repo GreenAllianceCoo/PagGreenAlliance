@@ -102,7 +102,7 @@ export function TarjetaReferidos({ datos }: { datos: DatosTarjetaReferidos }) {
         <button
           type="button"
           onClick={copiar}
-          className="h-11 rounded-full bg-white px-5 text-15 font-semibold text-ga-verde-oscuro transition-colors duration-200 hover:bg-ga-menta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="h-11 rounded-full bg-white px-5 text-15 font-semibold text-ga-verde-oscuro transition-colors duration-250 hover:bg-ga-menta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {copiado ? "¡Copiado!" : "Copiar"}
         </button>
@@ -110,7 +110,7 @@ export function TarjetaReferidos({ datos }: { datos: DatosTarjetaReferidos }) {
           href={`https://wa.me/?text=${encodeURIComponent(textoCompartir)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-11 items-center gap-2 rounded-full px-5 text-15 font-semibold text-white no-underline shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.6)] transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="flex h-11 items-center gap-2 rounded-full px-5 text-15 font-semibold text-white no-underline shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.6)] transition-colors duration-250 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <IconoWhatsapp tamano={17} />
           Compartir

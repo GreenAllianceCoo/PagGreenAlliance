@@ -61,7 +61,7 @@ export default async function ClientesAsesorPage({ params }: { params: Promise<{
                   key={`${c.tipo}-${c.id}`}
                   href={c.tipo === "asociado" ? `/admin/asociados/${c.id}` : `/admin/afiliaciones/${c.id}`}
                   style={{ animationDelay: `${Math.min(i, 20) * 30}ms` }}
-                  className="flex flex-col gap-2 border-b border-admin-borde-sutil px-4.5 py-3.5 no-underline transition-colors duration-200 last:border-0 hover:bg-admin-superficie-2 motion-safe:animate-ga-fila-entra sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-2 border-b border-admin-borde-sutil px-4.5 py-3.5 no-underline transition-colors duration-250 last:border-0 hover:bg-admin-superficie-2 motion-safe:animate-ga-fila-entra sm:flex-row sm:items-center sm:justify-between"
                 >
                   <span className="flex flex-col gap-0.5">
                     <span className="text-15 font-semibold text-white">{c.nombre}</span>

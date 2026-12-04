@@ -6,6 +6,7 @@ import { MatrizCirculos } from "@/components/pantallas/landing/MatrizCirculos";
 import { IconoAbajo, IconoUbicacion, IconoWhatsapp } from "@/components/ui/Iconos";
 import { Logo } from "@/components/ui/Logo";
 import type { Convenio } from "@/lib/mock";
+import { retraso } from "@/lib/revelar";
 
 /**
  * Landing (rediseño C+, pieza 2a de docs/Green Alliance C+.dc.html: hero con
@@ -37,7 +38,7 @@ const CONTENEDOR = "mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14
 // Clases de los botones «píldora» del hero: 56 px en todos los anchos (fase 2:
 // antes 58 px en escritorio).
 const PILDORA_BASE =
-  "inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full px-7 text-17 font-semibold no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:px-8";
+  "inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full px-7 text-17 font-semibold no-underline transition duration-250 ease-ga active:scale-[.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:px-8";
 const PILDORA_PRIMARIA = `${PILDORA_BASE} bg-ga-verde text-white hover:bg-ga-verde-oscuro`;
 const PILDORA_SECUNDARIA = `${PILDORA_BASE} bg-white text-ga-navy shadow-[inset_0_0_0_1.5px_var(--ga-navy)] hover:bg-ga-fondo-suave`;
 
@@ -112,7 +113,7 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
             {/* Con sesión activa, proxy.ts redirige /ingresar → /cuenta. */}
             <Link
               href="/ingresar"
-              className="inline-flex h-11 items-center rounded-full bg-ga-verde px-4 text-15 font-semibold text-white no-underline hover:bg-ga-verde-oscuro lg:h-12 lg:px-6 lg:text-16"
+              className="inline-flex h-11 items-center rounded-full bg-ga-verde px-4 text-15 font-semibold text-white no-underline transition duration-250 ease-ga hover:bg-ga-verde-oscuro active:scale-[.97] lg:h-12 lg:px-6 lg:text-16"
             >
               Ingresar
             </Link>
@@ -183,7 +184,7 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
 
         {/* Misión / visión */}
         <section className={`${CONTENEDOR} grid grid-cols-1 gap-4 pb-8 lg:grid-cols-2 lg:gap-5 lg:pb-0 xl:gap-6`}>
-          <article className="relative flex flex-col gap-3 overflow-hidden rounded-24 bg-white p-6 sm:p-8 lg:min-h-[300px] lg:gap-4 lg:rounded-32 lg:p-10 xl:min-h-[340px] xl:gap-4 xl:p-12">
+          <article data-revelar className="relative flex flex-col gap-3 overflow-hidden rounded-24 bg-white p-6 sm:p-8 lg:min-h-[300px] lg:gap-4 lg:rounded-32 lg:p-10 xl:min-h-[340px] xl:gap-4 xl:p-12">
             <span aria-hidden className={`${MANCHA} bg-ga-verde-claro`} style={MANCHA_FORMA} />
             <span className="relative text-15 font-semibold text-ga-verde xl:text-16">
               Nuestra misión
@@ -201,7 +202,7 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
               </span>
             </p>
           </article>
-          <article className="relative flex flex-col gap-3 overflow-hidden rounded-24 bg-ga-navy p-6 text-white sm:p-8 lg:min-h-[300px] lg:gap-4 lg:rounded-32 lg:p-10 xl:min-h-[340px] xl:gap-4 xl:p-12">
+          <article data-revelar style={retraso(1, 120)} className="relative flex flex-col gap-3 overflow-hidden rounded-24 bg-ga-navy p-6 text-white sm:p-8 lg:min-h-[300px] lg:gap-4 lg:rounded-32 lg:p-10 xl:min-h-[340px] xl:gap-4 xl:p-12">
             <span aria-hidden className={`${MANCHA} bg-ga-navy-claro`} style={MANCHA_FORMA} />
             <span className="relative text-15 font-semibold text-ga-menta xl:text-16">
               Nuestra visión
@@ -219,7 +220,7 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
         {/* «Si hoy el banco te dice que no…» */}
         <section id="c-como-funciona" className={`${CONTENEDOR} mt-8 scroll-mt-4 lg:mt-12 xl:mt-16`}>
           {/* Título y texto lado a lado arriba; la cifra y los 3 pasos ocupan todo el ancho abajo. */}
-          <div className="relative flex flex-col gap-5 overflow-hidden rounded-28 bg-white p-6 sm:p-8 lg:gap-10 lg:rounded-36 lg:p-12 xl:gap-12 xl:p-16">
+          <div data-revelar className="relative flex flex-col gap-5 overflow-hidden rounded-28 bg-white p-6 sm:p-8 lg:gap-10 lg:rounded-36 lg:p-12 xl:gap-12 xl:p-16">
             <span aria-hidden className={`${MANCHA} bg-ga-verde-claro`} style={MANCHA_FORMA} />
             <div className="relative flex flex-col gap-3 lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-12 xl:gap-16">
               <h2 className="m-0 font-display text-28 font-semibold leading-110 tracking-titular text-ga-navy sm:text-34 lg:text-44 xl:text-56">
@@ -240,9 +241,11 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
                 </span>
               </div>
               <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-3 xl:gap-4">
-                {PASOS_ALIVIO.map((paso) => (
+                {PASOS_ALIVIO.map((paso, i) => (
                   <li
                     key={paso.numero}
+                    data-revelar
+                    style={retraso(i + 1, 110)}
                     className="flex flex-col gap-2 rounded-24 bg-ga-fondo-suave p-5 lg:p-6 xl:p-8"
                   >
                     <span className="font-display text-30 font-semibold text-ga-verde xl:text-40">{paso.numero}</span>
@@ -257,13 +260,15 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
 
         {/* Lo que encuentras en Green Alliance (antes «Tres apoyos, una cooperativa») */}
         <section id="c-apoyos" className={`${CONTENEDOR} flex scroll-mt-4 flex-col gap-5 pb-10 pt-14 lg:gap-6 lg:pb-16 lg:pt-22 xl:gap-8 xl:pb-20 xl:pt-28`}>
-          <h2 className="m-0 font-display text-28 font-semibold tracking-titular text-ga-navy sm:text-34 lg:text-44 xl:text-56">
+          <h2 data-revelar className="m-0 font-display text-28 font-semibold tracking-titular text-ga-navy sm:text-34 lg:text-44 xl:text-56">
             Lo que encuentras en Green Alliance
           </h2>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5 xl:gap-6">
-            {SERVICIOS.map((s) => (
+            {SERVICIOS.map((s, i) => (
               <article
                 key={s.titulo}
+                data-revelar
+                style={retraso(i + 1, 110)}
                 className="relative flex min-h-[180px] flex-col gap-3 overflow-hidden rounded-24 bg-white p-6 lg:min-h-[260px] lg:rounded-28 lg:p-8 xl:min-h-[320px] xl:gap-4 xl:rounded-32 xl:p-10"
               >
                 <span aria-hidden className={`${MANCHA} bg-ga-verde-claro`} style={MANCHA_FORMA} />
@@ -281,7 +286,7 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
 
         {/* Empresas en convenio */}
         <section id="c-convenios" className={`${CONTENEDOR} flex scroll-mt-4 flex-col gap-5 py-11 lg:gap-6 lg:py-20 xl:gap-8 xl:py-24`}>
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <div data-revelar className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div className="flex max-w-texto-convenios flex-col gap-2 lg:gap-2.5 xl:max-w-[760px]">
               <h2 className="m-0 font-display text-28 font-semibold tracking-titular text-ga-navy sm:text-34 lg:text-44 xl:text-56">
                 Empresas en convenio
@@ -293,7 +298,7 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
             {/* Con sesión activa, proxy.ts redirige /ingresar → /cuenta. */}
             <Link
               href="/ingresar"
-              className="hidden h-12 flex-none items-center whitespace-nowrap rounded-full bg-white px-5 text-16 font-semibold text-ga-verde no-underline shadow-[inset_0_0_0_1.5px_var(--ga-verde)] hover:bg-ga-verde-tint lg:inline-flex"
+              className="hidden h-12 flex-none items-center whitespace-nowrap rounded-full bg-white px-5 text-16 font-semibold text-ga-verde no-underline shadow-[inset_0_0_0_1.5px_var(--ga-verde)] transition duration-250 ease-ga hover:bg-ga-verde-tint active:scale-[.97] lg:inline-flex"
             >
               Ver beneficios en mi cuenta
             </Link>
@@ -307,7 +312,7 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
           aria-label="Sedes y horario de atención"
           className={`${CONTENEDOR} mb-8 flex flex-col gap-6 lg:mb-16 lg:gap-8 xl:gap-10`}
         >
-          <article className="relative flex flex-col gap-4 overflow-hidden rounded-28 bg-ga-navy p-6 text-white sm:p-8 lg:gap-4 lg:rounded-36 lg:p-10 xl:gap-5 xl:p-12">
+          <article data-revelar className="relative flex flex-col gap-4 overflow-hidden rounded-28 bg-ga-navy p-6 text-white sm:p-8 lg:gap-4 lg:rounded-36 lg:p-10 xl:gap-5 xl:p-12">
             <span aria-hidden className={`${MANCHA} bg-ga-navy-claro`} style={MANCHA_FORMA} />
             <div className="relative flex items-baseline gap-2.5">
               <span className="font-display text-56 font-semibold leading-90 tracking-cifra-grande text-ga-menta lg:text-80 xl:text-88">
@@ -348,7 +353,7 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
                     <span className="flex shrink-0 items-center gap-1.5 text-14 font-semibold text-ga-menta">
                       <span className="hidden sm:inline sm:group-open:hidden">Ver video</span>
                       <span className="hidden sm:group-open:inline">Ocultar</span>
-                      <IconoAbajo tamano={20} className="transition-transform duration-200 group-open:rotate-180" />
+                      <IconoAbajo tamano={20} className="transition-transform duration-300 ease-ga group-open:rotate-180" />
                     </span>
                   </summary>
                   <div className="px-4 pb-4 lg:px-5 lg:pb-5">
@@ -371,6 +376,7 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
 
           {horario ? (
             <article
+              data-revelar
               aria-labelledby="titulo-horario"
               className="relative flex flex-col gap-4 overflow-hidden rounded-28 bg-white p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:rounded-36 lg:p-10 xl:p-12"
             >

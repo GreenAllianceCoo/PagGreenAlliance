@@ -18,7 +18,7 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & {
 const BASE =
   "w-full min-w-0 rounded-12 border-1.5 border-ga-borde-input bg-white px-3.5 text-ga-texto " +
   // «Foco animado» (tarea de /ingresar y /afiliacion): el halo verde entra junto con el borde.
-  "transition-[border-color,box-shadow] duration-150 " +
+  "transition-[border-color,box-shadow] duration-250 " +
   "placeholder:text-ga-texto-3 " +
   "focus:border-ga-verde focus:outline-none focus:shadow-[0_0_0_3px_rgba(30,102,82,0.15)] " +
   "aria-[invalid=true]:border-ga-error aria-[invalid=true]:focus:shadow-[0_0_0_3px_rgba(179,38,30,0.12)] " +
