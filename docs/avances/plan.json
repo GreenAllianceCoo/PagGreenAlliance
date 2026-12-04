@@ -1987,15 +1987,41 @@
    "estado": "En curso",
    "origen": "Agregado",
    "agente": "sesión principal",
-   "nota": "04-dic: PR 52 abierto. Migración sin aplicar."
+   "nota": "04-dic: PR 52 abierto. Migraciones sin aplicar: 20261205000000_perfil_equipo y 20261205100000_perfil_equipo_nombre (arreglo: reconoce a Ricardo, Breinner y Sebas aunque su nombre esté incompleto en la base, muestra el nombre completo y deja corregirlo; probada en Postgres local)."
   },
   {
    "id": "6.53",
    "fase": 6,
-   "actividad": "Aplicar la migración 20261205000000_perfil_equipo en el SQL Editor y fusionar el PR del perfil del equipo",
+   "actividad": "Aplicar las migraciones 20261205000000_perfil_equipo y 20261205100000_perfil_equipo_nombre en el SQL Editor y fusionar el PR del perfil del equipo",
    "peso": 1,
    "depende": [
     "4.33"
+   ],
+   "estado": "Pendiente",
+   "origen": "Agregado",
+   "agente": "Sebas",
+   "nota": "04-dic: sin aplicar hasta ahora."
+  },
+  {
+   "id": "4.34",
+   "fase": 4,
+   "actividad": "Exportar listas del admin a Excel/CSV: botones «Descargar Excel» y «CSV» en Asociados, Créditos, Afiliaciones y Referidos (solo admin, con los filtros activos); cada descarga queda en el Registro de cambios antes de entregarse (migración 20261205200000_registro_exportaciones)",
+   "peso": 3,
+   "depende": [
+    "4.32"
+   ],
+   "estado": "En curso",
+   "origen": "Agregado",
+   "agente": "sesión principal",
+   "nota": "04-dic: función 2 del plan aprobado. PR #54 abierto; migración probada en Postgres local, sin aplicar. Sigue: gráficas de tendencia en Resumen (cuando Sebas dé la señal)."
+  },
+  {
+   "id": "6.54",
+   "fase": 6,
+   "actividad": "Aplicar la migración 20261205200000_registro_exportaciones en el SQL Editor y fusionar el PR #54 de exportación a Excel/CSV",
+   "peso": 1,
+   "depende": [
+    "4.34"
    ],
    "estado": "Pendiente",
    "origen": "Agregado",
@@ -3801,11 +3827,33 @@
    "id": "P-164",
    "categoria": "Configuración",
    "area": "Base de datos",
-   "tarea": "Aplicar migración 20261205000000_perfil_equipo y fusionar el PR",
+   "tarea": "Aplicar migraciones 20261205000000 y 20261205100000 (perfil del equipo) y fusionar el PR",
    "responsable": "Sebas",
    "prioridad": "Alta",
    "estado": "Pendiente",
    "gantt": "6.53",
+   "nota": "04-dic"
+  },
+  {
+   "id": "P-165",
+   "categoria": "Funcionalidad",
+   "area": "Panel admin",
+   "tarea": "Exportar listas del admin a Excel/CSV (Asociados, Créditos, Afiliaciones, Referidos)",
+   "responsable": "sesión principal",
+   "prioridad": "Media",
+   "estado": "En curso",
+   "gantt": "4.34",
+   "nota": "04-dic"
+  },
+  {
+   "id": "P-166",
+   "categoria": "Configuración",
+   "area": "Base de datos",
+   "tarea": "Aplicar migración 20261205200000_registro_exportaciones y fusionar el PR #54",
+   "responsable": "Sebas",
+   "prioridad": "Alta",
+   "estado": "Pendiente",
+   "gantt": "6.54",
    "nota": "04-dic"
   }
  ],
@@ -4796,6 +4844,20 @@
    "tareas": "4.33, 6.53 (P-163, P-164)",
    "cambio": "«Mi perfil» para el equipo (admins, secretaría y asesores)",
    "detalle": "Carné del equipo, foto con recorte en círculo, celular y «Sobre mí»; foto por defecto de Quiénes somos o la del asesor. Cada quien edita solo lo suyo (RPC editar_mi_perfil). PR 52 abierto; Sebas debe aplicar la migración 20261205000000_perfil_equipo y fusionar."
+  },
+  {
+   "fecha": "2026-12-04",
+   "agente": "sesión principal",
+   "tareas": "4.33, 6.53 (P-163, P-164)",
+   "cambio": "«Mi perfil»: arreglo de nombres incompletos del equipo",
+   "detalle": "Migración 20261205100000_perfil_equipo_nombre (probada en Postgres local): reconoce a Ricardo, Breinner y Sebas con nombre incompleto, muestra el nombre completo y permite corregirlo. Sebas aplica la migración y fusiona el PR."
+  },
+  {
+   "fecha": "2026-12-04",
+   "agente": "sesión principal",
+   "tareas": "4.34, 6.54 (P-165, P-166)",
+   "cambio": "Exportar listas del admin a Excel/CSV",
+   "detalle": "Botones Excel y CSV en Asociados, Créditos, Afiliaciones y Referidos, con filtros activos y solo admin; cada descarga queda en el Registro de cambios (migración 20261205200000, sin aplicar). PR #54 abierto. Siguiente: gráficas de tendencia en Resumen."
   }
  ]
 }
