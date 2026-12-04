@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ComprobanteSolicitud } from "@/components/pantallas/landing/ComprobanteSolicitud";
-import { MenuEncabezado } from "@/components/pantallas/landing/MenuEncabezado";
+import { EncabezadoSitio, PieSitio } from "@/components/pantallas/landing/EncabezadoYPie";
 import { ListaConvenios } from "@/components/pantallas/ListaConvenios";
 import { MatrizCirculos } from "@/components/pantallas/landing/MatrizCirculos";
 import { IconoAbajo, IconoUbicacion, IconoWhatsapp } from "@/components/ui/Iconos";
-import { Logo } from "@/components/ui/Logo";
 import type { Convenio } from "@/lib/mock";
 import { retraso } from "@/lib/revelar";
 
@@ -41,8 +40,6 @@ const PILDORA_BASE =
   "inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full px-7 text-17 font-semibold no-underline transition duration-250 ease-ga active:scale-[.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:px-8";
 const PILDORA_PRIMARIA = `${PILDORA_BASE} bg-ga-verde text-white hover:bg-ga-verde-oscuro`;
 const PILDORA_SECUNDARIA = `${PILDORA_BASE} bg-white text-ga-navy shadow-[inset_0_0_0_1.5px_var(--ga-navy)] hover:bg-ga-fondo-suave`;
-
-const ENLACE_NAV_DESKTOP = "hidden text-16 font-semibold text-ga-navy no-underline hover:text-ga-verde lg:inline";
 
 // Mancha orgánica de la casa (fase 2): una sola forma, siempre abajo a la
 // derecha y tono sobre tono, para que todas las secciones lleven el mismo
@@ -97,29 +94,7 @@ const SEDES_CON_VIDEO: Array<{ nombre: string; direccion: string; video: string;
 export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilancia, horario }: LandingProps) {
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip bg-ga-fondo-suave">
-      {/* Encabezado: píldora blanca flotante (pieza 2a), del mismo ancho que las secciones. */}
-      <header className={`${CONTENEDOR} pb-0 pt-4`}>
-        <div className="flex h-15 items-center justify-between gap-3 rounded-full bg-white pl-3 pr-2 lg:h-[68px] lg:pl-4 lg:pr-3 lg:shadow-pildora">
-          <div className="flex min-w-0 items-center gap-2.5 lg:gap-3">
-            <MenuEncabezado />
-            <Link href="/" aria-label="Cooperativa Green Alliance, inicio" className="block h-11 w-logo min-w-0 shrink">
-              <Logo tone="dark" />
-            </Link>
-          </div>
-          <nav aria-label="Principal" className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <Link href="/afiliacion" className={ENLACE_NAV_DESKTOP}>
-              Afíliate
-            </Link>
-            {/* Con sesión activa, proxy.ts redirige /ingresar → /cuenta. */}
-            <Link
-              href="/ingresar"
-              className="inline-flex h-11 items-center rounded-full bg-ga-verde px-4 text-15 font-semibold text-white no-underline transition duration-250 ease-ga hover:bg-ga-verde-oscuro active:scale-[.97] lg:h-12 lg:px-6 lg:text-16"
-            >
-              Ingresar
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <EncabezadoSitio />
 
       <main className="flex grow flex-col">
         {/* Hero */}
@@ -412,40 +387,7 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
         </section>
       </main>
 
-      {/* Pie de página: píldora blanca (pieza 2a). */}
-      <footer className="px-4 pb-6 pt-2 lg:px-10 lg:pb-8">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-3 rounded-24 bg-white px-5 py-6 text-center text-14 leading-150 text-ga-texto-2 lg:flex-row lg:justify-between lg:rounded-full lg:px-8 lg:py-5 lg:text-left lg:text-15 lg:leading-normal">
-          <Logo variant="apilado" className="w-[150px] lg:w-[130px]" />
-          <span className="flex flex-col gap-2.5 lg:block">
-            <span>
-              {whatsappUrl ? (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Escribir a la cooperativa por WhatsApp, ${whatsapp} (se abre en una pestaña nueva)`}
-                  className="enlace inline-flex items-center gap-1.5 align-middle font-semibold"
-                >
-                  <IconoWhatsapp tamano={18} />
-                  WhatsApp {whatsapp}
-                </a>
-              ) : (
-                <>WhatsApp {whatsapp}</>
-              )}{" "}
-              · {correo}
-            </span>
-            <span className="hidden lg:inline"> · </span>
-            <Link href="/politica-de-datos" className="enlace font-semibold">
-              Política de datos
-            </Link>
-            <span className="hidden lg:inline"> · </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-ga-verde" aria-hidden />
-              {textoVigilancia}
-            </span>
-          </span>
-        </div>
-      </footer>
+      <PieSitio whatsapp={whatsapp} whatsappUrl={whatsappUrl} correo={correo} textoVigilancia={textoVigilancia} />
     </div>
   );
 }
