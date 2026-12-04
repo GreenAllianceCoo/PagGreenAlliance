@@ -30,7 +30,7 @@ export function ListaNumerada({
             aria-hidden="true"
             className={cx(
               "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-13 font-semibold",
-              tono === "claro" ? "bg-white text-ga-verde" : "bg-ga-verde text-white",
+              tono === "claro" ? "bg-ga-superficie text-ga-verde" : "bg-ga-verde text-white",
             )}
           >
             {i + 1}

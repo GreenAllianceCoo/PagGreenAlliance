@@ -28,6 +28,21 @@ const LETRAS_ALTO = 30; // 186 × 669 / 4118 ≈ 30,2
  *   `className` (p. ej. `w-[200px]`); el alto se ajusta solo.
  */
 export function Logo({ tone = "dark", variant = "horizontal", className }: LogoProps) {
+  // Modo oscuro (dic-2026): el logo a color va sobre superficies claras, que
+  // en modo oscuro se vuelven oscuras. Se dibujan las dos versiones y el CSS
+  // (app/globals.css, `.ga-solo-claro`/`.ga-solo-oscuro`) muestra la que toca.
+  if (tone === "dark") {
+    return (
+      <>
+        <LogoTono tone="dark" variant={variant} className={cx(className, "ga-solo-claro")} />
+        <LogoTono tone="light" variant={variant} className={cx(className, "ga-solo-oscuro")} />
+      </>
+    );
+  }
+  return <LogoTono tone={tone} variant={variant} className={className} />;
+}
+
+function LogoTono({ tone, variant, className }: Required<Pick<LogoProps, "tone" | "variant">> & { className?: string }) {
   const claro = tone === "light";
 
   if (variant === "apilado") {

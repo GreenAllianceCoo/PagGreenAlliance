@@ -28,7 +28,7 @@ function TarjetaKpi({
   nota: string;
 }) {
   return (
-    <div className="flex flex-col gap-1 rounded-20 bg-white px-4.5 py-4 lg:gap-2 lg:rounded-26 lg:px-6 lg:py-5.5">
+    <div className="flex flex-col gap-1 rounded-20 bg-ga-superficie px-4.5 py-4 lg:gap-2 lg:rounded-26 lg:px-6 lg:py-5.5">
       <span className="text-13 text-ga-texto-3 lg:text-14">{titulo}</span>
       <div className="flex items-baseline gap-2">
         <span className="font-display text-32 font-semibold leading-none text-ga-navy lg:text-[52px]">{cantidad}</span>
@@ -105,7 +105,7 @@ export function PanelComisiones({ comisiones, revelar, hrefSimulador }: PanelCom
         </p>
         <Link
           href={hrefSimulador}
-          className="inline-flex h-13 items-center justify-center gap-2 rounded-full border-1.5 border-ga-verde bg-white px-5.5 text-14 font-semibold text-ga-verde no-underline hover:bg-ga-verde-tint hover:text-ga-verde lg:text-15"
+          className="inline-flex h-13 items-center justify-center gap-2 rounded-full border-1.5 border-ga-verde bg-ga-superficie px-5.5 text-14 font-semibold text-ga-verde no-underline hover:bg-ga-verde-tint hover:text-ga-verde lg:text-15"
         >
           Simulador de crédito <span aria-hidden="true">↗</span>
         </Link>
@@ -158,7 +158,7 @@ export function PanelComisiones({ comisiones, revelar, hrefSimulador }: PanelCom
             </p>
           ) : null}
 
-          <section aria-labelledby="bonos-titulo" className="flex flex-col gap-3.5 rounded-20 bg-white p-5 lg:rounded-26 lg:px-6 lg:py-6">
+          <section aria-labelledby="bonos-titulo" className="flex flex-col gap-3.5 rounded-20 bg-ga-superficie p-5 lg:rounded-26 lg:px-6 lg:py-6">
             <h2 id="bonos-titulo" className="m-0 text-14 font-semibold text-ga-texto-3">
               Avance hacia los bonos <span className="font-medium normal-case text-ga-deshabilitado-texto">(opcional)</span>
             </h2>
@@ -169,7 +169,7 @@ export function PanelComisiones({ comisiones, revelar, hrefSimulador }: PanelCom
           </section>
         </>
       ) : (
-        <p className="m-0 rounded-16 bg-white p-5 text-15 text-ga-texto-2">
+        <p className="m-0 rounded-16 bg-ga-superficie p-5 text-15 text-ga-texto-2">
           No pudimos cargar tus comisiones. Intenta de nuevo en un momento.
         </p>
       )}

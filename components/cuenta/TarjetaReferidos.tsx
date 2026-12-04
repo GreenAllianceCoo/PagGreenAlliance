@@ -102,7 +102,7 @@ export function TarjetaReferidos({ datos }: { datos: DatosTarjetaReferidos }) {
         <button
           type="button"
           onClick={copiar}
-          className="h-11 rounded-full bg-white px-5 text-15 font-semibold text-ga-verde-oscuro transition-colors duration-250 hover:bg-ga-menta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="h-11 rounded-full bg-ga-superficie px-5 text-15 font-semibold text-ga-verde-oscuro transition-colors duration-250 hover:bg-ga-menta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {copiado ? "¡Copiado!" : "Copiar"}
         </button>
@@ -167,7 +167,7 @@ export function TarjetaReferidos({ datos }: { datos: DatosTarjetaReferidos }) {
               maxLength={LARGO_MAXIMO_CODIGO + 4}
               aria-invalid={estado.error ? true : undefined}
               aria-describedby="ref-nuevo-ayuda ref-nuevo-error"
-              className="h-12 rounded-14 border-0 bg-white px-4 font-display text-18 uppercase tracking-[0.08em] text-ga-navy outline-none focus-visible:ring-2 focus-visible:ring-ga-menta"
+              className="h-12 rounded-14 border-0 bg-ga-superficie px-4 font-display text-18 uppercase tracking-[0.08em] text-ga-navy outline-none focus-visible:ring-2 focus-visible:ring-ga-menta"
             />
             <span id="ref-nuevo-ayuda" className="text-13 leading-145 text-white/75">
               De 4 a 12 letras o números. Solo lo puedes cambiar una vez y tu código actual ({datos.codigo}) dejará de
@@ -179,7 +179,7 @@ export function TarjetaReferidos({ datos }: { datos: DatosTarjetaReferidos }) {
               </span>
             ) : null}
             <div className="flex flex-wrap gap-2.5">
-              <Button cargando={guardando} textoCargando="Guardando…" className="h-11 bg-white px-6 text-ga-verde-oscuro hover:bg-ga-menta">
+              <Button cargando={guardando} textoCargando="Guardando…" className="h-11 bg-ga-superficie px-6 text-ga-verde-oscuro hover:bg-ga-menta">
                 Guardar mi código
               </Button>
               <button

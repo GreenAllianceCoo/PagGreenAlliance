@@ -298,7 +298,7 @@ export function SorteoDelMes({
             : // Pieza 3a («Acceso Sorteo del mes», estado «Fuera de fecha»): fondo
               // blanco con borde tenue --ga-linea-suave y texto --ga-deshabilitado-texto
               // (antes: gris genérico + opacity, sin el borde del diseño).
-              "cursor-not-allowed bg-white text-ga-deshabilitado-texto shadow-[inset_0_0_0_1.5px_var(--ga-linea-suave)]",
+              "cursor-not-allowed bg-ga-superficie text-ga-deshabilitado-texto shadow-[inset_0_0_0_1.5px_var(--ga-linea-suave)]",
           ventanaAbierta && css.pulso,
         )}
       >
@@ -319,7 +319,7 @@ export function SorteoDelMes({
             aria-modal="true"
             aria-labelledby={idTitulo}
             onKeyDown={alTeclado}
-            className="relative flex max-h-[90vh] w-full max-w-md flex-col items-center gap-4 overflow-y-auto rounded-22 bg-white p-6 text-center lg:p-8"
+            className="relative flex max-h-[90vh] w-full max-w-md flex-col items-center gap-4 overflow-y-auto rounded-22 bg-ga-superficie p-6 text-center lg:p-8"
           >
             <button
               type="button"

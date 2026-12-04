@@ -22,8 +22,9 @@ const COLORES = [
   "bg-ga-ambar",
   "bg-ga-menta",
   "bg-ga-verde-oscuro",
-  "bg-ga-ambar-fondo-fuerte",
-  "bg-white ring-inset ring-ga-verde",
+  // «-fijo»: la ilustración se ve igual en modo claro y oscuro.
+  "bg-ga-ambar-fondo-fuerte-fijo",
+  "bg-ga-blanco-fijo ring-inset ring-ga-verde",
   "bg-ga-navy-claro",
 ] as const;
 

@@ -10,7 +10,7 @@ import { cargarBeneficios, sesionBeneficios, type Beneficio } from "@/lib/benefi
 export const metadata: Metadata = { title: "Beneficios · Cooperativa Green Alliance" };
 
 const CLASE_CONTROL =
-  "h-12 w-full min-w-0 rounded-12 bg-white px-3.5 text-16 text-ga-texto shadow-[inset_0_0_0_1px_var(--ga-linea)] outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--ga-verde)]";
+  "h-12 w-full min-w-0 rounded-12 bg-ga-superficie px-3.5 text-16 text-ga-texto shadow-[inset_0_0_0_1px_var(--ga-linea)] outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--ga-verde)]";
 const CLASE_ETIQUETA = "text-14 font-semibold text-ga-texto-2";
 
 type Busqueda = { aliado?: string; categoria?: string; ciudad?: string };
@@ -41,13 +41,13 @@ export default async function BeneficiosPage({ searchParams }: { searchParams: P
         </div>
 
         {!esAsociado ? (
-          <p className="m-0 rounded-20 bg-white p-5 text-15 text-ga-texto-2">Los beneficios son solo para asociados activos.</p>
+          <p className="m-0 rounded-20 bg-ga-superficie p-5 text-15 text-ga-texto-2">Los beneficios son solo para asociados activos.</p>
         ) : error ? (
-          <p role="alert" className="m-0 rounded-20 bg-white p-5 text-15 font-semibold text-ga-error-texto">
+          <p role="alert" className="m-0 rounded-20 bg-ga-superficie p-5 text-15 font-semibold text-ga-error-texto">
             No pudimos cargar los beneficios. Recarga la página.
           </p>
         ) : beneficios.length === 0 ? (
-          <p className="m-0 rounded-20 bg-white p-5 text-15 text-ga-texto-2">
+          <p className="m-0 rounded-20 bg-ga-superficie p-5 text-15 text-ga-texto-2">
             Todavía no hay promociones publicadas. Mientras tanto, mira{" "}
             <Link href="/cuenta#convenios" className="font-semibold text-ga-verde">
               tus convenios
@@ -59,7 +59,7 @@ export default async function BeneficiosPage({ searchParams }: { searchParams: P
             <form
               role="search"
               aria-label="Filtrar beneficios"
-              className="grid grid-cols-1 gap-3 rounded-20 bg-white p-4 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end lg:p-5"
+              className="grid grid-cols-1 gap-3 rounded-20 bg-ga-superficie p-4 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end lg:p-5"
             >
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="ben-aliado" className={CLASE_ETIQUETA}>
@@ -122,7 +122,7 @@ export default async function BeneficiosPage({ searchParams }: { searchParams: P
             ) : null}
 
             {lista.length === 0 ? (
-              <p className="m-0 rounded-20 bg-white p-5 text-15 text-ga-texto-2">No hay beneficios con esos filtros.</p>
+              <p className="m-0 rounded-20 bg-ga-superficie p-5 text-15 text-ga-texto-2">No hay beneficios con esos filtros.</p>
             ) : (
               <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3" data-testid="beneficios">
                 {lista.map((b) => (

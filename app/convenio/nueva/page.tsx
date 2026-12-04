@@ -39,7 +39,7 @@ export default async function NuevaPublicacionPage({ searchParams }: { searchPar
         </div>
       }
     >
-      <div className="rounded-24 bg-white p-5 shadow-[0_8px_24px_-16px_rgba(20,73,58,0.35)] sm:p-6">
+      <div className="rounded-24 bg-ga-superficie p-5 shadow-[0_8px_24px_-16px_rgba(20,73,58,0.35)] sm:p-6">
         {lleno ? (
           <p className="m-0 text-15 text-ga-texto-2">
             Ya tienes {TOPE_POR_TIPO[tipo]} {NOMBRE_TIPO[tipo].varios} activas o programadas, el máximo. Retira una o espera a que

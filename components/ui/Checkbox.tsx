@@ -30,7 +30,7 @@ export function Checkbox({ children, className, error, id, ...props }: CheckboxP
             aria-invalid={error ? true : undefined}
             aria-describedby={idError}
             className={cx(
-              "peer absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-6 border-1.5 border-ga-borde-input bg-white",
+              "peer absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-6 border-1.5 border-ga-borde-input bg-ga-superficie",
               "transition-colors duration-250",
               "checked:border-ga-verde checked:bg-ga-verde",
               "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde",

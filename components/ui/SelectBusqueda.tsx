@@ -115,7 +115,7 @@ export function SelectBusqueda({
         }}
         onKeyDown={alTeclear}
         className={cx(
-          "h-13 w-full min-w-0 rounded-12 border-1.5 border-ga-borde-input bg-white pl-3.5 pr-9 text-17 text-ga-texto",
+          "h-13 w-full min-w-0 rounded-12 border-1.5 border-ga-borde-input bg-ga-superficie pl-3.5 pr-9 text-17 text-ga-texto",
           "transition-[border-color,box-shadow] duration-250 placeholder:text-ga-texto-3",
           "focus:border-ga-verde focus:outline-none focus:shadow-[0_0_0_3px_rgba(30,102,82,0.15)]",
           "aria-[invalid=true]:border-ga-error",
@@ -132,7 +132,7 @@ export function SelectBusqueda({
           aria-label={etiquetaLista}
           // Chrome vuelve «tabulable» a una lista con scroll; al cerrarse con el blur el foco caía en body.
           tabIndex={-1}
-          className="absolute left-0 right-0 top-full z-20 mt-1.5 max-h-64 overflow-auto rounded-12 bg-white py-1 shadow-modal-toast ring-1 ring-ga-linea"
+          className="absolute left-0 right-0 top-full z-20 mt-1.5 max-h-64 overflow-auto rounded-12 bg-ga-superficie py-1 shadow-modal-toast ring-1 ring-ga-linea"
         >
           {visibles.map((o, i) => (
             <li

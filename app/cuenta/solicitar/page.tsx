@@ -96,7 +96,7 @@ export default async function SolicitarPage() {
 
         <section
           aria-labelledby="solicitud-titulo"
-          className="flex flex-col gap-4 rounded-28 bg-white p-5 lg:gap-5.5 lg:p-9"
+          className="flex flex-col gap-4 rounded-28 bg-ga-superficie p-5 lg:gap-5.5 lg:p-9"
         >
           <h2 id="solicitud-titulo" className="m-0 font-display text-18 font-semibold lg:text-20">
             Solicita tu crédito

@@ -14,12 +14,12 @@ export type AfiliacionEnviadaProps = {
 /** Confirmación de afiliación (pieza 3c: comprobante con sello, docs/Green Alliance C+.dc.html). */
 export function AfiliacionEnviada({ correoEnmascarado, tiempoRespuesta }: AfiliacionEnviadaProps) {
   return (
-    <div className="min-h-dvh bg-white lg:flex lg:items-center lg:justify-center lg:bg-ga-fondo-suave lg:p-12">
+    <div className="min-h-dvh bg-ga-superficie lg:flex lg:items-center lg:justify-center lg:bg-ga-fondo-suave lg:p-12">
       {/* Celular: la maqueta deja 56 px arriba para simular la barra de estado del teléfono;
           en el navegador se usa 24 px (mismo margen lateral), como en /ingresar y /afiliacion. */}
       {/* md:min-h-0: en tableta el botón no debe quedar pegado al fondo (mt-auto)
           dejando un hueco grande; desde lg se vuelve a centrar con la tarjeta (520 px, pieza 3c). */}
-      <main className="relative flex min-h-dvh flex-col gap-5.5 px-6 pb-7 pt-6 md:min-h-0 md:mx-auto md:max-w-xl lg:w-tarjeta-enviada lg:max-w-none lg:items-center lg:rounded-32 lg:bg-white lg:px-12 lg:pb-10 lg:pt-12 lg:text-center lg:shadow-comprobante">
+      <main className="relative flex min-h-dvh flex-col gap-5.5 px-6 pb-7 pt-6 md:min-h-0 md:mx-auto md:max-w-xl lg:w-tarjeta-enviada lg:max-w-none lg:items-center lg:rounded-32 lg:bg-ga-superficie lg:px-12 lg:pb-10 lg:pt-12 lg:text-center lg:shadow-comprobante">
         {/* Sello: isotipo en un círculo punteado, ligeramente girado (solo escritorio,
             igual que en la pieza 3c: en celular no hay maqueta para este adorno). */}
         <span

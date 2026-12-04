@@ -78,7 +78,7 @@ export function BuscarClientePorCedula({ accion }: BuscarClientePorCedulaProps) 
   const [estado, despachar, buscando] = useActionState(accion, ESTADO_INICIAL);
 
   return (
-    <section aria-labelledby="buscar-cedula-titulo" className="flex flex-col gap-3 rounded-20 bg-white p-4.5 lg:rounded-24 lg:p-6">
+    <section aria-labelledby="buscar-cedula-titulo" className="flex flex-col gap-3 rounded-20 bg-ga-superficie p-4.5 lg:rounded-24 lg:p-6">
       <h2 id="buscar-cedula-titulo" className="m-0 font-display text-17 font-semibold text-ga-navy lg:text-20">
         Buscar cliente por cédula
       </h2>

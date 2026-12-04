@@ -296,7 +296,7 @@ export function FormularioPublicacion({ modo, tipo, publicacionId, convenio, hoy
                           type="button"
                           onClick={() => quitarImagen(i.clave)}
                           aria-label="Quitar imagen"
-                          className="absolute right-1 top-1 flex h-8 w-8 items-center justify-center rounded-full bg-white text-18 leading-none text-ga-texto shadow"
+                          className="absolute right-1 top-1 flex h-8 w-8 items-center justify-center rounded-full bg-ga-superficie text-18 leading-none text-ga-texto shadow"
                         >
                           ×
                         </button>

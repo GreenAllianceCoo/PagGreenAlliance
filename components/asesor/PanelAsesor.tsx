@@ -123,7 +123,7 @@ export function PanelAsesor({ nombre, filas, comisiones, metricas, premios = nul
       <BarraInferior>
         <nav
           aria-label="Navegación del asesor"
-          className="grid grid-cols-4 gap-1 rounded-full bg-white p-1.5 shadow-comprobante-movil"
+          className="grid grid-cols-4 gap-1 rounded-full bg-ga-superficie p-1.5 shadow-comprobante-movil"
         >
           {(["resumen", "clientes", "comisiones"] as const).map((clave) => (
             <button

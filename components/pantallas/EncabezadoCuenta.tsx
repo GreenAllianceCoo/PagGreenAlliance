@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BotonTema } from "@/components/ui/BotonTema";
 import { Logo } from "@/components/ui/Logo";
 
 /** Destino de «Nueva solicitud» (nav, accesos y estado vacío de /cuenta). */
@@ -39,7 +40,7 @@ export function EncabezadoCuenta({ nombre, seccion, accionSalir }: EncabezadoCue
     <header className="px-5 pt-6 md:mx-auto md:max-w-2xl lg:mx-0 lg:max-w-none lg:px-10 lg:pt-3.5">
       {/* Escritorio: barra flotante en píldora blanca (pieza 2b, `header{padding:14px 40px 0}`
           + pill de 64 px). Celular: solo el logo, sin fondo (ver nota de fidelidad arriba). */}
-      <div className="flex h-11 items-center justify-between gap-3 lg:h-16 lg:rounded-full lg:bg-white lg:pl-5 lg:pr-3 lg:shadow-pildora">
+      <div className="flex h-11 items-center justify-between gap-3 lg:h-16 lg:rounded-full lg:bg-ga-superficie lg:pl-5 lg:pr-3 lg:shadow-pildora">
         <Link href="/" aria-label="Ir al inicio" className="block h-11 w-logo min-w-0 shrink lg:h-9">
           <Logo tone="dark" />
         </Link>
@@ -81,10 +82,12 @@ export function EncabezadoCuenta({ nombre, seccion, accionSalir }: EncabezadoCue
             Perfil
           </Link>
         </nav>
-        <div className="hidden items-center gap-3.5 text-15 lg:flex">
+        <div className="flex shrink-0 items-center gap-3.5 text-15">
+          {/* Sol/luna: modo claro u oscuro (dic-2026). En celular es lo único que se ve aquí. */}
+          <BotonTema />
           {/* Nombre largo: no debe partir el header en 2 líneas entre 1024 y ~1150 px. */}
-          <span className="max-w-[160px] truncate font-semibold">{nombre}</span>
-          <form action={accionSalir}>
+          <span className="hidden max-w-[160px] truncate font-semibold lg:inline">{nombre}</span>
+          <form action={accionSalir} className="hidden lg:block">
             <button
               type="submit"
               className="inline-flex h-11 items-center rounded-full bg-ga-fondo-suave px-4.5 font-semibold text-ga-navy hover:bg-ga-linea"

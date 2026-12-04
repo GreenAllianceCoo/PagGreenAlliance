@@ -35,7 +35,7 @@ export function TarjetaTope({
         <>
           <div className="relative h-2.5 overflow-hidden rounded-full bg-white/18 lg:h-2.5">
             <div
-              className="h-full origin-left rounded-full bg-ga-ambar-fondo-fuerte transition-transform duration-500 ease-ga"
+              className="h-full origin-left rounded-full bg-ga-ambar-fondo-fuerte-fijo transition-transform duration-500 ease-ga"
               style={{ width: "100%", transform: `scaleX(${fraccion})` }}
             />
           </div>

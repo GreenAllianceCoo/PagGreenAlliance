@@ -118,11 +118,100 @@
   --ga-admin-rosa: #ffa8cf;
   --ga-admin-rosa-fondo: rgba(255, 168, 207, 0.16);
   --ga-admin-gris-fondo: rgba(197, 210, 218, 0.12);
+
+  /* Modo oscuro (dic-2026): tinta = el mismo color usado como texto, borde o
+     anillo (tailwind.config.ts → textColor/borderColor/ringColor). En modo
+     claro es idéntica al color de fondo. */
+  --ga-navy-tinta: #1a3c57;
+  --ga-verde-tinta: #1e6652;
+  --ga-verde-oscuro-tinta: #14493a;
+  /* Fondo de la página (antes #ffffff fijo en <body>). */
+  --ga-fondo-pagina: #ffffff;
+}
+
+/* ---------------------------------------------------------------------
+ * Modo oscuro (dic-2026, pedido de Sebas). El script de app/layout.tsx
+ * (lib/tema.ts) pone `data-tema="oscuro"` en <html> antes de pintar: por
+ * defecto sigue la preferencia del sistema y, si la persona tocó el botón
+ * sol/luna del encabezado, lo que eligió (localStorage `ga-tema`).
+ * Solo se cambian variables: los componentes usan los tokens `ga-*`, así que
+ * toda la página cambia sola. Fondos con marca (franjas navy, botones verdes
+ * con letra blanca, menta, ámbar) se quedan como están; se oscurecen las
+ * superficies blancas/grises y se aclara la tinta (texto) para que se lea.
+ * Los valores oscuros salen de la paleta del panel de administración (que ya
+ * es oscuro), para que todo el sitio se sienta de la misma familia.
+ * Safari 12+: solo variables CSS y selectores de atributo.
+ * ------------------------------------------------------------------- */
+html[data-tema="oscuro"] {
+  color-scheme: dark;
+
+  --ga-fondo-pagina: #0b161d;
+  --ga-fondo-suave: #0e1a22;
+  --ga-superficie: #15242e;
+  --ga-gris-azulado: #1c2f3b;
+
+  --ga-texto: #e8eef2;
+  --ga-texto-2: #c5d2da;
+  --ga-texto-3: #9fb1bd;
+  --ga-deshabilitado-texto: #7f93a1;
+
+  --ga-navy-tinta: #e8eef2;
+  --ga-verde-tinta: #6fcba3;
+  --ga-verde-oscuro-tinta: #8fd6b5;
+
+  --ga-borde: #3a4f5d;
+  --ga-borde-input: #34495a;
+  --ga-borde-tarjeta: #243844;
+  --ga-linea: #243844;
+  --ga-linea-suave: #1c2f3b;
+  --ga-gris-paso: #2c4150;
+  --ga-gris-circulo: #3a4f5d;
+
+  --ga-verde-claro: #173b30;
+  --ga-verde-tint: #16332b;
+  --ga-verde-borde-pendiente: #2a5446;
+  --ga-verde-icono: #cde8dc;
+
+  --ga-ambar-texto: #f5c67a;
+  --ga-ambar-texto-2: #f5c67a;
+  --ga-ambar-fondo: rgba(242, 181, 90, 0.16);
+  --ga-ambar-fondo-suave: rgba(242, 181, 90, 0.1);
+  --ga-ambar-fondo-fuerte: rgba(242, 181, 90, 0.28);
+
+  --ga-error: #ff8a80;
+  --ga-error-texto: #ffb4ab;
+  --ga-error-fondo: rgba(255, 138, 128, 0.16);
+
+  --ga-sombra: rgba(0, 0, 0, 0.45);
+  --ga-blob-oscuro: rgba(255, 255, 255, 0.04);
+}
+
+/* Al tocar el botón sol/luna, los colores cambian con suavidad en vez de
+   saltar (solo color: nada se mueve). Lo quita lib/tema.ts a los 400 ms. */
+html[data-ga-cambiando-tema] *:not(.ga-icono-tema),
+html[data-ga-cambiando-tema] *::before,
+html[data-ga-cambiando-tema] *::after {
+  transition-property: color, background-color, border-color, fill, stroke, box-shadow;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Logos de las empresas en convenio: son imágenes pensadas para fondo claro
+   (muchos tienen letras negras), así que su recuadro sigue claro. */
+html[data-tema="oscuro"] .ga-fondo-logo {
+  background-color: #f3f6f4;
+}
+
+/* Piezas que existen en dos versiones (logo a color / logo blanco): se
+   muestra la que corresponde al tema. */
+html[data-tema="oscuro"] .ga-solo-claro,
+html:not([data-tema="oscuro"]) .ga-solo-oscuro {
+  display: none !important;
 }
 
 @layer base {
   body {
-    background-color: #ffffff;
+    background-color: var(--ga-fondo-pagina);
     color: var(--ga-texto);
     font-family: var(--font-manrope), system-ui, sans-serif;
     /* El diseño no usa el reset de Tailwind: el interlineado por defecto es «normal». */
@@ -325,4 +414,30 @@ details[open] > summary ~ * {
       max-height: 80vh;
     }
   }
+}
+
+/* Botón sol/luna (components/ui/BotonTema.tsx): el ícono que sale gira y se
+   desvanece y el que entra aparece girando (solo transform/opacity). */
+.ga-icono-tema {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -10px 0 0 -10px;
+  -webkit-transition: opacity 320ms cubic-bezier(0.2, 0.7, 0.2, 1), -webkit-transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: opacity 320ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ga-icono-tema-sol {
+  margin: -10.5px 0 0 -10.5px;
+}
+.ga-icono-tema-luna,
+html[data-tema="oscuro"] .ga-icono-tema-sol {
+  opacity: 1;
+  -webkit-transform: none;
+  transform: none;
+}
+.ga-icono-tema-sol,
+html[data-tema="oscuro"] .ga-icono-tema-luna {
+  opacity: 0;
+  -webkit-transform: rotate(-90deg) scale(0.5);
+  transform: rotate(-90deg) scale(0.5);
 }

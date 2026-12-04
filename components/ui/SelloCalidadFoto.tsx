@@ -6,7 +6,7 @@ export function SelloCalidadFoto({ className }: { className?: string }) {
   return (
     <span
       className={cx(
-        "absolute bottom-2 left-2 flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-12 font-semibold text-ga-verde-oscuro",
+        "absolute bottom-2 left-2 flex items-center gap-1 rounded-full bg-ga-superficie px-2.5 py-1 text-12 font-semibold text-ga-verde-oscuro",
         "motion-safe:animate-ga-sello-chico",
         className,
       )}

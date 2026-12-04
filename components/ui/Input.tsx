@@ -16,7 +16,7 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & {
 // lista de propiedades animables de MOVIMIENTO; se anima igual porque un
 // cambio de color no dispara reflow ni depende de prefers-reduced-motion.
 const BASE =
-  "w-full min-w-0 rounded-12 border-1.5 border-ga-borde-input bg-white px-3.5 text-ga-texto " +
+  "w-full min-w-0 rounded-12 border-1.5 border-ga-borde-input bg-ga-superficie px-3.5 text-ga-texto " +
   // «Foco animado» (tarea de /ingresar y /afiliacion): el halo verde entra junto con el borde.
   "transition-[border-color,box-shadow] duration-250 " +
   "placeholder:text-ga-texto-3 " +

@@ -40,7 +40,7 @@ export function TarjetaPublicacion({ datos }: { datos: DatosTarjetaPublicacion }
           <span className="absolute left-3 top-3 rounded-full bg-ga-navy px-3 py-1 text-14 font-semibold text-white">{beneficio}</span>
         ) : null}
         {nuevo ? (
-          <span className="absolute right-3 top-3 rounded-full bg-white px-2.5 py-0.5 text-13 font-semibold text-ga-verde">Nuevo</span>
+          <span className="absolute right-3 top-3 rounded-full bg-ga-superficie px-2.5 py-0.5 text-13 font-semibold text-ga-verde">Nuevo</span>
         ) : null}
       </div>
       <div className="flex flex-col gap-2 p-4">

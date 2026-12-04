@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BotonTema } from "@/components/ui/BotonTema";
 import { Logo } from "@/components/ui/Logo";
 
 type EncabezadoAsesorProps = {
@@ -44,7 +45,7 @@ export function EncabezadoAsesor({
     "rounded-full px-4.5 py-2.5 text-16 font-semibold text-ga-texto-2 hover:bg-ga-fondo-suave hover:text-ga-verde";
   return (
     <header className="px-5 pt-6 md:mx-auto md:max-w-2xl lg:mx-0 lg:max-w-none lg:px-10 lg:pt-3.5">
-      <div className="flex h-11 items-center justify-between gap-3 lg:h-16 lg:rounded-full lg:bg-white lg:pl-5 lg:pr-3 lg:shadow-pildora">
+      <div className="flex h-11 items-center justify-between gap-3 lg:h-16 lg:rounded-full lg:bg-ga-superficie lg:pl-5 lg:pr-3 lg:shadow-pildora">
         <Link href="/" aria-label="Ir al inicio" className="block h-11 w-logo min-w-0 shrink lg:h-9">
           <Logo tone="dark" />
         </Link>
@@ -82,20 +83,22 @@ export function EncabezadoAsesor({
             </span>
           )}
         </nav>
-        <div className="hidden items-center gap-2.5 text-15 lg:flex">
-          <span className="flex max-w-[180px] flex-col items-end leading-120">
+        <div className="flex shrink-0 items-center gap-2.5 text-15">
+          {/* Sol/luna: modo claro u oscuro (dic-2026). En celular es lo único que se ve aquí. */}
+          <BotonTema />
+          <span className="hidden max-w-[180px] flex-col items-end leading-120 lg:flex">
             <span className="truncate font-semibold">{nombre}</span>
             <span className="text-13 font-semibold text-ga-texto-3">{rol}</span>
           </span>
           {hrefDemo ? (
             <Link
               href={hrefDemo}
-              className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-ga-ambar-fondo px-4.5 font-semibold text-ga-ambar-texto no-underline hover:brightness-95"
+              className="hidden h-11 items-center whitespace-nowrap rounded-full bg-ga-ambar-fondo px-4.5 font-semibold text-ga-ambar-texto no-underline hover:brightness-95 lg:inline-flex"
             >
               Ver cuenta de demostración
             </Link>
           ) : null}
-          <form action={accionSalir}>
+          <form action={accionSalir} className="hidden lg:block">
             <button
               type="submit"
               className="inline-flex h-11 items-center rounded-full bg-ga-fondo-suave px-4.5 font-semibold text-ga-navy hover:bg-ga-linea"

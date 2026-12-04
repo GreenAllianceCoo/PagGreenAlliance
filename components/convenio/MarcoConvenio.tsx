@@ -78,7 +78,7 @@ export function MarcoConvenio({
                   aria-current={seccion === clave ? "page" : undefined}
                   className={cx(
                     "flex h-10 items-center gap-2 rounded-full px-4 text-14 font-semibold no-underline transition-colors",
-                    activa ? "bg-white text-ga-verde-oscuro" : "text-white/85 hover:bg-white/10",
+                    activa ? "bg-ga-superficie text-ga-verde-oscuro" : "text-white/85 hover:bg-white/10",
                   )}
                 >
                   <Icono tamano={17} />

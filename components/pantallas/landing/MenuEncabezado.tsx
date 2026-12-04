@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 type EnlaceMenu = {
   etiqueta: string;
   href: string;
+  /** Solo en celular: ahí el encabezado no tiene espacio para «Ingresar». */
+  soloCelular?: boolean;
 };
 
 const ENLACES_MENU: EnlaceMenu[] = [
@@ -13,19 +15,20 @@ const ENLACES_MENU: EnlaceMenu[] = [
   { etiqueta: "Cómo funciona", href: "#c-como-funciona" },
   { etiqueta: "Convenios", href: "#c-convenios" },
   { etiqueta: "¿Quiénes somos?", href: "/quienes-somos" },
+  { etiqueta: "Ingresar", href: "/ingresar", soloCelular: true },
 ];
 
 function IconoHamburguesa({ abierto }: { abierto: boolean }) {
   return (
     <span aria-hidden className="relative h-4 w-5">
       <span
-        className={`absolute left-0 top-0 block h-0.5 w-5 rounded-full bg-ga-navy transition-transform duration-250 ease-ga motion-reduce:transition-none ${abierto ? "translate-y-[7px] rotate-45" : ""}`}
+        className={`absolute left-0 top-0 block h-0.5 w-5 rounded-full bg-current transition-transform duration-250 ease-ga motion-reduce:transition-none ${abierto ? "translate-y-[7px] rotate-45" : ""}`}
       />
       <span
-        className={`absolute left-0 top-[7px] block h-0.5 w-5 rounded-full bg-ga-navy transition-opacity duration-250 ease-ga motion-reduce:transition-none ${abierto ? "opacity-0" : "opacity-100"}`}
+        className={`absolute left-0 top-[7px] block h-0.5 w-5 rounded-full bg-current transition-opacity duration-250 ease-ga motion-reduce:transition-none ${abierto ? "opacity-0" : "opacity-100"}`}
       />
       <span
-        className={`absolute left-0 top-[14px] block h-0.5 w-5 rounded-full bg-ga-navy transition-transform duration-250 ease-ga motion-reduce:transition-none ${abierto ? "-translate-y-[7px] -rotate-45" : ""}`}
+        className={`absolute left-0 top-[14px] block h-0.5 w-5 rounded-full bg-current transition-transform duration-250 ease-ga motion-reduce:transition-none ${abierto ? "-translate-y-[7px] -rotate-45" : ""}`}
       />
     </span>
   );
@@ -71,13 +74,13 @@ export function MenuEncabezado({ desdePagina = false }: { desdePagina?: boolean 
         aria-label={abierto ? "Cerrar menú principal" : "Abrir menú principal"}
         aria-expanded={abierto}
         onClick={() => setAbierto((valorActual) => !valorActual)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ga-navy/15 bg-white text-ga-navy transition-colors duration-250 ease-ga hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde motion-reduce:transition-none lg:h-11 lg:w-11"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ga-navy/15 bg-ga-superficie text-ga-navy transition-colors duration-250 ease-ga hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde motion-reduce:transition-none lg:h-11 lg:w-11"
       >
         <IconoHamburguesa abierto={abierto} />
       </button>
 
       <div
-        className={`absolute left-0 top-[calc(100%+10px)] w-[250px] max-w-[80vw] overflow-hidden rounded-20 border border-ga-navy/10 bg-white p-2 shadow-[0_20px_40px_rgba(20,33,43,0.12)] transition-all duration-300 ease-ga motion-reduce:transition-none ${
+        className={`absolute left-0 top-[calc(100%+10px)] w-[250px] max-w-[80vw] overflow-hidden rounded-20 border border-ga-navy/10 bg-ga-superficie p-2 shadow-[0_20px_40px_rgba(20,33,43,0.12)] transition-all duration-300 ease-ga motion-reduce:transition-none ${
           abierto ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-1.5 opacity-0"
         }`}
       >
@@ -87,7 +90,7 @@ export function MenuEncabezado({ desdePagina = false }: { desdePagina?: boolean 
               key={enlace.etiqueta}
               className={`transition-all duration-300 ease-ga motion-reduce:transition-none ${
                 abierto ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
-              }`}
+              } ${enlace.soloCelular ? "mt-1 border-t border-ga-linea pt-1 sm:hidden" : ""}`}
               style={{ transitionDelay: abierto ? `${60 + indice * 45}ms` : "0ms" }}
             >
               {enlace.href.startsWith("#") ? (

@@ -186,7 +186,7 @@ function ColumnaLateral({
         ) : (
           <Link
             href={RUTA_NUEVA_SOLICITUD}
-            className="flex flex-col gap-2.5 rounded-16 bg-white p-4.5 text-15 font-semibold text-ga-texto no-underline hover:bg-ga-verde-tint lg:flex-row lg:items-center lg:gap-3 lg:p-5 lg:text-16 lg:font-semibold"
+            className="flex flex-col gap-2.5 rounded-16 bg-ga-superficie p-4.5 text-15 font-semibold text-ga-texto no-underline hover:bg-ga-verde-tint lg:flex-row lg:items-center lg:gap-3 lg:p-5 lg:text-16 lg:font-semibold"
           >
             <IconoMas grosor={1.8} className="text-ga-verde" />
             Nueva solicitud
@@ -195,7 +195,7 @@ function ColumnaLateral({
         {/* TODO(pendiente-spec): confirmar si «Convenios» tendrá página propia. Hoy: sección #convenios. */}
         <a
           href="#convenios"
-          className="flex flex-col gap-2.5 rounded-16 bg-white p-4.5 text-15 font-semibold text-ga-texto no-underline hover:bg-ga-verde-tint lg:hidden"
+          className="flex flex-col gap-2.5 rounded-16 bg-ga-superficie p-4.5 text-15 font-semibold text-ga-texto no-underline hover:bg-ga-verde-tint lg:hidden"
         >
           <IconoConvenios grosor={1.8} className="text-ga-verde" />
           Convenios
@@ -203,7 +203,7 @@ function ColumnaLateral({
         {/* Beneficios (docs/spec-convenios.md §B5): promociones y catálogos de los convenios. */}
         <Link
           href={RUTA_BENEFICIOS}
-          className="flex flex-col gap-2.5 rounded-16 bg-white p-4.5 text-15 font-semibold text-ga-texto no-underline hover:bg-ga-verde-tint lg:hidden"
+          className="flex flex-col gap-2.5 rounded-16 bg-ga-superficie p-4.5 text-15 font-semibold text-ga-texto no-underline hover:bg-ga-verde-tint lg:hidden"
         >
           <IconoDocumento grosor={1.8} className="text-ga-verde" />
           Beneficios
@@ -313,7 +313,7 @@ export function Cuenta({
         ) : null}
 
         <div className="flex flex-col gap-4 lg:grid lg:grid-cols-3 lg:gap-6">
-          <section className="relative flex flex-col gap-4 overflow-hidden rounded-28 bg-white p-5 lg:col-span-2 lg:gap-5.5 lg:p-8">
+          <section className="relative flex flex-col gap-4 overflow-hidden rounded-28 bg-ga-superficie p-5 lg:col-span-2 lg:gap-5.5 lg:p-8">
             {solicitud ? (
               <>
                 <SelloComprobante />
@@ -390,7 +390,7 @@ export function Cuenta({
 
         <section
           id="convenios"
-          className="flex scroll-mt-4 flex-col gap-4 rounded-28 bg-white p-5 lg:px-8 lg:py-7"
+          className="flex scroll-mt-4 flex-col gap-4 rounded-28 bg-ga-superficie p-5 lg:px-8 lg:py-7"
         >
           <h2 className="m-0 font-display text-18 font-semibold lg:text-22">Tus convenios</h2>
           {/* Detalle por marca (pieza 3n): modal en escritorio, hoja inferior en celular. */}

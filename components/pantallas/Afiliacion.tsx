@@ -11,6 +11,7 @@ import { Field } from "@/components/ui/Field";
 import { IconoCandado, IconoInfo, IconoVolver } from "@/components/ui/Iconos";
 import { Input } from "@/components/ui/Input";
 import { ListaNumerada } from "@/components/ui/ListaNumerada";
+import { BotonTema } from "@/components/ui/BotonTema";
 import { Logo } from "@/components/ui/Logo";
 import { Select } from "@/components/ui/Select";
 import { SelectBusqueda } from "@/components/ui/SelectBusqueda";
@@ -118,24 +119,28 @@ export function Afiliacion({
   }
 
   return (
-    <div className="min-h-dvh bg-white lg:bg-ga-fondo-suave">
+    <div className="min-h-dvh bg-ga-superficie lg:bg-ga-fondo-suave">
       {/* Rediseño (dic-2026), con el mismo lenguaje del ingreso: barra blanca con el logo a
           color, panel verde con mancha orgánica y el formulario en una tarjeta blanca por
           secciones sobre fondo suave, con el sello como marca de agua. */}
-      <header className="relative z-10 flex items-center justify-between gap-3 border-b border-ga-linea bg-white px-6 pb-5 pt-6 lg:h-19 lg:px-14 lg:py-0">
+      <header className="relative z-10 flex items-center justify-between gap-3 border-b border-ga-linea bg-ga-superficie px-6 pb-5 pt-6 lg:h-19 lg:px-14 lg:py-0">
         <Link href="/" aria-label="Ir al inicio" className="block h-11 w-logo min-w-0 shrink">
           <Logo tone="dark" />
         </Link>
-        <Link
-          href="/ingresar"
-          aria-label="Volver al ingreso"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ga-fondo-suave text-ga-navy lg:hidden"
-        >
-          <IconoVolver tamano={22} />
-        </Link>
-        <Link href="/ingresar" className="enlace hidden text-16 font-semibold lg:inline">
-          ¿Ya eres asociado? Ingresa
-        </Link>
+        <div className="flex shrink-0 items-center gap-2.5 lg:gap-5">
+          {/* Sol/luna: modo claro u oscuro (dic-2026). */}
+          <BotonTema />
+          <Link
+            href="/ingresar"
+            aria-label="Volver al ingreso"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ga-fondo-suave text-ga-navy lg:hidden"
+          >
+            <IconoVolver tamano={22} />
+          </Link>
+          <Link href="/ingresar" className="enlace hidden text-16 font-semibold lg:inline">
+            ¿Ya eres asociado? Ingresa
+          </Link>
+        </div>
       </header>
 
       <main className="relative flex flex-col lg:flex-row lg:items-start lg:gap-10 lg:overflow-hidden lg:px-14 lg:py-12 xl:gap-12">
@@ -195,7 +200,7 @@ export function Afiliacion({
         <form
           action={accion}
           noValidate
-          className="relative grid grid-cols-1 gap-4.5 px-6 pb-6 pt-6 md:mx-auto md:w-full md:max-w-2xl lg:mx-0 lg:max-w-none lg:grow lg:rounded-24 lg:border lg:border-ga-linea lg:bg-white lg:p-10 xl:grid-cols-2 xl:gap-x-6 xl:gap-y-5"
+          className="relative grid grid-cols-1 gap-4.5 px-6 pb-6 pt-6 md:mx-auto md:w-full md:max-w-2xl lg:mx-0 lg:max-w-none lg:grow lg:rounded-24 lg:border lg:border-ga-linea lg:bg-ga-superficie lg:p-10 xl:grid-cols-2 xl:gap-x-6 xl:gap-y-5"
         >
           <TituloSeccion numero={1} primero>Tus datos</TituloSeccion>
           <Field id="af-nombres" label="Nombres" error={errores.nombres}>
@@ -336,7 +341,7 @@ export function Afiliacion({
                           "focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ga-verde",
                           tipo === t
                             ? "border-ga-verde bg-ga-verde-claro font-semibold text-ga-verde"
-                            : "border-ga-borde-input bg-white font-semibold text-ga-texto",
+                            : "border-ga-borde-input bg-ga-superficie font-semibold text-ga-texto",
                           errores.nomina_tipo && tipo !== t && "border-ga-error",
                         )}
                       >

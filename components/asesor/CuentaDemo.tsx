@@ -149,7 +149,7 @@ export function CuentaDemo({
           <Link
             href={volver.href}
             aria-label={volver.texto}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-ga-navy"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ga-superficie text-ga-navy"
           >
             <IconoVolver tamano={22} grosor={1.8} />
           </Link>
@@ -157,7 +157,7 @@ export function CuentaDemo({
           <h1 className="m-0 font-display text-30 font-semibold text-ga-navy lg:text-44">{CLIENTE_DEMO.nombre}</h1>
         </div>
 
-        <div className="flex flex-col gap-4 rounded-28 bg-white p-5 lg:flex-row lg:gap-6 lg:p-6">
+        <div className="flex flex-col gap-4 rounded-28 bg-ga-superficie p-5 lg:flex-row lg:gap-6 lg:p-6">
           {/* Selector segmentado Policía / Ejército: radios nativos (flechas del teclado y lector de pantalla). */}
           <fieldset className="m-0 flex flex-1 flex-col gap-1.5 border-0 p-0">
             <legend className="mb-1.5 p-0 text-15 font-semibold">Institución del cliente</legend>
@@ -197,7 +197,7 @@ export function CuentaDemo({
         </div>
 
         <div className="flex flex-col gap-4 lg:grid lg:grid-cols-3 lg:gap-6">
-          <section className="flex flex-col gap-4 rounded-28 bg-white p-5 lg:col-span-2 lg:gap-5.5 lg:p-8">
+          <section className="flex flex-col gap-4 rounded-28 bg-ga-superficie p-5 lg:col-span-2 lg:gap-5.5 lg:p-8">
             {!mostrarFormulario ? (
               <>
                 <h2 className="m-0 font-display text-18 font-semibold lg:text-24">Tu solicitud</h2>
@@ -306,12 +306,12 @@ export function CuentaDemo({
           hrefConvenios="#convenios-ejemplo"
         />
 
-        <section id="convenios-ejemplo" className="flex flex-col gap-4 rounded-28 bg-white p-5 lg:px-8 lg:py-7">
+        <section id="convenios-ejemplo" className="flex flex-col gap-4 rounded-28 bg-ga-superficie p-5 lg:px-8 lg:py-7">
           <h2 className="m-0 font-display text-18 font-semibold lg:text-22">Convenios</h2>
           <ListaConvenios convenios={convenios} variante="cuenta" />
         </section>
 
-        <section className="flex flex-col gap-4 rounded-28 bg-white p-5 lg:px-8 lg:py-7">
+        <section className="flex flex-col gap-4 rounded-28 bg-ga-superficie p-5 lg:px-8 lg:py-7">
           <h2 className="m-0 font-display text-18 font-semibold lg:text-22">Datos del cliente (ejemplo)</h2>
           <dl className="m-0 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="flex flex-col gap-0.5 rounded-12 bg-ga-fondo-suave p-3.5">

@@ -62,16 +62,18 @@ test.describe("A · Landing /", () => {
     }
   });
 
-  test("«Afíliate» (escritorio) → /afiliacion", async ({ page }, testInfo) => {
-    test.skip(!esEscritorio(testInfo), "Solo escritorio.");
+  // Dic-2026: «Afíliate» es el botón principal del encabezado, también en celular.
+  test("«Afíliate» del encabezado → /afiliacion", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Afíliate" }).click();
     await expect(page).toHaveURL(/\/afiliacion$/);
     expect(await h1(page)).toBe(H1["/afiliacion"]);
   });
 
-  test("«Ingresar» del encabezado → /ingresar", async ({ page }) => {
+  test("«Ingresar» del encabezado → /ingresar", async ({ page }, testInfo) => {
     await page.goto("/");
+    // En celular no cabe en el encabezado: está en el menú (dic-2026).
+    if (!esEscritorio(testInfo)) await page.getByRole("button", { name: "Abrir menú principal" }).click();
     const enlace = page.getByRole("link", { name: "Ingresar", exact: true });
     await expect(enlace).toBeVisible();
     await enlace.click();
@@ -137,6 +139,7 @@ test.describe("A · Landing con sesión → /cuenta", () => {
     await expect(page.locator("h1")).toHaveText(USUARIOS.conSolicitud.nombre);
 
     await page.goto("/");
+    if (!esEscritorio(testInfo)) await page.getByRole("button", { name: "Abrir menú principal" }).click();
     await page.getByRole("link", { name: "Ingresar", exact: true }).click();
     await expect(page).toHaveURL(/\/cuenta$/);
 

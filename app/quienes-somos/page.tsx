@@ -36,7 +36,7 @@ export default async function QuienesSomosPage() {
 
           <h1 className="m-0 font-display motion-safe:animate-ga-entrada [animation-delay:120ms] text-30 font-semibold tracking-titular text-ga-navy lg:text-34">¿Quiénes somos?</h1>
 
-          <section aria-label="Equipo directivo" className="rounded-24 bg-white p-5 sm:p-6 lg:p-8">
+          <section aria-label="Equipo directivo" className="rounded-24 bg-ga-superficie p-5 sm:p-6 lg:p-8">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
               {EQUIPO_DIRECTIVO.map((integrante, i) => (
                 <article key={integrante.nombre} data-revelar style={retraso(i, 110)} className="rounded-24 bg-ga-fondo-suave p-6 text-center lg:p-7">
@@ -60,7 +60,7 @@ export default async function QuienesSomosPage() {
             // En escritorio el cuadro se ajusta al número de embajadores (self-center lo encoge
             // a su contenido) y las tarjetas quedan centradas, también en la última fila.
             // Márgenes en vez de `gap` en flex: los Mac antiguos (Safari < 14.1) no lo entienden.
-            <section aria-label="Embajadores de marca" className="max-w-full rounded-24 bg-white p-5 sm:p-6 lg:self-center lg:p-8">
+            <section aria-label="Embajadores de marca" className="max-w-full rounded-24 bg-ga-superficie p-5 sm:p-6 lg:self-center lg:p-8">
               <div className="-m-2 flex flex-wrap justify-center lg:-m-2.5">
                 {embajadores.map((embajador, i) => (
                   <article
