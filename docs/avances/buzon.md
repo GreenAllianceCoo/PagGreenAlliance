@@ -23,3 +23,9 @@ Formato (copiar debajo de la línea, uno por tarea):
 - Estado: En curso
 - Qué se hizo: pedido de Sebas. Modo oscuro en todo el sitio (landing, Quiénes somos, afiliación, ingreso, /cuenta, /asesor, convenio) con botón sol/luna en el encabezado; sigue la preferencia del sistema y recuerda la elección (lib/tema.ts, script en <head>, Safari 12+). Solo cambian variables CSS; `bg-white` de superficies pasó a `bg-ga-superficie`. En el encabezado «Afíliate» es ahora el botón verde principal e «Ingresar» secundario (en celular va en el menú). Unitarias 1015/1015, tsc ok.
 - Bloqueos o trabajo nuevo: revisar las capturas y fusionar el PR. El panel /admin ya era oscuro y no cambia.
+
+## 2026-12-04 · sesion-principal
+- Actividades: P-nuevo (demostración del admin igual a la cuenta del asociado)
+- Estado: En curso
+- Qué se hizo: pedido de Sebas. /admin/demo conserva el simulador (institución, grado, tope, porcentaje y monto) y ahora se ve como /cuenta: carné con el nombre y la foto de Quiénes somos de cada admin (foto pública subida o la del equipo directivo por nombre), sorteo simulado, cuadro de referidos de ejemplo con la meta y el monto reales, banda del ganador. Nada se guarda; sin migración. Unitarias 1029/1029, tsc ok.
+- Bloqueos o trabajo nuevo: revisar las capturas y fusionar el PR.
