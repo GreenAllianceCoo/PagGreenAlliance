@@ -1,6 +1,6 @@
 {
   "parametros": {
-    "actualizado": "2026-12-03",
+    "actualizado": "2026-12-04",
     "bloques_por_semana": 10,
     "nota_bloque": "1 bloque = 1 punto de peso ≈ media jornada de trabajo. Se puede cambiar en la hoja Resumen."
   },
@@ -1856,6 +1856,58 @@
       "origen": "Agregado",
       "agente": "Sebas",
       "nota": "03-dic: hoy se usa una versión reescalada con ESRGAN."
+    },
+    {
+      "id": "5.22",
+      "fase": 5,
+      "actividad": "Videos de convenios y sedes en Mac antiguos (Safari < 15.4): alto fijo en la ventana y respaldo en vh para dvh",
+      "peso": 1,
+      "depende": [
+        "5.13"
+      ],
+      "estado": "En curso",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "03-dic: los 9 MP4 ya eran compatibles; la falla era CSS (max-h dvh y aspect-ratio). tsc, eslint y build ok. Falta confirmar en el Mac antiguo."
+    },
+    {
+      "id": "4.30",
+      "fase": 4,
+      "actividad": "Editar y eliminar asesores/secretarios desde /admin/asesores (nombre, celular, descripción, foto, visible en «Quiénes somos»; eliminar reasigna clientes y desactiva) y «Embajadores» de /quienes-somos leído de la base (migración 20261204000000)",
+      "peso": 3,
+      "depende": [
+        "4.21"
+      ],
+      "estado": "En curso",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "04-dic: PR #40 abierto. Migración probada en Postgres local con toda la cadena; tsc, eslint y 1015 pruebas ok. No borra la fila para no romper pagos ni historial; motivo obligatorio. Hasta aplicar la migración «Quiénes somos» muestra la lista fija y Editar/Eliminar avisan que falta la actualización."
+    },
+    {
+      "id": "6.51",
+      "fase": 6,
+      "actividad": "Aplicar la migración 20261204000000 (editar/eliminar asesores) en el SQL Editor de Supabase y fusionar el PR #40",
+      "peso": 1,
+      "depende": [
+        "4.30"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "04-dic: hasta entonces «Quiénes somos» muestra la lista fija."
+    },
+    {
+      "id": "5.23",
+      "fase": 5,
+      "actividad": "Conseguir textos y fotos reales de la Mesa Directiva para «Quiénes somos»",
+      "peso": 1,
+      "depende": [
+        "4.30"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "04-dic: faltan de la cooperativa."
     }
   ],
   "pendientes": [
@@ -3541,6 +3593,50 @@
       "estado": "Pendiente",
       "gantt": "5.21",
       "nota": "03-dic: se usa una versión reescalada x4."
+    },
+    {
+      "id": "P-154",
+      "categoria": "Funcionalidad",
+      "area": "Videos",
+      "tarea": "Confirmar en un Mac antiguo que los videos de convenios y sedes se reproducen bien",
+      "responsable": "Sebas",
+      "prioridad": "Baja",
+      "estado": "En curso",
+      "gantt": "5.22",
+      "nota": "03-dic: corregido el CSS; falta confirmar."
+    },
+    {
+      "id": "P-155",
+      "categoria": "Funcionalidad",
+      "area": "Admin",
+      "tarea": "Editar y eliminar asesores desde /admin/asesores y «Quiénes somos» conectado a la base (PR #40)",
+      "responsable": "Sesión principal",
+      "prioridad": "Media",
+      "estado": "En curso",
+      "gantt": "4.30",
+      "nota": "04-dic: hecho en el PR #40, falta aplicar la migración."
+    },
+    {
+      "id": "P-156",
+      "categoria": "Base de datos",
+      "area": "Supabase",
+      "tarea": "Aplicar la migración 20261204000000 y fusionar el PR #40",
+      "responsable": "Sebas",
+      "prioridad": "Media",
+      "estado": "Pendiente",
+      "gantt": "6.51",
+      "nota": "04-dic"
+    },
+    {
+      "id": "P-157",
+      "categoria": "Dato de la cooperativa",
+      "area": "Quiénes somos",
+      "tarea": "Textos y fotos reales de la Mesa Directiva",
+      "responsable": "Sebas",
+      "prioridad": "Media",
+      "estado": "Pendiente",
+      "gantt": "5.23",
+      "nota": "04-dic"
     }
   ],
   "bitacora": [
@@ -4481,6 +4577,20 @@
       "tareas": "5.20, 5.21 (P-152, P-153)",
       "cambio": "Logos de convenios sin fondo blanco e íconos del admin nuevos, en PR #36",
       "detalle": "Los 8 logos de public/convenios/logos/ quedaron transparentes, recortados y con WebP + PNG; Motofest reescalado x4 con ESRGAN. Los 13 íconos del menú admin se rediseñaron por función (Convenios y Referidos ya no comparten). Prototipo aprobado por Sebas. Falta fusionar el PR #36. Nueva 5.21: pedir a Motofest un logo mejor (Sebas)."
+    },
+    {
+      "fecha": "2026-12-04",
+      "agente": "sesión principal",
+      "tareas": "5.22 (P-154)",
+      "cambio": "Videos en Mac antiguos: corrección de CSS (reporte del 03-dic, procesado hoy)",
+      "detalle": "Ventana del convenio y sedes con alto fijo y respaldo vh para dvh; en Chrome se ve igual. Falta confirmar en el Mac antiguo."
+    },
+    {
+      "fecha": "2026-12-04",
+      "agente": "sesión principal",
+      "tareas": "4.30, 6.51, 5.23 (P-155 a P-157)",
+      "cambio": "Editar y eliminar asesores desde el admin y «Quiénes somos» conectado a la base, PR #40",
+      "detalle": "Editar (nombre, celular, descripción, foto, visible) y Eliminar (reasigna clientes, desactiva y oculta, motivo obligatorio) en /admin/asesores; Embajadores sale de la base. Migración 20261204000000 probada en local; 1015 pruebas ok. Sebas debe aplicarla y fusionar; faltan textos y fotos de la Mesa Directiva."
     }
   ]
 }
