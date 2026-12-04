@@ -20,38 +20,57 @@ export type PersonaEquipo = {
   /** true = aparece en el desplegable de /afiliacion y puede tener clientes. */
   atiende: boolean;
   activo: boolean;
+  telefono: string | null;
+  /** Datos de «Quiénes somos» (migración 20261204000000; null si todavía no está aplicada). */
+  descripcion: string | null;
+  fotoPath: string | null;
+  mostrarEnQuienesSomos: boolean;
 };
 
+const COLUMNAS_BASE = "id, nombre_completo, cedula, rol, atiende_asociados, activo, telefono";
+const COLUMNAS_EQUIPO = `${COLUMNAS_BASE}, descripcion_publica, foto_publica_path, mostrar_en_quienes_somos, retirado_at`;
+
 /**
- * Asesores y admins, con su interruptor. El interruptor solo se muestra en
- * los admins (en un asesor no tiene efecto: public.puede_atender()).
+ * Asesores, secretarios y admins, con su interruptor. El interruptor solo se
+ * muestra en los admins (en un asesor no tiene efecto: public.puede_atender()).
+ * Quien se eliminó del equipo (retirado_at) no se lista. Si la migración de
+ * editar/eliminar todavía no está aplicada, lee las columnas de antes.
  */
-export async function listarEquipo(supabase: SupabaseClient): Promise<{ personas: PersonaEquipo[]; error: boolean }> {
-  const { data, error } = await supabase
-    .from("perfiles")
-    .select("id, nombre_completo, cedula, rol, atiende_asociados, activo")
-    .in("rol", ["asesor", "admin", "secretario"])
-    .order("nombre_completo");
+export async function listarEquipo(
+  supabase: SupabaseClient,
+  opciones: { incluirRetirados?: boolean } = {},
+): Promise<{ personas: PersonaEquipo[]; error: boolean }> {
+  const consultar = (columnas: string) =>
+    supabase.from("perfiles").select(columnas).in("rol", ["asesor", "admin", "secretario"]).order("nombre_completo");
+  let { data, error } = await consultar(COLUMNAS_EQUIPO);
+  if (error?.code === "42703") ({ data, error } = await consultar(COLUMNAS_BASE));
   if (error) {
     registrar("error", { evento: "admin_equipo_fallo", codigo: error.code, mensaje: error.message });
     return { personas: [], error: true };
   }
+  const filas = (data ?? []) as unknown as Record<string, unknown>[];
   return {
     error: false,
-    personas: (data ?? []).map((p) => {
-      const rol = p.rol as "asesor" | "admin" | "secretario";
-      const activo = p.activo !== false;
-      const atiendeAsociados = p.atiende_asociados === true;
-      return {
-        id: p.id as string,
-        nombre: p.nombre_completo as string,
-        cedula: p.cedula as string,
-        rol,
-        atiendeAsociados,
-        atiende: activo && (rol === "asesor" || atiendeAsociados),
-        activo,
-      };
-    }),
+    personas: filas
+      .filter((p) => opciones.incluirRetirados || !p.retirado_at)
+      .map((p) => {
+        const rol = p.rol as "asesor" | "admin" | "secretario";
+        const activo = p.activo !== false;
+        const atiendeAsociados = p.atiende_asociados === true;
+        return {
+          id: p.id as string,
+          nombre: p.nombre_completo as string,
+          cedula: p.cedula as string,
+          rol,
+          atiendeAsociados,
+          atiende: activo && (rol === "asesor" || atiendeAsociados),
+          activo,
+          telefono: (p.telefono as string | null) ?? null,
+          descripcion: (p.descripcion_publica as string | null | undefined) ?? null,
+          fotoPath: (p.foto_publica_path as string | null | undefined) ?? null,
+          mostrarEnQuienesSomos: p.mostrar_en_quienes_somos !== false,
+        };
+      }),
   };
 }
 

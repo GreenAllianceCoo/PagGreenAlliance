@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { FormularioAsesor } from "@/components/admin/FormularioAsesor";
+import { EditarEliminarEquipo } from "@/components/admin/EditarEliminarEquipo";
 import { GestionEquipo } from "@/components/admin/GestionEquipo";
 import { InterruptorAtiende } from "@/components/admin/InterruptorAtiende";
 import { FormularioPagoComision, ListaPagosComision } from "@/components/admin/PagosComision";
@@ -10,6 +11,7 @@ import { listarBitacoraPagos, listarEquipo, listarPagosComision } from "@/lib/ad
 import { opcionesPeriodoCorte } from "@/lib/asesor/comisiones";
 import { listarPremiosAsesores } from "@/lib/admin/premiosAsesores";
 import { ganadoresPorMeta } from "@/lib/asesor/premios";
+import { urlFotoEquipo } from "@/lib/equipo/fotos";
 import { fechaBogotaDeInstante, formatearFechaLarga, hoyBogota } from "@/lib/fechas";
 
 export const metadata: Metadata = { title: "Asesores · Admin · Green Alliance" };
@@ -46,6 +48,8 @@ export default async function AsesoresPage() {
   const ganadores = ganadoresPorMeta(new Map(personas.map((p) => [p.id, p.nombre])), premios);
   const fechaCorta = (instante: string | null) => (instante ? formatearFechaLarga(fechaBogotaDeInstante(instante)) : "nunca");
   const quienesCobran = personas.filter((p) => p.atiende && p.id !== userId).map((p) => ({ valor: p.id, etiqueta: p.nombre }));
+  // A quién se pueden pasar los clientes de alguien que se elimina (incluido el admin en sesión si atiende).
+  const receptores = personas.filter((p) => p.atiende).map((p) => ({ valor: p.id, etiqueta: p.nombre }));
 
   return (
     <AdminShell nombre={nombre} seccion="asesores">
@@ -103,12 +107,28 @@ export default async function AsesoresPage() {
                   ) : null}
                   {/* Secretarios: desactivar/reactivar y cambiar rol; asesores: pasar a secretario. Nunca el propio. */}
                   <GestionEquipo perfilId={a.id} nombre={a.nombre} rol={a.rol} activo={a.activo} esPropio={a.id === userId} />
+                  {/* Editar y eliminar: asesores y secretarios, nunca el propio ni un admin (la base lo vuelve a exigir). */}
+                  {a.rol !== "admin" && a.id !== userId ? (
+                    <EditarEliminarEquipo
+                      key={`${a.nombre}|${a.telefono}|${a.descripcion}|${a.fotoPath}|${a.mostrarEnQuienesSomos}`}
+                      persona={{
+                        id: a.id,
+                        nombre: a.nombre,
+                        rol: a.rol,
+                        telefono: a.telefono,
+                        descripcion: a.descripcion,
+                        fotoUrl: a.fotoPath ? urlFotoEquipo(a.fotoPath) : null,
+                        mostrarEnQuienesSomos: a.mostrarEnQuienesSomos,
+                        clientes: a.clientes,
+                      }}
+                      receptores={receptores}
+                    />
+                  ) : null}
                 </div>
               </li>
             ))}
           </ul>
         )}
-        {/* TODO(pendiente-spec): desactivar un asesor o un admin (solo está definido para secretarios). */}
       </section>
 
       <FormularioPagoComision asesores={quienesCobran} periodos={opcionesPeriodoCorte(hoyBogota())} />
