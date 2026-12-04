@@ -750,12 +750,13 @@ export function leerFormularioEditarAsesor(formData: FormData) {
   };
 }
 
-/** «Mi perfil» (admin, secretario o asesor, lo suyo): celular, descripción y si quita la foto. El nombre no. */
-export const esquemaMiPerfil = esquemaEditarAsesor.pick({ telefono: true, descripcion: true, quitarFoto: true });
-export type CampoMiPerfil = "telefono" | "descripcion" | "foto";
+/** «Mi perfil» (admin, secretario o asesor, lo suyo): nombre completo, celular, descripción y si quita la foto. */
+export const esquemaMiPerfil = esquemaEditarAsesor.pick({ nombre: true, telefono: true, descripcion: true, quitarFoto: true });
+export type CampoMiPerfil = "nombre" | "telefono" | "descripcion" | "foto";
 
 export function leerFormularioMiPerfil(formData: FormData) {
   return {
+    nombre: textoDe(formData, "nombre"),
     telefono: textoDe(formData, "telefono"),
     descripcion: textoDe(formData, "descripcion"),
     quitarFoto: textoDe(formData, "quitarFoto") === "true" ? "true" : "false",

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { EncabezadoAsesor } from "@/components/asesor/EncabezadoAsesor";
 import { PaginaPerfil } from "@/components/perfil/PaginaPerfil";
-import { fotoDemoDeQuienesSomos } from "@/lib/equipo/fotoDemo";
 import { cargarMiPerfil } from "@/lib/equipo/perfil";
 import { cerrarSesionAsesor } from "../actions";
 
@@ -22,7 +21,7 @@ export default async function AsesorPerfilPage() {
   return (
     <PaginaPerfil
       perfil={perfil}
-      fotoPorDefecto={fotoDemoDeQuienesSomos(perfil.nombre, null)}
+      fotoPorDefecto={perfil.fotoPorDefecto}
       encabezado={
         <EncabezadoAsesor nombre={perfil.nombre} accionSalir={cerrarSesionAsesor} perfil={{ href: "/asesor/perfil", fotoUrl: perfil.fotoUrl, actual: true }} />
       }

@@ -24,6 +24,7 @@ export type EstadoMiPerfil = {
 
 /** Textos de editar_mi_perfil() que se muestran tal cual. */
 const MENSAJES_DE_LA_BASE = [
+  "El nombre debe tener entre 2 y 120 caracteres",
   "El celular debe tener 10 dígitos y empezar por 3",
   "La descripción puede tener máximo 400 caracteres",
   "No hay cambios para guardar",
@@ -73,6 +74,7 @@ export async function editarMiPerfil(_previo: EstadoMiPerfil, formData: FormData
   }
 
   const { data, error } = await supabase.rpc("editar_mi_perfil", {
+    p_nombre: datos.nombre,
     p_telefono: datos.telefono,
     p_descripcion: datos.descripcion,
     p_foto_path: rutaFoto,
@@ -81,6 +83,7 @@ export async function editarMiPerfil(_previo: EstadoMiPerfil, formData: FormData
     if (rutaFoto) await admin.storage.from(BUCKET_FOTOS_EQUIPO).remove([rutaFoto]);
     const conocido = MENSAJES_DE_LA_BASE.find((m) => error.message?.includes(m));
     if (conocido) return { error: `${conocido}.` };
+    // PGRST202/42883: falta la función (o la versión con nombre, migración 20261205100000).
     if (error.code === "PGRST202" || error.code === "42883") {
       registrar("error", { evento: "mi_perfil_sin_migracion", codigo: error.code });
       return { error: "Falta aplicar la actualización de la base (perfil del equipo). Avisa al equipo técnico." };

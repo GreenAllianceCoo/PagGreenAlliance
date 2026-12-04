@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { PaginaPerfil } from "@/components/perfil/PaginaPerfil";
-import { fotoDemoDeQuienesSomos } from "@/lib/equipo/fotoDemo";
 import { cargarMiPerfil } from "@/lib/equipo/perfil";
 
 export const metadata: Metadata = {
@@ -22,7 +21,7 @@ export default async function AdminPerfilPage() {
   return (
     <PaginaPerfil
       perfil={perfil}
-      fotoPorDefecto={fotoDemoDeQuienesSomos(perfil.nombre, null)}
+      fotoPorDefecto={perfil.fotoPorDefecto}
       encabezado={<EncabezadoAdmin nombre={perfil.nombre} seccion="perfil" rol={rol} />}
       volver={{ href: "/admin", texto: "Volver al panel" }}
     />

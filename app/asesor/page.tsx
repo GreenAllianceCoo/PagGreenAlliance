@@ -42,7 +42,7 @@ export default async function AsesorPage() {
     cargarComisionesAsesor(supabase),
     cargarMetricasAsesor(supabase),
     cargarPremiosAsesor(supabase),
-    fotoDePerfil(supabase, userId, nombre),
+    fotoDePerfil(supabase, userId, nombre, rol === "admin"),
   ]);
 
   return (
