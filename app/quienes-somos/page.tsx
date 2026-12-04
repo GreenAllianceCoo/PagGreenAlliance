@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Logo } from "@/components/ui/Logo";
-import { PERSONAS_MESA_DIRECTIVA } from "@/components/pantallas/landing/quienesSomosData";
+import { EQUIPO_DIRECTIVO, FOTO_EQUIPO } from "@/components/pantallas/landing/quienesSomosData";
 import { embajadoresQuienesSomos } from "@/lib/equipo/publico";
 
 export const metadata: Metadata = {
@@ -28,28 +28,33 @@ export default async function QuienesSomosPage() {
 
       <div className="px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
         <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-7 lg:gap-9">
+          <Image
+            src={FOTO_EQUIPO.src}
+            alt="Ricardo Varon, Sebastian Sandoval y Breinner Prieto en la sede de la cooperativa"
+            width={FOTO_EQUIPO.ancho}
+            height={FOTO_EQUIPO.alto}
+            sizes="(min-width: 1260px) 1180px, 100vw"
+            priority
+            className="block h-auto w-full rounded-24"
+          />
+
           <h1 className="m-0 font-display text-30 font-semibold tracking-titular text-ga-navy lg:text-34">¿Quiénes somos?</h1>
 
-          <section aria-labelledby="mesa-directiva" className="rounded-24 bg-white p-5 sm:p-6 lg:p-8">
-            <h2 id="mesa-directiva" className="m-0 font-display text-28 font-semibold text-ga-navy">
-              Mesa Directiva
-            </h2>
-            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-              {PERSONAS_MESA_DIRECTIVA.map((integrante) => (
+          <section aria-label="Equipo directivo" className="rounded-24 bg-white p-5 sm:p-6 lg:p-8">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
+              {EQUIPO_DIRECTIVO.map((integrante) => (
                 <article key={integrante.nombre} className="rounded-24 bg-ga-fondo-suave p-6 text-center lg:p-7">
-                  <div className="mx-auto flex h-[132px] w-[132px] items-center justify-center overflow-hidden rounded-full bg-[#E6EBEF]">
+                  <div className="mx-auto h-[132px] w-[132px] overflow-hidden rounded-full bg-[#E6EBEF]">
                     <Image
                       src={integrante.foto}
-                      alt={`Foto de perfil de ${integrante.nombre}`}
+                      alt={`Foto de ${integrante.nombre}`}
                       width={132}
                       height={132}
                       className="h-[132px] w-[132px] object-cover"
                     />
                   </div>
-                  <h3 className="mb-0 mt-4 font-display text-24 font-semibold text-ga-navy">{integrante.nombre}</h3>
-                  {integrante.descripcion ? (
-                    <p className="mb-0 mt-3 text-16 leading-155 text-ga-texto-2 lg:text-17">{integrante.descripcion}</p>
-                  ) : null}
+                  <h2 className="mb-0 mt-4 font-display text-24 font-semibold text-ga-navy">{integrante.nombre}</h2>
+                  <p className="mb-0 mt-1 text-16 font-semibold tracking-wide text-ga-verde">{integrante.cargo}</p>
                 </article>
               ))}
             </div>
