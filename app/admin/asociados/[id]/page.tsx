@@ -13,6 +13,9 @@ import { listarDocumentosProceso } from "@/lib/admin/documentosProceso";
 import { cargarFotosAfiliacionAsociado } from "@/lib/admin/fotosAfiliacionAsociado";
 import { EditarDatosAsociado } from "@/components/admin/EditarDatosAsociado";
 import { EliminarAsociado } from "@/components/admin/EliminarAsociado";
+import { ReferidoAsociado } from "@/components/admin/ReferidoAsociado";
+import { cargarReferidoDeAsociado } from "@/lib/admin/referidos";
+import { cargarProgramaReferidos } from "@/lib/referidos/servidor";
 import { IconoVolver } from "@/components/ui/Iconos";
 import { exigirAdminOSecretario } from "@/lib/admin/servidor";
 import { urlFotoCarneDeAsociado } from "@/lib/carneFoto";
@@ -41,13 +44,16 @@ export default async function DetalleAsociadoPage({ params }: { params: Promise<
     esAdmin && !asociado.eliminado && asociado.rol === "asociado" ? await cargarDatosEditablesAsociado(supabase, id) : null;
   const esAsociadoVivo = esAdmin && !asociado.eliminado && asociado.rol === "asociado";
   // Foto del carné, fotos de afiliación (URLs firmadas cortas) y PDF del proceso: solo para el admin.
-  const [fotoCarne, fotosAfiliacion, documentos] = esAsociadoVivo
+  const [fotoCarne, fotosAfiliacion, documentos, referido, programaReferidos] = esAsociadoVivo
     ? await Promise.all([
         urlFotoCarneDeAsociado(asociado.id),
         cargarFotosAfiliacionAsociado(asociado.id),
         listarDocumentosProceso(supabase, asociado.id),
+        // Código de referido (20261204100000): la base lo crea si el asociado aún no abrió /cuenta.
+        cargarReferidoDeAsociado(supabase, asociado.id),
+        cargarProgramaReferidos(supabase),
       ])
-    : [null, null, null];
+    : [null, null, null, null, null];
   // Comprobantes de desembolso del eliminado: se guardan 30 días y solo el admin los ve.
   let comprobantesPorBorrar: ComprobantePorBorrar[] = [];
   if (esAdmin && asociado.eliminado) {
@@ -159,6 +165,9 @@ export default async function DetalleAsociadoPage({ params }: { params: Promise<
                 </p>
               </div>
             </section>
+          ) : null}
+          {esAsociadoVivo && programaReferidos ? (
+            <ReferidoAsociado asociadoId={asociado.id} datos={referido} meta={programaReferidos.meta} />
           ) : null}
           {esAdmin ? (
             <CorreoIngresoAsociado
