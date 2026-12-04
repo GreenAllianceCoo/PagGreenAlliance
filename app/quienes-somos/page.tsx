@@ -60,11 +60,8 @@ export default async function QuienesSomosPage() {
             // En escritorio el cuadro se ajusta al número de embajadores (self-center lo encoge
             // a su contenido) y las tarjetas quedan centradas, también en la última fila.
             // Márgenes en vez de `gap` en flex: los Mac antiguos (Safari < 14.1) no lo entienden.
-            <section aria-labelledby="embajadores" className="max-w-full rounded-24 bg-white p-5 sm:p-6 lg:self-center lg:p-8">
-              <h2 id="embajadores" className="m-0 text-center font-display text-28 font-semibold text-ga-navy lg:text-left">
-                Embajadores
-              </h2>
-              <div className="-m-2 mt-2 flex flex-wrap justify-center lg:-m-2.5 lg:mt-1.5">
+            <section aria-label="Embajadores de marca" className="max-w-full rounded-24 bg-white p-5 sm:p-6 lg:self-center lg:p-8">
+              <div className="-m-2 flex flex-wrap justify-center lg:-m-2.5">
                 {embajadores.map((embajador, i) => (
                   <article
                     key={embajador.id}
@@ -84,6 +81,11 @@ export default async function QuienesSomosPage() {
                       />
                     </div>
                     <h3 className="mb-0 mt-4 font-display text-22 font-semibold text-ga-navy">{embajador.nombre}</h3>
+                    <p className="mb-0 mt-1 text-16 font-semibold tracking-wide text-ga-verde">
+                      <abbr title="Embajador de marca" className="no-underline">
+                        EM
+                      </abbr>
+                    </p>
                     {embajador.descripcion ? (
                       <p className="mb-0 mt-3 whitespace-pre-line text-15 leading-155 text-ga-texto-2 lg:text-16">
                         {embajador.descripcion}
