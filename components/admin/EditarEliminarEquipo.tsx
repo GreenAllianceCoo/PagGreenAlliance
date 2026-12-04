@@ -9,8 +9,9 @@ import {
   type EstadoEliminarAsesor,
 } from "@/app/admin/asesores/actions";
 import { Modal } from "@/components/ui/Modal";
-import { dimensionesObjetivo } from "@/lib/afiliacion/comprimirFoto";
+import { recorteInicial, type Recorte } from "@/lib/equipo/recorteFoto";
 import { FOTO_EQUIPO_POR_DEFECTO, MAX_DESCRIPCION_PUBLICA, PESO_MAXIMO_FOTO_EQUIPO } from "@/lib/equipo/fotos";
+import { AcomodarFoto, cargarFoto, recortarFoto, type FotoParaAcomodar } from "./AcomodarFoto";
 import { BotonEnviar } from "./BotonEnviar";
 
 const CLASE_CAMPO =
@@ -66,43 +67,23 @@ function MensajeError({ id, texto }: { id: string; texto?: string }) {
   );
 }
 
-/** Reduce la foto a 800 px en JPEG (0,85) en el navegador; si algo falla, deja la original. */
-async function reducirFoto(archivo: File): Promise<File> {
-  try {
-    const bitmap = await createImageBitmap(archivo);
-    const { ancho, alto } = dimensionesObjetivo(bitmap.width, bitmap.height, 800);
-    const lienzo = document.createElement("canvas");
-    lienzo.width = ancho;
-    lienzo.height = alto;
-    const contexto = lienzo.getContext("2d");
-    if (!contexto) return archivo;
-    contexto.drawImage(bitmap, 0, 0, ancho, alto);
-    bitmap.close?.();
-    const blob = await new Promise<Blob | null>((resolver) => lienzo.toBlob(resolver, "image/jpeg", 0.85));
-    if (!blob) return archivo;
-    return new File([blob], "foto.jpg", { type: "image/jpeg" });
-  } catch {
-    return archivo;
-  }
-}
-
 function ModalEditar({ persona }: { persona: PersonaEditable }) {
   const [abierto, setAbierto] = useState(false);
   const [estado, accion] = useActionState<EstadoEditarAsesor, FormData>(editarAsesor, {});
-  const [vista, setVista] = useState<string | null>(null);
+  const [nueva, setNueva] = useState<FotoParaAcomodar | null>(null);
+  const [recorte, setRecorte] = useState<Recorte | null>(null);
   const [quitarFoto, setQuitarFoto] = useState(false);
   const [errorFoto, setErrorFoto] = useState<string | undefined>();
   const [descripcion, setDescripcion] = useState(persona.descripcion ?? "");
-  const archivoRef = useRef<File | null>(null);
   const inputFotoRef = useRef<HTMLInputElement>(null);
   const tituloId = `equipo-editar-${persona.id}`;
   const e = estado.errores ?? {};
 
   useEffect(() => {
     return () => {
-      if (vista) URL.revokeObjectURL(vista);
+      if (nueva) URL.revokeObjectURL(nueva.src);
     };
-  }, [vista]);
+  }, [nueva]);
 
   async function alElegirFoto(ev: React.ChangeEvent<HTMLInputElement>) {
     const elegido = ev.target.files?.[0];
@@ -112,24 +93,31 @@ function ModalEditar({ persona }: { persona: PersonaEditable }) {
       setErrorFoto("Elige una imagen JPG o PNG.");
       return;
     }
-    const reducido = await reducirFoto(elegido);
-    if (reducido.size > PESO_MAXIMO_FOTO_EQUIPO) {
-      setErrorFoto("La foto pesa más de 2 MB. Elige otra.");
-      return;
+    try {
+      const foto = await cargarFoto(elegido);
+      setNueva(foto);
+      setRecorte(recorteInicial(foto.ancho, foto.alto));
+      setQuitarFoto(false);
+    } catch {
+      setErrorFoto("No se pudo abrir esa imagen. Elige otra JPG o PNG.");
     }
-    archivoRef.current = reducido;
-    setQuitarFoto(false);
-    setVista(URL.createObjectURL(reducido));
   }
 
   function enviar(formData: FormData) {
     formData.delete("fotoArchivo");
-    if (archivoRef.current) formData.set("foto", archivoRef.current);
+    if (nueva && recorte) {
+      const archivo = recortarFoto(nueva, recorte);
+      if (!archivo || archivo.size > PESO_MAXIMO_FOTO_EQUIPO) {
+        setErrorFoto("No se pudo preparar la foto. Intenta con otra.");
+        return;
+      }
+      formData.set("foto", archivo);
+    }
     accion(formData);
   }
 
-  const fotoMostrada = quitarFoto ? FOTO_EQUIPO_POR_DEFECTO : (vista ?? persona.fotoUrl ?? FOTO_EQUIPO_POR_DEFECTO);
-  const tieneFoto = !quitarFoto && Boolean(vista || persona.fotoUrl);
+  const fotoMostrada = quitarFoto ? FOTO_EQUIPO_POR_DEFECTO : (persona.fotoUrl ?? FOTO_EQUIPO_POR_DEFECTO);
+  const tieneFoto = !quitarFoto && Boolean(nueva || persona.fotoUrl);
 
   return (
     <>
@@ -146,15 +134,21 @@ function ModalEditar({ persona }: { persona: PersonaEditable }) {
               Editar a {persona.nombre}
             </h2>
 
+            {nueva && recorte ? (
+              <AcomodarFoto foto={nueva} recorte={recorte} onCambio={setRecorte} idAyuda={`${tituloId}-foto-ayuda`} />
+            ) : null}
+
             <div className="flex items-center gap-4">
-              {/* eslint-disable-next-line @next/next/no-img-element -- vista previa local (blob:) o foto del bucket público */}
-              <img
-                src={fotoMostrada}
-                alt=""
-                width={72}
-                height={72}
-                className="h-[72px] w-[72px] shrink-0 rounded-full bg-[#E6EBEF] object-cover"
-              />
+              {nueva ? null : (
+                // eslint-disable-next-line @next/next/no-img-element -- foto actual del bucket público
+                <img
+                  src={fotoMostrada}
+                  alt=""
+                  width={72}
+                  height={72}
+                  className="h-[72px] w-[72px] shrink-0 rounded-full bg-[#E6EBEF] object-cover"
+                />
+              )}
               <div className="flex flex-col items-start gap-1.5">
                 <span id={`${tituloId}-foto-titulo`} className="text-14 font-semibold">
                   Foto para «Quiénes somos»
@@ -181,8 +175,8 @@ function ModalEditar({ persona }: { persona: PersonaEditable }) {
                   <button
                     type="button"
                     onClick={() => {
-                      archivoRef.current = null;
-                      setVista(null);
+                      setNueva(null);
+                      setRecorte(null);
                       setQuitarFoto(true);
                       if (inputFotoRef.current) inputFotoRef.current.value = "";
                     }}
