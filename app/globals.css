@@ -128,6 +128,24 @@
     /* El diseño no usa el reset de Tailwind: el interlineado por defecto es «normal». */
     line-height: normal;
   }
+  /* Movimiento (dic-2026): los saltos a #secciones se deslizan en vez de brincar. */
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Todo lo que se puede tocar cambia de color con suavidad (250 ms, curva de
+     la casa), aunque el componente no lo pida. Si un componente trae su propia
+     clase `transition-*`, esa gana (las utilidades van después de la base). */
+  a,
+  button,
+  summary,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, opacity;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-duration: 250ms;
+  }
   /* Fase 2: dos pesos (400 y 600); <strong> y <b> no pasan de 600. */
   strong,
   b {
@@ -223,7 +241,59 @@
   }
 }
 
+/* ---------------------------------------------------------------------
+ * Aparecer al hacer scroll (dic-2026). Un bloque con `data-revelar` entra
+ * con fundido + 20 px cuando llega a la pantalla. El script de app/layout.tsx
+ * (sin React, así funciona aunque algo falle al hidratar) marca <html> con
+ * `data-ga-revelar` solo si el navegador tiene IntersectionObserver y la
+ * persona no pidió reducir el movimiento; sin esa marca todo se ve de una.
+ * `--ga-retraso` escalona tarjetas de una misma grilla.
+ * ------------------------------------------------------------------- */
+html[data-ga-revelar] [data-revelar] {
+  opacity: 0;
+  -webkit-transform: translateY(20px);
+  transform: translateY(20px);
+  /* Los colores y la sombra siguen respondiendo al hover a su ritmo normal. */
+  transition-property: opacity, -webkit-transform, transform, color, background-color, border-color, box-shadow;
+  transition-duration: 600ms, 600ms, 600ms, 250ms, 250ms, 250ms, 250ms;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--ga-retraso, 0ms), var(--ga-retraso, 0ms), var(--ga-retraso, 0ms), 0ms, 0ms, 0ms, 0ms;
+}
+html[data-ga-revelar] [data-revelar][data-ga-visto] {
+  opacity: 1;
+  -webkit-transform: none;
+  transform: none;
+}
+@media print {
+  html[data-ga-revelar] [data-revelar] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Desplegables <details> (sedes con video, preguntas): el contenido se abre
+   con un fundido corto en vez de aparecer de golpe. */
+@keyframes ga-desplegar {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(-6px);
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: none;
+    transform: none;
+  }
+}
+details[open] > summary ~ * {
+  animation: ga-desplegar 350ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html[data-ga-revelar] [data-revelar] {
+    opacity: 1;
+    transform: none;
+  }
   *,
   *::before,
   *::after {

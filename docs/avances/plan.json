@@ -1908,6 +1908,19 @@
       "origen": "Agregado",
       "agente": "Sebas",
       "nota": "04-dic: faltan de la cooperativa."
+    },
+    {
+      "id": "5.24",
+      "fase": 5,
+      "actividad": "Animaciones más suaves en todo el sitio: transiciones de 250 ms, entradas y ventanas de 300–650 ms, aparición al hacer scroll, fundido entre páginas, desplegables, botones y tarjetas de convenio (respeta prefers-reduced-motion; PR #42)",
+      "peso": 2,
+      "depende": [
+        "5.2"
+      ],
+      "estado": "En curso",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "04-dic: PR #42 abierto; falta que Sebas lo pruebe en un Mac antiguo (Safari viejo) y lo fusione."
     }
   ],
   "pendientes": [
@@ -3637,6 +3650,17 @@
       "estado": "Pendiente",
       "gantt": "5.23",
       "nota": "04-dic"
+    },
+    {
+      "id": "P-158",
+      "categoria": "Funcionalidad",
+      "area": "Sitio",
+      "tarea": "Revisar en un Mac antiguo las animaciones nuevas y fusionar el PR #42",
+      "responsable": "Sebas",
+      "prioridad": "Baja",
+      "estado": "En curso",
+      "gantt": "5.24",
+      "nota": "04-dic: PR #42 abierto."
     }
   ],
   "bitacora": [
@@ -4591,6 +4615,13 @@
       "tareas": "4.30, 6.51, 5.23 (P-155 a P-157)",
       "cambio": "Editar y eliminar asesores desde el admin y «Quiénes somos» conectado a la base, PR #40",
       "detalle": "Editar (nombre, celular, descripción, foto, visible) y Eliminar (reasigna clientes, desactiva y oculta, motivo obligatorio) en /admin/asesores; Embajadores sale de la base. Migración 20261204000000 probada en local; 1015 pruebas ok. Sebas debe aplicarla y fusionar; faltan textos y fotos de la Mesa Directiva."
+    },
+    {
+      "fecha": "2026-12-04",
+      "agente": "sesión principal",
+      "tareas": "5.24 (P-158)",
+      "cambio": "Animaciones más suaves en todo el sitio, PR #42 abierto",
+      "detalle": "Transiciones de 250 ms, entradas y ventanas de 300–650 ms, aparición al hacer scroll, fundido entre páginas, desplegables, botones y tarjetas de convenio; respeta prefers-reduced-motion y funciona sin JavaScript. Falta que Sebas lo pruebe en un Mac antiguo y lo fusione."
     }
   ]
 }

@@ -110,7 +110,7 @@ function ChipEstado({
       onClick={onClick}
       aria-pressed={activo}
       className={cx(
-        "flex h-11 items-center gap-2 rounded-full px-4 text-15 font-semibold transition-colors duration-200",
+        "flex h-11 items-center gap-2 rounded-full px-4 text-15 font-semibold transition-colors duration-250",
         activo ? "bg-ga-navy text-white" : "bg-white text-ga-navy",
       )}
     >

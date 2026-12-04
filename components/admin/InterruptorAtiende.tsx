@@ -35,13 +35,13 @@ export function InterruptorAtiende({ perfilId, nombre, atiende }: { perfilId: st
           <span
             aria-hidden="true"
             className={
-              "flex h-6 w-11 items-center rounded-full p-0.5 transition-colors duration-150 " +
+              "flex h-6 w-11 items-center rounded-full p-0.5 transition-colors duration-250 " +
               (atiende ? "bg-admin-verde" : "bg-admin-borde")
             }
           >
             <span
               className={
-                "h-5 w-5 rounded-full transition-transform duration-150 " +
+                "h-5 w-5 rounded-full transition-transform duration-250 " +
                 (atiende ? "translate-x-5 bg-admin-fondo" : "translate-x-0 bg-admin-texto-3")
               }
             />

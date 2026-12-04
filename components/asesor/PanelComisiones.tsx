@@ -133,7 +133,7 @@ export function PanelComisiones({ comisiones, revelar, hrefSimulador }: PanelCom
               onClick={alternar}
               aria-pressed={revelado}
               disabled={cargando}
-              className="flex cursor-pointer flex-col gap-1 rounded-20 bg-ga-navy px-4.5 py-4 text-left text-white transition-opacity duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde disabled:opacity-85 lg:gap-2 lg:rounded-26 lg:px-6 lg:py-5.5"
+              className="flex cursor-pointer flex-col gap-1 rounded-20 bg-ga-navy px-4.5 py-4 text-left text-white transition-opacity duration-250 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde disabled:opacity-85 lg:gap-2 lg:rounded-26 lg:px-6 lg:py-5.5"
             >
               <span className="text-13 text-ga-navy-texto-suave lg:text-14">Acumulado ganado a la fecha</span>
               {/* aria-live: el lector de pantalla anuncia la cifra al revelarla. */}

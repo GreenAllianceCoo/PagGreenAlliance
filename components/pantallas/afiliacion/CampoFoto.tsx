@@ -103,7 +103,7 @@ export function CampoFoto({ id, name, label, ayuda, capture, error }: CampoFotoP
         <span
           className={cx(
             "relative flex h-36 w-full cursor-pointer items-center justify-center overflow-hidden rounded-12 border-1.5 border-dashed border-ga-borde-input bg-ga-fondo-suave text-14 text-ga-texto-3",
-            "transition-colors duration-150",
+            "transition-colors duration-250",
             mensajeError && "border-ga-error",
           )}
         >

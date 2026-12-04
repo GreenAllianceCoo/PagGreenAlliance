@@ -142,7 +142,7 @@ export function AccionesBono({ asociadoId, estadoBono }: { asociadoId: string; e
               type="button"
               onClick={() => setAbierto(p)}
               className={cx(
-                "h-10 rounded-full px-4 text-14 font-semibold transition-colors duration-200",
+                "h-10 rounded-full px-4 text-14 font-semibold transition-colors duration-250",
                 p.variante === "verde" && "bg-admin-verde text-admin-fondo hover:opacity-90",
                 p.variante === "rojo" && "text-admin-rojo-2 shadow-[inset_0_0_0_1px_var(--ga-admin-borde)] hover:bg-admin-rojo-fondo",
                 p.variante === "borde" && "text-admin-texto shadow-[inset_0_0_0_1px_var(--ga-admin-borde)] hover:bg-white/[.06]",

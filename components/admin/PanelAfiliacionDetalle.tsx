@@ -120,7 +120,7 @@ export function PanelAfiliacionDetalle({
             key={h.id}
             href={`/admin/afiliaciones/${h.id}`}
             className={
-              "grid grid-cols-[2fr_1fr_1fr_.9fr] items-center gap-2.5 border-b border-admin-borde-sutil px-4.5 py-3.5 no-underline transition-colors duration-200 last:border-0 " +
+              "grid grid-cols-[2fr_1fr_1fr_.9fr] items-center gap-2.5 border-b border-admin-borde-sutil px-4.5 py-3.5 no-underline transition-colors duration-250 last:border-0 " +
               (h.id === solicitud.id ? "bg-admin-superficie-2" : "hover:bg-admin-superficie-2/60")
             }
           >
@@ -223,7 +223,7 @@ export function PanelAfiliacionDetalle({
               href={enlaceWhatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-11 items-center justify-center gap-2 rounded-full text-14 font-semibold text-admin-texto shadow-[inset_0_0_0_1px_var(--ga-admin-borde)] outline-none transition-colors duration-200 hover:bg-white/[.06] hover:text-white focus-visible:shadow-[inset_0_0_0_1.5px_var(--ga-admin-verde)]"
+              className="flex h-11 items-center justify-center gap-2 rounded-full text-14 font-semibold text-admin-texto shadow-[inset_0_0_0_1px_var(--ga-admin-borde)] outline-none transition-colors duration-250 hover:bg-white/[.06] hover:text-white focus-visible:shadow-[inset_0_0_0_1.5px_var(--ga-admin-verde)]"
             >
               <IconoWhatsapp tamano={17} />
               Escribir por WhatsApp

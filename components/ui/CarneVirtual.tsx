@@ -112,14 +112,14 @@ export function CarneVirtual({
       </p>
       <Link
         href={hrefConvenios}
-        className="flex h-12 items-center justify-center rounded-full border-1.5 border-ga-navy text-15 font-semibold text-ga-navy no-underline transition-colors duration-200 hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
+        className="flex h-12 items-center justify-center rounded-full border-1.5 border-ga-navy text-15 font-semibold text-ga-navy no-underline transition-colors duration-250 hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
       >
         Ver empresas en convenio
       </Link>
       {hrefQr ? (
         <Link
           href={hrefQr}
-          className="flex h-12 items-center justify-center rounded-full bg-ga-verde text-15 font-semibold text-white no-underline transition-colors duration-200 hover:bg-ga-verde-oscuro hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
+          className="flex h-12 items-center justify-center rounded-full bg-ga-verde text-15 font-semibold text-white no-underline transition-colors duration-250 hover:bg-ga-verde-oscuro hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
         >
           Ver carné con QR
         </Link>

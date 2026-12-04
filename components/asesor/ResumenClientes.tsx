@@ -43,7 +43,7 @@ export function ResumenClientes({ conteos, categoriaActiva, onCambiar }: Resumen
             onClick={() => onCambiar(activa ? "todos" : categoria)}
             aria-pressed={activa}
             className={cx(
-              "motion-safe:animate-ga-entrada relative flex flex-col gap-0.5 overflow-hidden rounded-20 p-3.5 text-left transition-shadow duration-200 lg:gap-1.5 lg:rounded-26 lg:p-5.5",
+              "motion-safe:animate-ga-entrada relative flex flex-col gap-0.5 overflow-hidden rounded-20 p-3.5 text-left transition-shadow duration-250 lg:gap-1.5 lg:rounded-26 lg:p-5.5",
               estilo.fondo,
               activa ? cx("ring-[2.5px] ring-inset", estilo.anillo) : "ring-[2.5px] ring-inset ring-transparent",
             )}

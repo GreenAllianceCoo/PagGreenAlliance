@@ -7,6 +7,7 @@ import { ImagenCompatible } from "@/components/ui/ImagenCompatible";
 import { Modal } from "@/components/ui/Modal";
 import type { ResumenPublicacion } from "@/lib/beneficios/beneficios";
 import type { Convenio } from "@/lib/convenios";
+import { retraso } from "@/lib/revelar";
 
 type ListaConveniosProps = {
   convenios: Convenio[];
@@ -137,7 +138,7 @@ function DetalleConvenio({
             download
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-12.5 items-center justify-center gap-2 rounded-full bg-ga-verde px-5.5 py-2 text-center text-14 font-semibold text-white no-underline transition-colors duration-200 hover:bg-ga-verde-oscuro hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:text-15"
+            className="flex min-h-12.5 items-center justify-center gap-2 rounded-full bg-ga-verde px-5.5 py-2 text-center text-14 font-semibold text-white no-underline transition-colors duration-250 hover:bg-ga-verde-oscuro hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:text-15"
           >
             Descargar presentación (PDF) · {medio.tamano}
           </a>
@@ -208,7 +209,7 @@ function DetalleConvenio({
               href={convenio.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-12.5 items-center justify-center gap-2.5 rounded-full border-1.5 border-ga-navy bg-white px-5.5 text-14 font-semibold text-ga-navy no-underline transition-colors duration-200 hover:bg-ga-fondo-suave hover:text-ga-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:text-15"
+              className="flex h-12.5 items-center justify-center gap-2.5 rounded-full border-1.5 border-ga-navy bg-white px-5.5 text-14 font-semibold text-ga-navy no-underline transition-colors duration-250 hover:bg-ga-fondo-suave hover:text-ga-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:text-15"
             >
               <IconoWhatsapp tamano={18} />
               Escribir por WhatsApp
@@ -234,16 +235,18 @@ export function ListaConvenios({ convenios, variante, publicaciones }: ListaConv
             : "flex flex-col gap-3 lg:grid lg:grid-cols-5"
         }
       >
-        {convenios.map((convenio) =>
+        {convenios.map((convenio, indice) =>
           variante === "landing" ? (
             // Sin `h-full`: la grilla ya estira cada tarjeta al alto de su fila, y en Safari
             // viejo la altura en % hacía que la fila midiera menos que su contenido.
+            // El envoltorio (`grid`) aparece al hacer scroll; el botón adentro se estira
+            // solo (sin %), y así su transform de hover no choca con el de la entrada.
+            <div key={convenio.nombre} data-revelar style={retraso(indice % 4, 80)} className="grid">
             <button
-              key={convenio.nombre}
               type="button"
               aria-haspopup="dialog"
               onClick={() => setAbierto(convenio)}
-              className="group flex flex-col gap-2.5 rounded-24 bg-white p-4 text-left transition-colors duration-200 hover:bg-ga-verde-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:rounded-28 lg:p-5 xl:gap-3 xl:p-6"
+              className="group flex flex-col gap-2.5 rounded-24 bg-white p-4 text-left transition duration-300 ease-ga hover:-translate-y-1 hover:bg-ga-verde-tint hover:shadow-[0_14px_30px_-18px_rgba(20,33,43,0.35)] active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:rounded-28 lg:p-5 xl:gap-3 xl:p-6"
             >
               <LogoTarjeta convenio={convenio} />
               <span className="mt-1.5 text-13 font-semibold text-ga-verde xl:text-14">
@@ -258,13 +261,14 @@ export function ListaConvenios({ convenios, variante, publicaciones }: ListaConv
               ) : null}
               <span className="mt-auto pt-1 text-14 font-semibold text-ga-verde underline xl:text-15">Ver detalle</span>
             </button>
+            </div>
           ) : (
             <button
               key={convenio.nombre}
               type="button"
               aria-haspopup="dialog"
               onClick={() => setAbierto(convenio)}
-              className="flex items-center gap-2.5 rounded-12 border border-ga-borde-tarjeta bg-white p-3 text-left text-14 font-semibold text-ga-texto transition-colors duration-200 hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
+              className="flex items-center gap-2.5 rounded-12 border border-ga-borde-tarjeta bg-white p-3 text-left text-14 font-semibold text-ga-texto transition-colors duration-250 hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
             >
               <LogoMarca convenio={convenio} tamano={32} />
               {convenio.nombreCorto}

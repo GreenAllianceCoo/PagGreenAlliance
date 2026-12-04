@@ -33,7 +33,7 @@ type Props = {
 
 const CAJA = {
   publico:
-    "h-13 rounded-12 border-1.5 border-ga-borde-input bg-white transition-[border-color,box-shadow] duration-150 " +
+    "h-13 rounded-12 border-1.5 border-ga-borde-input bg-white transition-[border-color,box-shadow] duration-250 " +
     "focus-within:border-ga-verde focus-within:shadow-[0_0_0_3px_rgba(30,102,82,0.15)] " +
     "has-[[aria-invalid=true]]:border-ga-error has-[[aria-invalid=true]]:focus-within:shadow-[0_0_0_3px_rgba(179,38,30,0.12)] " +
     "has-[:disabled]:cursor-not-allowed has-[:disabled]:border-ga-linea has-[:disabled]:bg-ga-fondo-suave",

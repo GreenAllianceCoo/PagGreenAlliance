@@ -383,7 +383,7 @@ export function PerfilCuenta({
                         type="button"
                         aria-haspopup="dialog"
                         onClick={() => setModal("retiro")}
-                        className="flex h-12.5 items-center justify-center rounded-full border-1.5 border-ga-error px-5 text-15 font-semibold text-ga-error-texto transition-colors duration-200 hover:bg-ga-error-fondo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-error"
+                        className="flex h-12.5 items-center justify-center rounded-full border-1.5 border-ga-error px-5 text-15 font-semibold text-ga-error-texto transition-colors duration-250 hover:bg-ga-error-fondo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-error"
                       >
                         Retiro anticipado
                       </button>
@@ -403,7 +403,7 @@ export function PerfilCuenta({
                         type="button"
                         aria-haspopup="dialog"
                         onClick={() => setModal("renovacion")}
-                        className="flex h-12.5 items-center justify-center rounded-full bg-ga-verde px-5 text-15 font-semibold text-white transition-colors duration-200 hover:bg-ga-verde-oscuro focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
+                        className="flex h-12.5 items-center justify-center rounded-full bg-ga-verde px-5 text-15 font-semibold text-white transition-colors duration-250 hover:bg-ga-verde-oscuro focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
                       >
                         Renovar los {MESES_EMBARGO} meses
                       </button>

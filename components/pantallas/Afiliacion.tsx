@@ -332,7 +332,7 @@ export function Afiliacion({
                       <label
                         key={t}
                         className={cx(
-                          "flex h-13 cursor-pointer items-center justify-center rounded-12 border-1.5 text-15 transition-colors duration-150",
+                          "flex h-13 cursor-pointer items-center justify-center rounded-12 border-1.5 text-15 transition-colors duration-250",
                           "focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ga-verde",
                           tipo === t
                             ? "border-ga-verde bg-ga-verde-claro font-semibold text-ga-verde"
