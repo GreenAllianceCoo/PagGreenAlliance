@@ -44,6 +44,17 @@ export default async function HistorialEquipoPage({ searchParams }: { searchPara
 
   return (
     <AdminShell nombre={nombre} seccion="historial">
+      <nav aria-label="Historiales" className="flex flex-wrap gap-2 text-14">
+        <span aria-current="page" className="flex h-11 items-center rounded-full bg-admin-superficie-2 px-5 font-semibold text-admin-texto">
+          Historial del equipo
+        </span>
+        <Link
+          href="/admin/registro"
+          className="flex h-11 items-center rounded-full px-5 font-semibold text-admin-texto no-underline shadow-[inset_0_0_0_1px_var(--ga-admin-borde)] hover:bg-white/[.06]"
+        >
+          Registro de cambios
+        </Link>
+      </nav>
       <h1 className="m-0 font-display text-30 font-semibold tracking-titular lg:text-34">Historial del equipo</h1>
       <p className="m-0 max-w-[640px] text-14 text-admin-texto-2">
         Lo que hicieron los administradores y secretarios: afiliaciones, procesos ejecutivos, asignaciones de asesor, cambios de rol,
