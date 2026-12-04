@@ -104,7 +104,7 @@ select is_empty(
                               -- Códigos de referido (20261202000000): se validan solas.
                               'estado_programa_referidos', 'mi_codigo_referido', 'personalizar_codigo_referido',
                               'admin_configurar_referidos', 'admin_actualizar_bono_referido', 'admin_cambiar_referido_solicitud',
-                              'admin_referidos', 'admin_referidos_de',
+                              'admin_referidos', 'admin_referidos_de', 'admin_referido_de_asociado',
                               'admin_editar_datos_asociado', 'admin_editar_afiliacion')
         and (has_function_privilege('authenticated', p.oid, 'execute')
              or has_function_privilege('anon', p.oid, 'execute')) $$,

@@ -124,3 +124,48 @@ export async function cargarReferidosDe(supabase: Cliente, asociadoId: string): 
     fecha: f.fecha as string,
   }));
 }
+
+export type ReferidoDeAsociado = {
+  codigo: string | null;
+  personalizado: boolean;
+  puedeReferir: boolean;
+  referidoPor: { id: string; nombre: string; codigo: string | null } | null;
+  validos: number;
+  enProceso: number;
+  bonoEstado: EstadoBono | null;
+};
+
+/**
+ * Programa de referidos en la ficha del asociado (20261204100000:
+ * public.admin_referido_de_asociado, que crea el código si aún no existe).
+ * «sin_migracion» si la función todavía no está en la base; null si falla.
+ */
+export async function cargarReferidoDeAsociado(
+  supabase: Cliente,
+  asociadoId: string,
+): Promise<ReferidoDeAsociado | "sin_migracion" | null> {
+  const { data, error } = await supabase.rpc("admin_referido_de_asociado", { p_asociado: asociadoId }).maybeSingle();
+  if (error) {
+    // PGRST202: la función no existe (migración sin aplicar).
+    if (error.code === "PGRST202") return "sin_migracion";
+    registrar("error", { evento: "admin_referido_de_asociado_fallo", codigo: error.code, mensaje: error.message });
+    return null;
+  }
+  if (!data) return null;
+  const f = data as Record<string, unknown>;
+  return {
+    codigo: (f.codigo as string | null) ?? null,
+    personalizado: Boolean(f.personalizado),
+    puedeReferir: Boolean(f.puede_referir),
+    referidoPor: f.referido_por_id
+      ? {
+          id: f.referido_por_id as string,
+          nombre: (f.referido_por_nombre as string | null) ?? "Asociado",
+          codigo: (f.referido_por_codigo as string | null) ?? null,
+        }
+      : null,
+    validos: Number(f.referidos_validos ?? 0),
+    enProceso: Number(f.referidos_en_proceso ?? 0),
+    bonoEstado: (f.bono_estado as EstadoBono | null) ?? null,
+  };
+}

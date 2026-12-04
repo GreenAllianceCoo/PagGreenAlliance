@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(26);
+select plan(29);
 
 insert into auth.users (id, email, raw_app_meta_data, raw_user_meta_data) values
   ('40000000-0000-4000-a000-0000000000ad', 'r.ad@prueba.test', '{"cedula":"4000000100"}', '{"nombre_completo":"Admin Cuarenta"}'),
@@ -42,6 +42,7 @@ select throws_ok(
 );
 select throws_ok($$ select * from public.codigos_referido $$, '42501', null, 'la tabla de códigos no se lee directo');
 select is((select count(*)::int from public.admin_referidos()), 0, 'un asociado no ve el panel del admin');
+select is((select count(*)::int from public.admin_referido_de_asociado('40000000-0000-4000-a000-000000000001')), 0, 'un asociado no ve la ficha de otro');
 
 -- Un asesor no tiene código.
 set local request.jwt.claims = '{"sub":"40000000-0000-4000-a000-0000000000a5","role":"authenticated"}';
@@ -85,6 +86,10 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub":"40000000-0000-4000-a000-0000000000ad","role":"authenticated"}';
 select is((select referidos_validos from public.admin_referidos() where asociado_id = '40000000-0000-4000-a000-00000000000a'), 5, 'el admin ve 5 válidos');
 select is((select count(*)::int from public.admin_referidos_de('40000000-0000-4000-a000-00000000000a') where valido), 5, 'y la lista de los 5');
+-- Ficha del asociado en el admin (20261204100000).
+select is((select codigo from public.admin_referido_de_asociado('40000000-0000-4000-a000-00000000000a')), 'ANARUIZ', 'el admin ve el código en la ficha del asociado');
+select is((select referido_por_codigo from public.admin_referido_de_asociado('40000000-0000-4000-a000-000000000001')), 'ANARUIZ',
+  'y en la ficha del referido, quién lo refirió (y se le crea su propio código)');
 select throws_ok(
   $$ select public.admin_actualizar_bono_referido('40000000-0000-4000-a000-00000000000a', 'pagado', null) $$,
   'Ese cambio de estado no está permitido',
