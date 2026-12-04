@@ -30,6 +30,8 @@ type PanelAsesorProps = {
   /** `registrarClicPremios` (app/asesor/actions.ts). */
   registrarClic?: (meta?: MetaPremio) => Promise<void>;
   accionSalir?: (formData: FormData) => void;
+  /** Botón con la foto que lleva a «Mi perfil» (4-dic-2026). */
+  perfil?: { href: string; fotoUrl: string };
   /** `revelarAcumulado` (app/asesor/actions.ts). */
   revelar: () => Promise<EstadoAcumulado>;
   /** `buscarCliente` (app/asesor/actions.ts). */
@@ -45,7 +47,7 @@ const RUTA_PDF_CLIENTES = "/asesor/clientes/pdf";
  * Panel del asesor (piezas 2c y 3l): pestañas «Mis clientes» (lista + búsqueda por cédula)
  * y «Comisiones». Es una sola pantalla: un solo <h1> visible a la vez.
  */
-export function PanelAsesor({ nombre, filas, comisiones, metricas, premios = null, registrarClic, accionSalir, revelar, buscar, buscarGeneral }: PanelAsesorProps) {
+export function PanelAsesor({ nombre, filas, comisiones, metricas, premios = null, registrarClic, accionSalir, perfil, revelar, buscar, buscarGeneral }: PanelAsesorProps) {
   const [pestana, setPestana] = useState<Pestana>("resumen");
 
   return (
@@ -56,6 +58,7 @@ export function PanelAsesor({ nombre, filas, comisiones, metricas, premios = nul
         hrefDemo={RUTA_SIMULADOR}
         pestana={pestana}
         onPestana={setPestana}
+        perfil={perfil}
       />
 
       <main className="flex flex-col gap-4 px-5 pb-6 pt-4 md:mx-auto md:max-w-3xl lg:max-w-none lg:gap-6 lg:px-14 lg:py-10">

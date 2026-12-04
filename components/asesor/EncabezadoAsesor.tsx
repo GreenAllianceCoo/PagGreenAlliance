@@ -20,6 +20,11 @@ type EncabezadoAsesorProps = {
    */
   pestana?: "resumen" | "clientes" | "comisiones";
   onPestana?: (pestana: "resumen" | "clientes" | "comisiones") => void;
+  /**
+   * Botón redondo con la foto que lleva a «Mi perfil» (4-dic-2026), en celular
+   * y escritorio. `actual` = ya estás en el perfil (el nav muestra «Mi perfil»).
+   */
+  perfil?: { href: string; fotoUrl: string; actual?: boolean };
 };
 
 /**
@@ -39,6 +44,7 @@ export function EncabezadoAsesor({
   hrefDemo,
   pestana = "clientes",
   onPestana,
+  perfil,
 }: EncabezadoAsesorProps) {
   const claseActiva = "rounded-full bg-ga-verde-claro px-4.5 py-2.5 text-16 font-semibold text-ga-verde-oscuro";
   const claseInactiva =
@@ -50,7 +56,16 @@ export function EncabezadoAsesor({
           <Logo tone="dark" />
         </Link>
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
-          {onPestana ? (
+          {perfil?.actual ? (
+            <>
+              <Link href="/asesor" className={`${claseInactiva} no-underline`}>
+                Mis clientes
+              </Link>
+              <span aria-current="page" className={claseActiva}>
+                Mi perfil
+              </span>
+            </>
+          ) : onPestana ? (
             <>
               <button
                 type="button"
@@ -90,6 +105,20 @@ export function EncabezadoAsesor({
             <span className="truncate font-semibold">{nombre}</span>
             <span className="text-13 font-semibold text-ga-texto-3">{rol}</span>
           </span>
+          {perfil ? (
+            <Link
+              href={perfil.href}
+              aria-label="Mi perfil"
+              aria-current={perfil.actual ? "page" : undefined}
+              className={
+                "block h-11 w-11 shrink-0 overflow-hidden rounded-full bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde " +
+                (perfil.actual ? "shadow-[0_0_0_2px_var(--ga-verde)]" : "shadow-[0_0_0_1px_var(--ga-borde)]")
+              }
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- bucket público o /public */}
+              <img src={perfil.fotoUrl} alt="" width={44} height={44} className="h-11 w-11 object-cover" />
+            </Link>
+          ) : null}
           {hrefDemo ? (
             <Link
               href={hrefDemo}

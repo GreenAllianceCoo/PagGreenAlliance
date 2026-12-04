@@ -446,3 +446,14 @@ export function IconoLuna(props: IconoProps) {
     </Base>
   );
 }
+
+/** Persona dentro de un círculo: «Mi perfil». */
+export function IconoPerfil(props: IconoProps) {
+  return (
+    <Base {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="10" r="3" />
+      <path d="M6.8 18.2a6 6 0 0 1 10.4 0" />
+    </Base>
+  );
+}

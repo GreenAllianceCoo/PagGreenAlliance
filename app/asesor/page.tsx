@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PanelAsesor } from "@/components/asesor/PanelAsesor";
 import { registrar } from "@/lib/servidor/registro";
 import { cargarComisionesAsesor, exigirAsesor } from "@/lib/asesor/servidor";
+import { fotoDePerfil } from "@/lib/equipo/perfil";
 import { cargarMetricasAsesor } from "@/lib/asesor/metricas";
 import { cargarPremiosAsesor } from "@/lib/asesor/premiosServidor";
 import { sanitizarFilaResumen, type FilaResumenAsesor } from "@/lib/asesor/resumen";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
  * (`cargarComisionesAsesor`, `revelarAcumulado`, `buscarCliente`).
  */
 export default async function AsesorPage() {
-  const { supabase, nombre } = await exigirAsesor();
+  const { supabase, nombre, userId, rol } = await exigirAsesor();
   const perfil = { nombre_completo: nombre };
 
   // resumen_clientes_asesor() ya se autofiltra por auth.uid() (RLS/SECURITY
@@ -37,10 +38,11 @@ export default async function AsesorPage() {
   });
 
   // Comisiones del periodo (corte el 15): null si no se pudieron cargar (queda en el registro).
-  const [comisiones, metricas, premios] = await Promise.all([
+  const [comisiones, metricas, premios, fotoUrl] = await Promise.all([
     cargarComisionesAsesor(supabase),
     cargarMetricasAsesor(supabase),
     cargarPremiosAsesor(supabase),
+    fotoDePerfil(supabase, userId, nombre),
   ]);
 
   return (
@@ -52,6 +54,8 @@ export default async function AsesorPage() {
       premios={premios}
       registrarClic={registrarClicPremios}
       accionSalir={cerrarSesionAsesor}
+      // Un admin que atiende asociados tiene su perfil en el panel de administración.
+      perfil={{ href: rol === "admin" ? "/admin/perfil" : "/asesor/perfil", fotoUrl }}
       revelar={revelarAcumulado}
       buscar={buscarCliente}
       buscarGeneral={buscarAsociadoGeneral}

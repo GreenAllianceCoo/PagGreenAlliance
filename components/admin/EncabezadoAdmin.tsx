@@ -80,7 +80,7 @@ export function EncabezadoAdmin({ nombre, seccion, alertasPendientes = 0, rol = 
 
         {/* Nav en línea: solo en escritorio (usado por /admin/demo; en las otras
             4 secciones AdminShell oculta esta barra completa en `lg:`). */}
-        <nav aria-label="Secciones del panel" className="hidden min-w-0 flex-1 items-center justify-center gap-4 overflow-x-auto whitespace-nowrap text-14 font-semibold text-admin-texto-3 lg:flex xl:gap-5">
+        <nav aria-label="Secciones del panel" className="hidden min-w-0 flex-1 items-center justify-start gap-4 overflow-x-auto whitespace-nowrap text-14 font-semibold text-admin-texto-3 lg:flex xl:gap-5">
           {secciones.map((s) => (
             <Link
               key={s.href}
