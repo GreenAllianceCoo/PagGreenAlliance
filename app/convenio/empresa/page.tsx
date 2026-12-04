@@ -36,7 +36,7 @@ export default async function EmpresaPage() {
       {ficha ? (
         <FormularioEmpresa ficha={ficha} />
       ) : (
-        <p role="alert" className="m-0 rounded-24 bg-white p-6 text-15 font-semibold text-ga-error-texto">
+        <p role="alert" className="m-0 rounded-24 bg-ga-superficie p-6 text-15 font-semibold text-ga-error-texto">
           No pudimos cargar los datos de tu empresa. Recarga la página.
         </p>
       )}

@@ -51,7 +51,7 @@ export type PerfilCuentaProps = {
 
 const ESTADO_ALERTA_INICIAL: EstadoAlertaAsociado = {};
 
-const CLASE_TARJETA_DATO = "flex min-w-0 flex-col gap-0.5 rounded-14 bg-white px-3.5 py-3 lg:rounded-16 lg:px-4.5 lg:py-4";
+const CLASE_TARJETA_DATO = "flex min-w-0 flex-col gap-0.5 rounded-14 bg-ga-superficie px-3.5 py-3 lg:rounded-16 lg:px-4.5 lg:py-4";
 
 function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
   return (
@@ -104,7 +104,7 @@ function ModalRetiro({
           <button
             type="button"
             onClick={onCerrar}
-            className="mt-1 flex h-12 w-full items-center justify-center rounded-full border-1.5 border-ga-navy bg-white text-14 font-semibold text-ga-navy hover:bg-ga-fondo-suave"
+            className="mt-1 flex h-12 w-full items-center justify-center rounded-full border-1.5 border-ga-navy bg-ga-superficie text-14 font-semibold text-ga-navy hover:bg-ga-fondo-suave"
           >
             Cerrar
           </button>
@@ -184,7 +184,7 @@ function ModalRenovacion({
           <button
             type="button"
             onClick={onCerrar}
-            className="mt-1 flex h-12 w-full items-center justify-center rounded-full border-1.5 border-ga-navy bg-white text-14 font-semibold text-ga-navy hover:bg-ga-fondo-suave"
+            className="mt-1 flex h-12 w-full items-center justify-center rounded-full border-1.5 border-ga-navy bg-ga-superficie text-14 font-semibold text-ga-navy hover:bg-ga-fondo-suave"
           >
             Cerrar
           </button>
@@ -275,7 +275,7 @@ export function PerfilCuenta({
       {/* Estado del proceso ejecutivo: línea de 8 pasos (solo lectura). */}
       <section
         aria-labelledby="proceso-titulo"
-        className="flex flex-col gap-4 rounded-22 bg-white p-4.5 lg:gap-6 lg:rounded-28 lg:p-8"
+        className="flex flex-col gap-4 rounded-22 bg-ga-superficie p-4.5 lg:gap-6 lg:rounded-28 lg:p-8"
       >
         <div className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-5">
           <h3 id="proceso-titulo" className="m-0 font-display text-17 font-semibold text-ga-navy lg:text-24">
@@ -309,7 +309,7 @@ export function PerfilCuenta({
         {conteo ? (
           <section
             aria-labelledby="camino-titulo"
-            className="flex flex-col gap-3.5 rounded-22 bg-white p-4.5 lg:gap-5 lg:rounded-28 lg:p-8"
+            className="flex flex-col gap-3.5 rounded-22 bg-ga-superficie p-4.5 lg:gap-5 lg:rounded-28 lg:p-8"
           >
             <div className="flex items-start justify-between gap-4 lg:gap-5">
               <div className="flex flex-col gap-1">
@@ -454,7 +454,7 @@ export function PerfilCuenta({
                 className="relative h-2 overflow-hidden rounded-full bg-white/18"
               >
                 <div
-                  className="h-full w-full origin-left rounded-full bg-ga-ambar-fondo-fuerte transition-transform duration-500 ease-ga"
+                  className="h-full w-full origin-left rounded-full bg-ga-ambar-fondo-fuerte-fijo transition-transform duration-500 ease-ga"
                   style={{ transform: `scaleX(${Math.min(mesCredito / plazoCreditoMeses, 1)})` }}
                 />
               </div>
@@ -472,7 +472,7 @@ export function PerfilCuenta({
       <section
         aria-labelledby="mis-datos-titulo"
         id="mis-datos"
-        className="flex scroll-mt-4 flex-col gap-4 rounded-22 bg-white p-4.5 lg:rounded-28 lg:px-8 lg:py-7"
+        className="flex scroll-mt-4 flex-col gap-4 rounded-22 bg-ga-superficie p-4.5 lg:rounded-28 lg:px-8 lg:py-7"
       >
         <div className="flex flex-col gap-1">
           <h3 id="mis-datos-titulo" className="m-0 font-display text-17 font-semibold text-ga-navy lg:text-22">

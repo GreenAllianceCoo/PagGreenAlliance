@@ -70,7 +70,7 @@ export default async function CarneQrPage() {
 
       <FotoCarne origen={foto?.origen ?? null} />
 
-      <section aria-labelledby="titulo-qr" className="flex flex-col items-center gap-4 rounded-28 bg-white p-6 text-center">
+      <section aria-labelledby="titulo-qr" className="flex flex-col items-center gap-4 rounded-28 bg-ga-superficie p-6 text-center">
         <h2 id="titulo-qr" className="m-0 font-display text-20 font-semibold text-ga-navy">
           Código QR de verificación
         </h2>
@@ -78,7 +78,7 @@ export default async function CarneQrPage() {
           <div
             role="img"
             aria-label="Código QR que lleva a la verificación pública de tu carné"
-            className="h-56 w-56 [&>svg]:h-full [&>svg]:w-full"
+            className="h-64 w-64 rounded-16 bg-white p-4 [&>svg]:h-full [&>svg]:w-full"
             dangerouslySetInnerHTML={{ __html: svg }}
           />
         ) : (

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { BotonTema } from "@/components/ui/BotonTema";
 
 type EnlaceMenu = {
   etiqueta: string;
@@ -19,13 +20,13 @@ function IconoHamburguesa({ abierto }: { abierto: boolean }) {
   return (
     <span aria-hidden className="relative h-4 w-5">
       <span
-        className={`absolute left-0 top-0 block h-0.5 w-5 rounded-full bg-ga-navy transition-transform duration-250 ease-ga motion-reduce:transition-none ${abierto ? "translate-y-[7px] rotate-45" : ""}`}
+        className={`absolute left-0 top-0 block h-0.5 w-5 rounded-full bg-current transition-transform duration-250 ease-ga motion-reduce:transition-none ${abierto ? "translate-y-[7px] rotate-45" : ""}`}
       />
       <span
-        className={`absolute left-0 top-[7px] block h-0.5 w-5 rounded-full bg-ga-navy transition-opacity duration-250 ease-ga motion-reduce:transition-none ${abierto ? "opacity-0" : "opacity-100"}`}
+        className={`absolute left-0 top-[7px] block h-0.5 w-5 rounded-full bg-current transition-opacity duration-250 ease-ga motion-reduce:transition-none ${abierto ? "opacity-0" : "opacity-100"}`}
       />
       <span
-        className={`absolute left-0 top-[14px] block h-0.5 w-5 rounded-full bg-ga-navy transition-transform duration-250 ease-ga motion-reduce:transition-none ${abierto ? "-translate-y-[7px] -rotate-45" : ""}`}
+        className={`absolute left-0 top-[14px] block h-0.5 w-5 rounded-full bg-current transition-transform duration-250 ease-ga motion-reduce:transition-none ${abierto ? "-translate-y-[7px] -rotate-45" : ""}`}
       />
     </span>
   );
@@ -71,13 +72,13 @@ export function MenuEncabezado({ desdePagina = false }: { desdePagina?: boolean 
         aria-label={abierto ? "Cerrar menú principal" : "Abrir menú principal"}
         aria-expanded={abierto}
         onClick={() => setAbierto((valorActual) => !valorActual)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ga-navy/15 bg-white text-ga-navy transition-colors duration-250 ease-ga hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde motion-reduce:transition-none lg:h-11 lg:w-11"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ga-navy/15 bg-ga-superficie text-ga-navy transition-colors duration-250 ease-ga hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde motion-reduce:transition-none lg:h-11 lg:w-11"
       >
         <IconoHamburguesa abierto={abierto} />
       </button>
 
       <div
-        className={`absolute left-0 top-[calc(100%+10px)] w-[250px] max-w-[80vw] overflow-hidden rounded-20 border border-ga-navy/10 bg-white p-2 shadow-[0_20px_40px_rgba(20,33,43,0.12)] transition-all duration-300 ease-ga motion-reduce:transition-none ${
+        className={`absolute left-0 top-[calc(100%+10px)] w-[250px] max-w-[80vw] overflow-hidden rounded-20 border border-ga-navy/10 bg-ga-superficie p-2 shadow-[0_20px_40px_rgba(20,33,43,0.12)] transition-all duration-300 ease-ga motion-reduce:transition-none ${
           abierto ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-1.5 opacity-0"
         }`}
       >
@@ -109,6 +110,16 @@ export function MenuEncabezado({ desdePagina = false }: { desdePagina?: boolean 
               )}
             </li>
           ))}
+          {/* Celular: el sol/luna vive aquí para que el encabezado tenga espacio
+              para Ingresar y Afíliate (pedido de Sebas). */}
+          <li
+            className={`mt-1 border-t border-ga-linea pt-1 transition-all duration-300 ease-ga motion-reduce:transition-none sm:hidden ${
+              abierto ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
+            }`}
+            style={{ transitionDelay: abierto ? `${60 + ENLACES_MENU.length * 45}ms` : "0ms" }}
+          >
+            <BotonTema variante="fila" />
+          </li>
         </ul>
       </div>
     </div>

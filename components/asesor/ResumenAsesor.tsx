@@ -15,7 +15,7 @@ function Tarjeta({ titulo, cifra, nota, indice }: { titulo: string; cifra: numbe
   return (
     <div
       style={{ animationDelay: `${indice * 70}ms` }}
-      className="flex flex-col gap-1 rounded-20 bg-white px-4.5 py-4 motion-safe:animate-ga-tarjeta-entra lg:gap-2 lg:rounded-26 lg:px-6 lg:py-5.5"
+      className="flex flex-col gap-1 rounded-20 bg-ga-superficie px-4.5 py-4 motion-safe:animate-ga-tarjeta-entra lg:gap-2 lg:rounded-26 lg:px-6 lg:py-5.5"
     >
       <span className="text-13 text-ga-texto-3 lg:text-14">{titulo}</span>
       <span className="font-display text-32 font-semibold leading-none text-ga-navy lg:text-[52px]">{cifra}</span>
@@ -31,14 +31,14 @@ function Tarjeta({ titulo, cifra, nota, indice }: { titulo: string; cifra: numbe
 export function ResumenAsesor({ metricas, comisiones, onIrAComisiones }: Props) {
   if (!metricas) {
     return (
-      <p role="alert" className="m-0 rounded-16 bg-white p-5 text-15 text-ga-texto-2">
+      <p role="alert" className="m-0 rounded-16 bg-ga-superficie p-5 text-15 text-ga-texto-2">
         No pudimos cargar tu resumen. Intenta de nuevo en un momento.
       </p>
     );
   }
   if (metricas.clientesTotal === 0 && metricas.afiliacionesReferidasMes === 0) {
     return (
-      <div className="flex flex-col items-center gap-2 rounded-20 bg-white p-6 text-center">
+      <div className="flex flex-col items-center gap-2 rounded-20 bg-ga-superficie p-6 text-center">
         <p className="m-0 font-display text-18 font-semibold text-ga-navy">Sin clientes todavía</p>
         <p className="m-0 text-15 leading-150 text-ga-texto-2">Cuando alguien se afilie con tu nombre, lo verás aquí.</p>
       </div>
@@ -58,7 +58,7 @@ export function ResumenAsesor({ metricas, comisiones, onIrAComisiones }: Props) 
         />
       </div>
 
-      <section aria-labelledby="resumen-estados" className="flex flex-col gap-3 rounded-20 bg-white p-5 lg:rounded-26 lg:px-6 lg:py-6">
+      <section aria-labelledby="resumen-estados" className="flex flex-col gap-3 rounded-20 bg-ga-superficie p-5 lg:rounded-26 lg:px-6 lg:py-6">
         <h2 id="resumen-estados" className="m-0 text-14 font-semibold text-ga-texto-3">
           Procesos de tu cartera
         </h2>
@@ -81,7 +81,7 @@ export function ResumenAsesor({ metricas, comisiones, onIrAComisiones }: Props) 
       </section>
 
       {comisiones ? (
-        <section aria-labelledby="resumen-bonos" className="flex flex-col gap-3.5 rounded-20 bg-white p-5 lg:rounded-26 lg:px-6 lg:py-6">
+        <section aria-labelledby="resumen-bonos" className="flex flex-col gap-3.5 rounded-20 bg-ga-superficie p-5 lg:rounded-26 lg:px-6 lg:py-6">
           <h2 id="resumen-bonos" className="m-0 text-14 font-semibold text-ga-texto-3">
             Avance hacia los bonos
           </h2>

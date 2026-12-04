@@ -118,7 +118,7 @@ export function Modal({
         tabIndex={-1}
         style={arrastre ? { transform: `translateY(${arrastre.dy}px)` } : undefined}
         className={cx(
-          "relative flex w-full flex-col overflow-auto bg-white outline-none",
+          "relative flex w-full flex-col overflow-auto bg-ga-superficie outline-none",
           esHoja
             ? "max-h-[85dvh] rounded-t-26 px-5 pb-7 pt-3.5 shadow-[0_-20px_50px_-20px_rgba(20,33,43,0.5)] motion-safe:animate-ga-hoja lg:max-h-[80dvh] lg:rounded-28 lg:px-10 lg:py-9 lg:shadow-[0_40px_80px_-30px_rgba(20,33,43,0.5)] lg:motion-safe:animate-ga-modal"
             : "max-h-[85dvh] max-w-md rounded-22 p-6 shadow-[0_10px_30px_-10px_rgba(20,33,43,0.35)] motion-safe:animate-ga-modal",

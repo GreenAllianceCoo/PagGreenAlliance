@@ -7,7 +7,7 @@ export function Textarea({ className, rows = 3, ...props }: TextareaHTMLAttribut
     <textarea
       rows={rows}
       className={cx(
-        "w-full min-w-0 resize-none rounded-12 border-1.5 border-ga-borde-input bg-white px-3.5 py-3 text-16 text-ga-texto",
+        "w-full min-w-0 resize-none rounded-12 border-1.5 border-ga-borde-input bg-ga-superficie px-3.5 py-3 text-16 text-ga-texto",
         "transition-[border-color,box-shadow] duration-250",
         "placeholder:text-ga-texto-3",
         "focus:border-ga-verde focus:outline-none focus:shadow-[0_0_0_3px_rgba(30,102,82,0.15)]",

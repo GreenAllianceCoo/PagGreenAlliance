@@ -20,7 +20,7 @@ export function BarraInferiorCuenta({ activa }: { activa: "inicio" | "perfil" | 
     <BarraInferior>
       <nav
         aria-label="Navegación del asociado"
-        className="grid grid-cols-4 gap-1 rounded-full bg-white p-1.5 shadow-comprobante-movil"
+        className="grid grid-cols-4 gap-1 rounded-full bg-ga-superficie p-1.5 shadow-comprobante-movil"
       >
         <Link href="/cuenta" aria-current={activa === "inicio" ? "page" : undefined} className={activa === "inicio" ? CLASE_ACTIVA : CLASE_INACTIVA}>
           Inicio

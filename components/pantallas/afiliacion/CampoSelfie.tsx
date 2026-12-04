@@ -210,7 +210,7 @@ export function CampoSelfie({ id, name, label, error }: CampoSelfieProps) {
           <span
             aria-hidden="true"
             onAnimationEnd={() => setFlash(false)}
-            className="pointer-events-none absolute inset-0 bg-white motion-safe:animate-ga-flash motion-reduce:hidden"
+            className="pointer-events-none absolute inset-0 bg-ga-superficie motion-safe:animate-ga-flash motion-reduce:hidden"
           />
         ) : null}
       </div>

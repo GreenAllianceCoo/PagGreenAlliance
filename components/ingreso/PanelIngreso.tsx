@@ -57,7 +57,7 @@ export function PanelIngreso({
   children,
 }: PanelIngresoProps) {
   return (
-    <div className="flex min-h-dvh flex-col bg-white lg:flex-row-reverse">
+    <div className="flex min-h-dvh flex-col bg-ga-superficie lg:flex-row-reverse">
       <aside
         className={cx(
           "relative flex shrink-0 flex-col justify-between overflow-hidden bg-ga-verde px-6 pb-7 text-white",
@@ -119,7 +119,7 @@ export function PanelIngreso({
         >
           <Image src="/logos/vector/green-alliance-isotipo.svg" alt="" width={150} height={150} />
         </span>
-        <div className="relative flex grow flex-col lg:my-auto lg:w-full lg:max-w-[520px] lg:grow-0 lg:rounded-24 lg:border lg:border-ga-linea lg:bg-white lg:p-10">
+        <div className="relative flex grow flex-col lg:my-auto lg:w-full lg:max-w-[520px] lg:grow-0 lg:rounded-24 lg:border lg:border-ga-linea lg:bg-ga-superficie lg:p-10">
           {/* Logo oficial a color (escritorio), sobre el formulario. */}
           <Link href="/" aria-label="Ir al inicio" className="mb-10 hidden h-11 w-full max-w-form-ingreso lg:block">
             <Logo tone="dark" />

@@ -27,7 +27,7 @@ export function ConvenioCard({ convenio, variante = "tarjeta", href = "#" }: Con
   }
 
   return (
-    <div className="flex items-center gap-3.5 rounded-14 border border-ga-borde-tarjeta bg-white p-3.5 lg:flex-col lg:items-start lg:gap-3 lg:p-5">
+    <div className="flex items-center gap-3.5 rounded-14 border border-ga-borde-tarjeta bg-ga-superficie p-3.5 lg:flex-col lg:items-start lg:gap-3 lg:p-5">
       <span
         aria-hidden="true"
         className="flex h-12 w-12 shrink-0 items-center justify-center rounded-12 bg-ga-verde-tint text-26 lg:h-13 lg:w-13 lg:rounded-14 lg:text-28"

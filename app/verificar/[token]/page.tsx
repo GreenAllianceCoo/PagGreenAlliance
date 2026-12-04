@@ -40,7 +40,7 @@ export default async function VerificarCarnePage({ params }: { params: Promise<{
         className="h-[34px] w-auto"
       />
       {datos ? (
-        <section aria-labelledby="titulo-verif" className="flex w-full flex-col gap-3 rounded-28 bg-white p-6">
+        <section aria-labelledby="titulo-verif" className="flex w-full flex-col gap-3 rounded-28 bg-ga-superficie p-6">
           <h1 id="titulo-verif" className="m-0 font-display text-24 font-semibold text-ga-verde-oscuro">
             Afiliado verificado
           </h1>
@@ -78,7 +78,7 @@ export default async function VerificarCarnePage({ params }: { params: Promise<{
           </p>
         </section>
       ) : (
-        <section aria-labelledby="titulo-verif" className="flex w-full flex-col gap-2 rounded-28 bg-white p-6">
+        <section aria-labelledby="titulo-verif" className="flex w-full flex-col gap-2 rounded-28 bg-ga-superficie p-6">
           <h1 id="titulo-verif" className="m-0 font-display text-24 font-semibold text-ga-navy">
             Carné no válido
           </h1>

@@ -61,6 +61,12 @@ const config: Config = {
           "blanco-chip": "var(--ga-blanco-chip)",
           "blob-oscuro": "var(--ga-blob-oscuro)",
           "blob-claro": "var(--ga-blob-claro)",
+
+          // Modo oscuro (dic-2026): colores de ilustración/marca que NO cambian
+          // con el tema (el hero de la landing se ve igual en claro y oscuro).
+          "verde-claro-fijo": "#dcefe6",
+          "ambar-fondo-fuerte-fijo": "#ffe3a8",
+          "blanco-fijo": "#ffffff",
         },
         // Panel de administración en modo oscuro (rediseño C+, piezas 2d y 3e–3h): clases `bg-admin-*`, `text-admin-*`.
         // Van en su propio grupo (no dentro de `ga`) porque los componentes del admin usan `admin-*` sin prefijo.
@@ -91,6 +97,38 @@ const config: Config = {
           "rosa": "var(--ga-admin-rosa)",
           "rosa-fondo": "var(--ga-admin-rosa-fondo)",
           "gris-fondo": "var(--ga-admin-gris-fondo)",
+        },
+      },
+      // Modo oscuro (dic-2026): el navy y los verdes se usan como TINTA (texto,
+      // bordes, anillos) sobre superficies claras y como FONDO (franjas navy,
+      // botones verdes con letra blanca). En modo oscuro la tinta se aclara
+      // para que se lea sobre fondo oscuro, pero el fondo navy/verde no cambia.
+      // Por eso texto/borde/anillo apuntan a variables «-tinta» propias.
+      textColor: {
+        ga: {
+          navy: "var(--ga-navy-tinta)",
+          // Navy de verdad (para texto sobre un fondo claro que no cambia con el tema).
+          "navy-fijo": "var(--ga-navy)",
+          // Texto verde claro: solo se usa sobre paneles verdes/navy, que no
+          // cambian con el tema; el fondo `bg-ga-verde-claro` sí se oscurece.
+          "verde-claro": "#dcefe6",
+          verde: "var(--ga-verde-tinta)",
+          "verde-oscuro": "var(--ga-verde-oscuro-tinta)",
+        },
+      },
+      borderColor: {
+        ga: {
+          navy: "var(--ga-navy-tinta)",
+        },
+      },
+      outlineColor: {
+        ga: {
+          verde: "var(--ga-verde-tinta)",
+        },
+      },
+      ringColor: {
+        ga: {
+          navy: "var(--ga-navy-tinta)",
         },
       },
       fontFamily: {

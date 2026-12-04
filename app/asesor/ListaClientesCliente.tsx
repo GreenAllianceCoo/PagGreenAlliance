@@ -35,7 +35,7 @@ export function ListaClientesCliente({ filas }: ListaClientesClienteProps) {
 
   if (filas.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-2 rounded-20 bg-white p-6 text-center">
+      <div className="flex flex-col items-center gap-2 rounded-20 bg-ga-superficie p-6 text-center">
         <p className="m-0 font-display text-18 font-semibold text-ga-navy">Todavía no tienes clientes</p>
         <p className="m-0 text-15 leading-150 text-ga-texto-2">
           Cuando refieras una afiliación o la cooperativa te asigne un asociado, aparecerá aquí.
@@ -76,7 +76,7 @@ export function ListaClientesCliente({ filas }: ListaClientesClienteProps) {
             onChange={(e) => setBusqueda(e.target.value)}
             placeholder="Buscar por nombre"
             aria-label="Buscar por nombre"
-            className="h-12 w-full min-w-0 rounded-full border-1.5 border-ga-borde-input bg-white px-5 text-16 text-ga-texto placeholder:text-ga-texto-3 focus:border-ga-verde focus:outline-none focus:shadow-[0_0_0_3px_rgba(30,102,82,0.15)]"
+            className="h-12 w-full min-w-0 rounded-full border-1.5 border-ga-borde-input bg-ga-superficie px-5 text-16 text-ga-texto placeholder:text-ga-texto-3 focus:border-ga-verde focus:outline-none focus:shadow-[0_0_0_3px_rgba(30,102,82,0.15)]"
           />
         </label>
       </div>
@@ -85,7 +85,7 @@ export function ListaClientesCliente({ filas }: ListaClientesClienteProps) {
           en vez de saltar (MOVIMIENTO de 2c; ver keyframe `ga-lista` en tailwind.config.ts). */}
       <section
         key={`${categoria}-${busqueda}`}
-        className="motion-safe:animate-ga-lista lg:rounded-28 lg:bg-white lg:p-2 lg:pb-3"
+        className="motion-safe:animate-ga-lista lg:rounded-28 lg:bg-ga-superficie lg:p-2 lg:pb-3"
       >
         <TablaClientes filas={filtradas} />
       </section>
@@ -111,7 +111,7 @@ function ChipEstado({
       aria-pressed={activo}
       className={cx(
         "flex h-11 items-center gap-2 rounded-full px-4 text-15 font-semibold transition-colors duration-250",
-        activo ? "bg-ga-navy text-white" : "bg-white text-ga-navy",
+        activo ? "bg-ga-navy text-white" : "bg-ga-superficie text-ga-navy",
       )}
     >
       {etiqueta}

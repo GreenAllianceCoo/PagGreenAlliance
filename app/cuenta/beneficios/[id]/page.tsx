@@ -50,7 +50,7 @@ export default async function BeneficioPage({ params }: { params: Promise<{ id: 
                 <iframe
                   src={b.pdfUrl}
                   title={`Catálogo de ${b.convenioNombre}`}
-                  className="hidden h-[70vh] w-full rounded-20 bg-white shadow-[inset_0_0_0_1px_var(--ga-linea)] sm:block"
+                  className="hidden h-[70vh] w-full rounded-20 bg-ga-superficie shadow-[inset_0_0_0_1px_var(--ga-linea)] sm:block"
                 />
                 <a
                   href={b.pdfUrl}
@@ -72,7 +72,7 @@ export default async function BeneficioPage({ params }: { params: Promise<{ id: 
                     <img
                       src={url}
                       alt={`Imagen ${i + 1} de ${b.imagenesUrl.length}`}
-                      className="aspect-[4/3] w-full rounded-20 bg-white object-contain"
+                      className="aspect-[4/3] w-full rounded-20 bg-ga-superficie object-contain"
                       loading={i === 0 ? "eager" : "lazy"}
                     />
                   </li>
@@ -80,18 +80,18 @@ export default async function BeneficioPage({ params }: { params: Promise<{ id: 
               </ul>
             ) : b.portada ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={b.portada} alt={b.titulo} className="aspect-[4/3] w-full rounded-20 bg-white object-contain" />
+              <img src={b.portada} alt={b.titulo} className="aspect-[4/3] w-full rounded-20 bg-ga-superficie object-contain" />
             ) : null}
           </div>
 
-          <div className="flex flex-col gap-4 rounded-28 bg-white p-5 lg:p-7">
+          <div className="flex flex-col gap-4 rounded-28 bg-ga-superficie p-5 lg:p-7">
             <div className="flex items-center gap-3">
               {b.convenioLogoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={b.convenioLogoUrl}
                   alt=""
-                  className="h-12 w-12 shrink-0 rounded-12 bg-white object-contain p-1 shadow-[inset_0_0_0_1px_var(--ga-linea)]"
+                  className="h-12 w-12 shrink-0 rounded-12 bg-ga-superficie object-contain p-1 shadow-[inset_0_0_0_1px_var(--ga-linea)]"
                 />
               ) : null}
               <div className="flex min-w-0 flex-col">

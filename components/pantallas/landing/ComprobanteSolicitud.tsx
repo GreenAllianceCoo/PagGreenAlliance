@@ -34,9 +34,9 @@ const BADGE_ESTILO: Record<ClaveBadge, string> = {
 type ClaveMarcador = "done" | "sent" | "rev" | "pend";
 const MARCADOR_ESTILO: Record<ClaveMarcador, string> = {
   done: "bg-ga-verde border-ga-verde text-white",
-  sent: "bg-ga-navy border-ga-navy text-white",
+  sent: "bg-ga-navy border-transparent text-white",
   rev: "border-6 border-ga-ambar bg-ga-ambar-fondo text-ga-ambar-texto",
-  pend: "border-2 border-ga-verde-borde-pendiente bg-white text-transparent",
+  pend: "border-2 border-ga-verde-borde-pendiente bg-ga-superficie text-transparent",
 };
 
 function claveBadge(paso: number): ClaveBadge {
@@ -72,7 +72,7 @@ export function ComprobanteSolicitud({ variante, className }: ComprobanteSolicit
   return (
     <div
       className={cx(
-        "relative flex flex-col rounded-26 bg-white lg:rounded-28",
+        "relative flex flex-col rounded-26 bg-ga-superficie lg:rounded-28",
         esDesktop ? "shadow-comprobante" : "shadow-comprobante-movil",
         className,
       )}

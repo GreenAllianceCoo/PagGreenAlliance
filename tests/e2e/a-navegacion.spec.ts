@@ -62,8 +62,8 @@ test.describe("A · Landing /", () => {
     }
   });
 
-  test("«Afíliate» (escritorio) → /afiliacion", async ({ page }, testInfo) => {
-    test.skip(!esEscritorio(testInfo), "Solo escritorio.");
+  // Dic-2026: «Afíliate» es el botón principal del encabezado, también en celular.
+  test("«Afíliate» del encabezado → /afiliacion", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Afíliate" }).click();
     await expect(page).toHaveURL(/\/afiliacion$/);

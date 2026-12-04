@@ -27,7 +27,7 @@ function Circulo({ estado, tamano }: { estado: PasoProceso["estado"]; tamano: "g
           ? tamano === "grande"
             ? "border-6 border-ga-ambar bg-ga-ambar-fondo"
             : "border-5 border-ga-ambar bg-ga-ambar-fondo"
-          : "border-2 border-ga-verde-borde-pendiente bg-white",
+          : "border-2 border-ga-verde-borde-pendiente bg-ga-superficie",
       )}
     />
   );

@@ -105,7 +105,7 @@ export function CarneVirtual({
       </dl>
       <span className="relative text-14 text-ga-menta-suave">Muéstralo en cada empresa en convenio.</span>
     </section>
-    <aside className="flex flex-col gap-3 lg:rounded-28 lg:bg-white lg:p-[26px]">
+    <aside className="flex flex-col gap-3 lg:rounded-28 lg:bg-ga-superficie lg:p-[26px]">
       <h2 className="m-0 hidden font-display text-20 font-semibold text-ga-navy lg:block">Para usarlo en un convenio</h2>
       <p className="m-0 hidden text-15 leading-150 text-ga-texto-2 lg:block">
         Abre esta pantalla y muéstrasela a la empresa en convenio junto con tu documento. El carné no es un documento de identidad.

@@ -38,7 +38,7 @@ export function Marcador({ estado, className }: { estado: EstadoPaso; className?
         // --ga-verde-borde-pendiente (antes --ga-gris-circulo, sin tinte).
         estado === "actual"
           ? "border-6 border-ga-ambar bg-ga-ambar-fondo"
-          : "border-2 border-ga-verde-borde-pendiente bg-white",
+          : "border-2 border-ga-verde-borde-pendiente bg-ga-superficie",
         className,
       )}
     />

@@ -99,7 +99,7 @@ export function CamposSolicitud({
                 aria-describedby={errorPorcentaje ? "porcentaje-error" : undefined}
                 className="peer sr-only"
               />
-              <span className="flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-12 border-1.5 border-ga-borde bg-white px-1.5 py-2 text-center text-16 font-semibold leading-tight text-ga-texto transition-colors peer-checked:border-ga-verde peer-checked:bg-ga-verde-tint peer-checked:text-ga-verde peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ga-verde">
+              <span className="flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-12 border-1.5 border-ga-borde bg-ga-superficie px-1.5 py-2 text-center text-16 font-semibold leading-tight text-ga-texto transition-colors peer-checked:border-ga-verde peer-checked:bg-ga-verde-tint peer-checked:text-ga-verde peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ga-verde">
                 <span>{o.porcentaje} %</span>
                 <span className="text-13 font-semibold text-ga-texto-3">
                   <span className="sr-only">Hasta </span>

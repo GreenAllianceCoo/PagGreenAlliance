@@ -104,7 +104,7 @@ export default async function ConvenioPage({ searchParams }: { searchParams: Pro
       }
     >
       {aviso ? (
-        <p role="status" className="m-0 flex items-center gap-3 rounded-16 bg-white px-4 py-3.5 text-15 font-semibold text-ga-verde-oscuro shadow-[0_8px_24px_-12px_rgba(20,73,58,0.35)]">
+        <p role="status" className="m-0 flex items-center gap-3 rounded-16 bg-ga-superficie px-4 py-3.5 text-15 font-semibold text-ga-verde-oscuro shadow-[0_8px_24px_-12px_rgba(20,73,58,0.35)]">
           <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ga-verde text-white">
             <IconoCheck tamano={16} grosor={2.6} />
           </span>
@@ -113,7 +113,7 @@ export default async function ConvenioPage({ searchParams }: { searchParams: Pro
       ) : null}
 
       {ficha && hechos < pasos.length ? (
-        <section aria-labelledby="titulo-perfil" className="flex flex-col gap-4 rounded-24 bg-white p-5 shadow-[0_8px_24px_-14px_rgba(20,73,58,0.3)] sm:p-6">
+        <section aria-labelledby="titulo-perfil" className="flex flex-col gap-4 rounded-24 bg-ga-superficie p-5 shadow-[0_8px_24px_-14px_rgba(20,73,58,0.3)] sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-col gap-0.5">
               <h2 id="titulo-perfil" className="m-0 font-display text-20 font-semibold text-ga-navy">
@@ -181,7 +181,7 @@ export default async function ConvenioPage({ searchParams }: { searchParams: Pro
                         : "Tus productos o servicios en imágenes o en un PDF."}
                   </span>
                 </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-white" aria-hidden="true">
+                <div className="h-1.5 overflow-hidden rounded-full bg-ga-superficie" aria-hidden="true">
                   <div className={cx("h-full rounded-full", tono.barra)} style={{ width: `${(activas[tipo] / TOPE_POR_TIPO[tipo]) * 100}%` }} />
                 </div>
                 {lleno ? null : (
@@ -225,7 +225,7 @@ export default async function ConvenioPage({ searchParams }: { searchParams: Pro
             No pudimos cargar tus publicaciones. Recarga la página.
           </p>
         ) : publicaciones.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 rounded-24 border-2 border-dashed border-ga-verde-borde-pendiente bg-white px-6 py-10 text-center">
+          <div className="flex flex-col items-center gap-3 rounded-24 border-2 border-dashed border-ga-verde-borde-pendiente bg-ga-superficie px-6 py-10 text-center">
             <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-full bg-ga-verde-tint text-ga-verde">
               <IconoMegafono tamano={26} />
             </span>
@@ -245,7 +245,7 @@ export default async function ConvenioPage({ searchParams }: { searchParams: Pro
                 <li key={p.id}>
                   <Link
                     href={`/convenio/${p.id}`}
-                    className="flex h-full flex-col gap-3 rounded-24 bg-white p-3.5 text-inherit no-underline shadow-[0_6px_20px_-14px_rgba(20,73,58,0.35)] transition-shadow hover:shadow-[inset_0_0_0_1.5px_var(--ga-verde),0_10px_24px_-14px_rgba(20,73,58,0.45)] sm:p-4"
+                    className="flex h-full flex-col gap-3 rounded-24 bg-ga-superficie p-3.5 text-inherit no-underline shadow-[0_6px_20px_-14px_rgba(20,73,58,0.35)] transition-shadow hover:shadow-[inset_0_0_0_1.5px_var(--ga-verde),0_10px_24px_-14px_rgba(20,73,58,0.45)] sm:p-4"
                   >
                     <div className="flex items-center gap-3 sm:gap-4">
                       <div className={cx("flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-16 sm:h-20 sm:w-20", tono.fondo)}>

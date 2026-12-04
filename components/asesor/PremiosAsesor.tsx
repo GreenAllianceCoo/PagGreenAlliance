@@ -32,7 +32,7 @@ export function PremiosAsesor({ premios, registrarClic }: Props) {
   if (!premios) return null;
 
   return (
-    <section aria-labelledby="premios-titulo" className="flex flex-col gap-3.5 rounded-20 bg-white p-5 lg:rounded-26 lg:px-6 lg:py-6">
+    <section aria-labelledby="premios-titulo" className="flex flex-col gap-3.5 rounded-20 bg-ga-superficie p-5 lg:rounded-26 lg:px-6 lg:py-6">
       <h2 id="premios-titulo" className="m-0 text-14 font-semibold text-ga-texto-3">
         Premios
       </h2>
@@ -56,7 +56,7 @@ export function PremiosAsesor({ premios, registrarClic }: Props) {
                     p.estado === "ganado_por_mi"
                       ? "bg-ga-verde-claro text-ga-verde-oscuro"
                       : p.estado === "ya_ganado"
-                        ? "bg-white text-ga-texto-3"
+                        ? "bg-ga-superficie text-ga-texto-3"
                         : "bg-ga-ambar-fondo text-ga-ambar-texto",
                   )}
                 >

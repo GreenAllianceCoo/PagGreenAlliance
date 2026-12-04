@@ -39,7 +39,7 @@ function Bloque({
   children: ReactNode;
 }) {
   return (
-    <section aria-labelledby={`${id}-titulo`} id={id} className="flex scroll-mt-6 flex-col gap-4 rounded-24 bg-white p-5 shadow-[0_8px_24px_-16px_rgba(20,73,58,0.35)] sm:p-6">
+    <section aria-labelledby={`${id}-titulo`} id={id} className="flex scroll-mt-6 flex-col gap-4 rounded-24 bg-ga-superficie p-5 shadow-[0_8px_24px_-16px_rgba(20,73,58,0.35)] sm:p-6">
       <div className="flex items-start gap-3">
         <span aria-hidden="true" className={cx("flex h-11 w-11 shrink-0 items-center justify-center rounded-14", tono)}>
           {icono}
@@ -231,7 +231,7 @@ export function FormularioEmpresa({ ficha }: { ficha: FichaConvenio }) {
           </div>
         </Bloque>
 
-        <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 bg-ga-fondo-suave/95 px-4 py-3 backdrop-blur sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:rounded-20 sm:bg-white sm:px-5 sm:shadow-[0_8px_24px_-12px_rgba(20,73,58,0.35)]">
+        <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 bg-ga-fondo-suave/95 px-4 py-3 backdrop-blur sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:rounded-20 sm:bg-ga-superficie sm:px-5 sm:shadow-[0_8px_24px_-12px_rgba(20,73,58,0.35)]">
           <span className="text-14 text-ga-texto-2">Los cambios se ven al instante en la ficha de los asociados.</span>
           <Button type="submit" disabled={guardando} className="sm:w-auto sm:px-8">
             {guardando ? "Guardando…" : "Guardar cambios"}
@@ -240,7 +240,7 @@ export function FormularioEmpresa({ ficha }: { ficha: FichaConvenio }) {
       </div>
 
       <aside aria-label="Vista previa" className="flex flex-col gap-3 lg:sticky lg:top-6">
-        <div className="flex flex-col gap-4 overflow-hidden rounded-24 bg-white p-5 shadow-[0_12px_32px_-16px_rgba(20,73,58,0.45)]">
+        <div className="flex flex-col gap-4 overflow-hidden rounded-24 bg-ga-superficie p-5 shadow-[0_12px_32px_-16px_rgba(20,73,58,0.45)]">
           <span className="self-start rounded-full bg-ga-ambar-fondo px-3 py-1 text-13 font-semibold text-ga-ambar-texto">
             Vista previa · así te ven los asociados
           </span>
@@ -249,7 +249,7 @@ export function FormularioEmpresa({ ficha }: { ficha: FichaConvenio }) {
               <ImagenCompatible
                 src={logoVista}
                 claseMarco="shrink-0"
-                className="h-16 w-16 shrink-0 rounded-12 bg-white object-contain p-1 shadow-[inset_0_0_0_1px_var(--ga-linea)]"
+                className="h-16 w-16 shrink-0 rounded-12 bg-ga-superficie object-contain p-1 shadow-[inset_0_0_0_1px_var(--ga-linea)]"
               />
             ) : (
               <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-12 bg-ga-verde-claro font-display text-20 font-semibold text-ga-verde">

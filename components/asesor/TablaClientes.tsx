@@ -85,7 +85,7 @@ export function TablaClientes({ filas }: TablaClientesProps) {
       {/* < lg: tarjetas blancas sueltas dentro de la misma tarjeta contenedora. */}
       <ul className="m-0 flex list-none flex-col gap-2.5 p-0 lg:hidden">
         {filas.map((fila) => (
-          <li key={idFilaResumen(fila)} className="flex flex-col gap-2 rounded-20 bg-white p-3.5">
+          <li key={idFilaResumen(fila)} className="flex flex-col gap-2 rounded-20 bg-ga-superficie p-3.5">
             <strong className="text-16 font-semibold text-ga-texto">{fila.nombre}</strong>
             <span className="text-14 tabular-nums text-ga-texto-3">
               {fila.cedula} · {fila.grado}
@@ -107,7 +107,7 @@ export function TablaClientes({ filas }: TablaClientesProps) {
 /** «Nadie en este estado por ahora» (pieza 2c): mismo tono motivador que el resto del sitio. */
 function EstadoVacio() {
   return (
-    <div className="flex items-center gap-5 rounded-20 bg-white p-6 lg:gap-6 lg:rounded-none lg:bg-transparent lg:p-9">
+    <div className="flex items-center gap-5 rounded-20 bg-ga-superficie p-6 lg:gap-6 lg:rounded-none lg:bg-transparent lg:p-9">
       <span
         aria-hidden="true"
         className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[58%_42%_55%_45%/48%_58%_42%_52%] bg-ga-verde-claro lg:h-[72px] lg:w-[72px]"

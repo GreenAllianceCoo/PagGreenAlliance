@@ -69,7 +69,7 @@ function LogoTarjeta({ convenio }: { convenio: Convenio }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-28 w-full items-center justify-center overflow-hidden rounded-16 bg-ga-fondo-suave sm:h-32 xl:h-36"
+      className={`flex h-28 w-full items-center justify-center overflow-hidden rounded-16 bg-ga-fondo-suave sm:h-32 xl:h-36 ${convenio.logoUrl ? "ga-fondo-logo" : ""}`}
     >
       {convenio.logoUrl ? (
         // Alto fijo igual al del cuadro, sin `h-full`: en Safari viejo (Mac antiguos) la
@@ -209,7 +209,7 @@ function DetalleConvenio({
               href={convenio.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-12.5 items-center justify-center gap-2.5 rounded-full border-1.5 border-ga-navy bg-white px-5.5 text-14 font-semibold text-ga-navy no-underline transition-colors duration-250 hover:bg-ga-fondo-suave hover:text-ga-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:text-15"
+              className="flex h-12.5 items-center justify-center gap-2.5 rounded-full border-1.5 border-ga-navy bg-ga-superficie px-5.5 text-14 font-semibold text-ga-navy no-underline transition-colors duration-250 hover:bg-ga-fondo-suave hover:text-ga-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:text-15"
             >
               <IconoWhatsapp tamano={18} />
               Escribir por WhatsApp
@@ -246,7 +246,7 @@ export function ListaConvenios({ convenios, variante, publicaciones }: ListaConv
               type="button"
               aria-haspopup="dialog"
               onClick={() => setAbierto(convenio)}
-              className="group flex flex-col gap-2.5 rounded-24 bg-white p-4 text-left transition duration-300 ease-ga hover:-translate-y-1 hover:bg-ga-verde-tint hover:shadow-[0_14px_30px_-18px_rgba(20,33,43,0.35)] active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:rounded-28 lg:p-5 xl:gap-3 xl:p-6"
+              className="group flex flex-col gap-2.5 rounded-24 bg-ga-superficie p-4 text-left transition duration-300 ease-ga hover:-translate-y-1 hover:bg-ga-verde-tint hover:shadow-[0_14px_30px_-18px_rgba(20,33,43,0.35)] active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:rounded-28 lg:p-5 xl:gap-3 xl:p-6"
             >
               <LogoTarjeta convenio={convenio} />
               <span className="mt-1.5 text-13 font-semibold text-ga-verde xl:text-14">
@@ -268,7 +268,7 @@ export function ListaConvenios({ convenios, variante, publicaciones }: ListaConv
               type="button"
               aria-haspopup="dialog"
               onClick={() => setAbierto(convenio)}
-              className="flex items-center gap-2.5 rounded-12 border border-ga-borde-tarjeta bg-white p-3 text-left text-14 font-semibold text-ga-texto transition-colors duration-250 hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
+              className="flex items-center gap-2.5 rounded-12 border border-ga-borde-tarjeta bg-ga-superficie p-3 text-left text-14 font-semibold text-ga-texto transition-colors duration-250 hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
             >
               <LogoMarca convenio={convenio} tamano={32} />
               {convenio.nombreCorto}

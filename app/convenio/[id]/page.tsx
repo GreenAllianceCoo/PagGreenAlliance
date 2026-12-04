@@ -41,7 +41,7 @@ export default async function PublicacionPage({ params }: { params: Promise<{ id
         </div>
       }
     >
-      <div className="flex flex-col gap-6 rounded-24 bg-white p-5 shadow-[0_8px_24px_-16px_rgba(20,73,58,0.35)] sm:p-6">
+      <div className="flex flex-col gap-6 rounded-24 bg-ga-superficie p-5 shadow-[0_8px_24px_-16px_rgba(20,73,58,0.35)] sm:p-6">
         <div className="max-w-md">
           <LineaEstadoPublicacion
             estado={estado}
