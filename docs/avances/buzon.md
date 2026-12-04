@@ -11,9 +11,3 @@ Formato (copiar debajo de la línea, uno por tarea):
 - Qué se hizo: una o dos frases.
 - Bloqueos o trabajo nuevo: qué falta, de quién, o «ninguno».
 ```
-
-## 2026-12-04 · sesión principal (animaciones)
-- Actividades: P-animaciones (pendiente suelto, pedido de Sebas)
-- Estado: En curso (PR abierto, falta que Sebas lo revise y lo fusione)
-- Qué se hizo: sistema de movimiento común en todo el sitio: transiciones de 250 ms con la curva de la casa por defecto, animaciones de entrada/ventanas/hojas más pausadas (300–650 ms), aparición suave al hacer scroll en la landing y Quiénes somos, fundido al cambiar de página, desplegables con fundido, botones con leve hundido al presionar y tarjetas de convenio que se elevan al pasar el mouse. Respeta prefers-reduced-motion y funciona sin JavaScript.
-- Bloqueos o trabajo nuevo: que Sebas lo pruebe en un Mac antiguo (Safari viejo) antes de fusionar.
