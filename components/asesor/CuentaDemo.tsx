@@ -5,11 +5,13 @@ import Link from "next/link";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { ListaConvenios } from "@/components/pantallas/ListaConvenios";
-import { IconoCheck, IconoVolver } from "@/components/ui/Iconos";
+import { IconoCheck, IconoConvenios, IconoMas, IconoVolver } from "@/components/ui/Iconos";
 import { CarneVirtual } from "@/components/ui/CarneVirtual";
 import { CamposSolicitud, formatoCOP } from "@/components/cuenta/CamposSolicitud";
 import { TarjetaTope } from "@/components/cuenta/TarjetaTope";
 import { EncabezadoAsesor } from "@/components/asesor/EncabezadoAsesor";
+import { TarjetaReferidos, type DatosTarjetaReferidos } from "@/components/cuenta/TarjetaReferidos";
+import { SorteoDelMes, type SorteoDelMesProps } from "@/components/sorteo/SorteoDelMes";
 import { MONTO_MINIMO, opcionesCredito, type OpcionCredito, type PorcentajeCredito } from "@/lib/credito";
 import type { Convenio } from "@/lib/convenios";
 import {
@@ -23,6 +25,19 @@ import {
 } from "@/lib/asesor/datosDemo";
 import { TEXTO_SIN_CUPO_CORTO, type GradoCatalogo } from "@/lib/gradosCatalogo";
 import type { CodigoInstitucion } from "@/lib/validaciones/instituciones";
+
+/**
+ * /admin/demo (pedido de Sebas, 2026-12-04): además del simulador, la demo se
+ * ve como /cuenta del asociado: nombre y foto de Quiénes somos del admin en el
+ * carné, sorteo, cuadro de referidos y banda del ganador. Nada se guarda.
+ */
+export type VistaAsociadoDemo = {
+  nombre: string;
+  fotoUrl: string;
+  sorteo: SorteoDelMesProps;
+  referidos: DatosTarjetaReferidos | null;
+  ganadorSorteo: { mesTexto: string; grado: string; nombre: string } | null;
+};
 
 type CuentaDemoProps = {
   nombreAsesor: string;
@@ -45,6 +60,8 @@ type CuentaDemoProps = {
    */
   tituloDemo?: string;
   subtituloDemo?: string;
+  /** Solo /admin/demo: lo que hace que la demo se vea como /cuenta del asociado. */
+  vistaAsociado?: VistaAsociadoDemo;
 };
 
 const VOLVER_ASESOR = { href: "/asesor", texto: "Volver a Mis clientes" };
@@ -66,7 +83,9 @@ export function CuentaDemo({
   volver = VOLVER_ASESOR,
   tituloDemo = "Modo demostración",
   subtituloDemo = "Nada de lo que hagas aquí se guarda",
+  vistaAsociado,
 }: CuentaDemoProps) {
+  const nombreTitular = vistaAsociado?.nombre ?? CLIENTE_DEMO.nombre;
   const sinDatos = paquetesPorGrado === null || catalogoGrados.length === 0;
   // §13.3: la institución define los grados; el grado define el cupo (por su grupo de crédito).
   const [institucion, setInstitucion] = useState<CodigoInstitucion>("policia");
@@ -136,7 +155,7 @@ export function CuentaDemo({
         </span>
         <Link
           href={volver.href}
-          className="inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-ga-texto px-4 text-14 font-semibold text-white no-underline"
+          className="inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-ga-texto px-4 text-14 font-semibold text-ga-fondo-suave no-underline"
         >
           Salir de la demo
         </Link>
@@ -154,8 +173,21 @@ export function CuentaDemo({
             <IconoVolver tamano={22} grosor={1.8} />
           </Link>
           {/* Fase 2: el título es el nombre, sin saludo. */}
-          <h1 className="m-0 font-display text-30 font-semibold text-ga-navy lg:text-44">{CLIENTE_DEMO.nombre}</h1>
+          <h1 className="m-0 font-display text-30 font-semibold text-ga-navy lg:text-44">{nombreTitular}</h1>
         </div>
+
+        {vistaAsociado?.ganadorSorteo ? (
+          <p
+            role="status"
+            className="m-0 flex items-center gap-2.5 rounded-20 bg-ga-ambar-fondo px-4 py-3 text-15 font-semibold text-ga-ambar-texto lg:px-5 lg:text-16"
+          >
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-ga-ambar" />
+            <span>
+              Ganador del sorteo de {vistaAsociado.ganadorSorteo.mesTexto}: {vistaAsociado.ganadorSorteo.grado}{" "}
+              {vistaAsociado.ganadorSorteo.nombre}
+            </span>
+          </p>
+        ) : null}
 
         <div className="flex flex-col gap-4 rounded-28 bg-ga-superficie p-5 lg:flex-row lg:gap-6 lg:p-6">
           {/* Selector segmentado Policía / Ejército: radios nativos (flechas del teclado y lector de pantalla). */}
@@ -286,6 +318,28 @@ export function CuentaDemo({
               tope={sinCupo ? TEXTO_SIN_CUPO_CORTO : formatoCOP(tope)}
               etiqueta={`Tope disponible para el grado ${nombreGrado}`}
             />
+            {vistaAsociado ? (
+              // Mismos accesos de /cuenta (Cuenta.tsx, ColumnaLateral); «Nueva solicitud» abre el simulador.
+              <nav aria-label="Accesos" className="grid grid-cols-2 gap-3 lg:grid-cols-1">
+                <button
+                  type="button"
+                  onClick={() => setMostrarFormulario(true)}
+                  disabled={sinDatos || sinCupo}
+                  className="flex flex-col gap-2.5 rounded-16 bg-ga-superficie p-4.5 text-left text-15 font-semibold text-ga-texto hover:bg-ga-verde-tint disabled:cursor-not-allowed disabled:bg-ga-linea-suave disabled:text-ga-deshabilitado-texto lg:flex-row lg:items-center lg:gap-3 lg:p-5 lg:text-16"
+                >
+                  <IconoMas grosor={1.8} className="text-ga-verde" />
+                  Nueva solicitud
+                </button>
+                <a
+                  href="#convenios-ejemplo"
+                  className="flex flex-col gap-2.5 rounded-16 bg-ga-superficie p-4.5 text-15 font-semibold text-ga-texto no-underline hover:bg-ga-verde-tint lg:hidden"
+                >
+                  <IconoConvenios grosor={1.8} className="text-ga-verde" />
+                  Convenios
+                </a>
+                <SorteoDelMes {...vistaAsociado.sorteo} />
+              </nav>
+            ) : null}
             <ButtonLink href={volver.href} variante="terciario" className="gap-2">
               {volver.texto}
             </ButtonLink>
@@ -297,7 +351,8 @@ export function CuentaDemo({
 
         {/* Carné (pieza 2b/3u): el mismo de /cuenta, con los datos de ejemplo. */}
         <CarneVirtual
-          nombre={CLIENTE_DEMO.nombre}
+          nombre={nombreTitular}
+          fotoUrl={vistaAsociado?.fotoUrl ?? null}
           cedula={CLIENTE_DEMO.cedula}
           grado={nombreGrado}
           institucion={INSTITUCIONES_DEMO.find((i) => i.codigo === institucion)?.nombre}
@@ -306,11 +361,14 @@ export function CuentaDemo({
           hrefConvenios="#convenios-ejemplo"
         />
 
+        {vistaAsociado?.referidos ? <TarjetaReferidos datos={vistaAsociado.referidos} demo /> : null}
+
         <section id="convenios-ejemplo" className="flex flex-col gap-4 rounded-28 bg-ga-superficie p-5 lg:px-8 lg:py-7">
-          <h2 className="m-0 font-display text-18 font-semibold lg:text-22">Convenios</h2>
+          <h2 className="m-0 font-display text-18 font-semibold lg:text-22">{vistaAsociado ? "Tus convenios" : "Convenios"}</h2>
           <ListaConvenios convenios={convenios} variante="cuenta" />
         </section>
 
+        {vistaAsociado ? null : (
         <section className="flex flex-col gap-4 rounded-28 bg-ga-superficie p-5 lg:px-8 lg:py-7">
           <h2 className="m-0 font-display text-18 font-semibold lg:text-22">Datos del cliente (ejemplo)</h2>
           <dl className="m-0 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -330,6 +388,7 @@ export function CuentaDemo({
             </div>
           </dl>
         </section>
+        )}
       </main>
     </div>
   );

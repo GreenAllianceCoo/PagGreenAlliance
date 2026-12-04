@@ -118,6 +118,8 @@ export type SorteoDelMesProps = {
    * esto sea siempre `false` en producción.
    */
   demo?: boolean;
+  /** Abrir el modal al cargar (por defecto, solo en la vista previa `demo`). /admin/demo lo deja cerrado. */
+  abiertoInicial?: boolean;
 };
 
 type Paso = "inicio" | "confirmar" | "celebracion";
@@ -130,6 +132,7 @@ export function SorteoDelMes({
   numeroInicial,
   correoEnmascarado: correoEnmascaradoInicial = null,
   demo = false,
+  abiertoInicial = demo,
 }: SorteoDelMesProps) {
   const router = useRouter();
   const yaParticipaba = estadoInicial === "confirmada";
@@ -139,7 +142,7 @@ export function SorteoDelMes({
   const yaEnviada = estadoInicial === "enviada";
   const puedeAbrir = demo || ventanaAbierta || yaParticipaba || yaEnviada;
 
-  const [abierto, setAbierto] = useState(demo);
+  const [abierto, setAbierto] = useState(abiertoInicial);
   const [paso, setPaso] = useState<Paso>(yaParticipaba ? "celebracion" : yaEnviada ? "confirmar" : "inicio");
   // Solo se anima la celebración justo después de confirmar en esta sesión;
   // si el modal se abre directo en «ya estás participando», queda quieta.
@@ -369,6 +372,11 @@ export function SorteoDelMes({
                 <p className="m-0 text-15 leading-150 text-ga-texto-2">
                   Escríbelo aquí para confirmar tu participación.
                 </p>
+                {demo ? (
+                  <p className="m-0 rounded-10 bg-ga-ambar-fondo px-3 py-2 text-14 font-semibold text-ga-ambar-texto">
+                    Demostración: no se envía ningún correo. Escribe {CODIGO_DEMO}.
+                  </p>
+                ) : null}
                 <form action={accionConfirmar} className="flex w-full flex-col items-center gap-4">
                   <OtpInput name="numero" valores={digitos} onCambio={setDigitos} error={estadoConfirmar.error} />
                   <Button
