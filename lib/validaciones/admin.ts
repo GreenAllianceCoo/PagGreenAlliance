@@ -7,6 +7,7 @@ import { diasEntre, esFechaISO, hoyBogota } from "@/lib/fechas";
 import { ESTADOS_PROCESO } from "@/lib/procesoEjecutivo";
 import { cuentaNominaResuelta, reglasCuentaNomina } from "./afiliacion";
 import { esquemaCedula, esquemaCorreo, MENSAJES, normalizarCelular, textoDe } from "./comunes";
+import { MAX_DESCRIPCION_PUBLICA } from "@/lib/equipo/fotos";
 import { correoInstitucionalValido, MENSAJE_DOMINIO_INSTITUCIONAL } from "./dominiosInstitucionales";
 import type { CodigoInstitucion } from "./instituciones";
 
@@ -715,3 +716,48 @@ export const esquemaQuitarDocumentoProceso = z.object({
   documentoId: z.uuid({ error: "Falta el documento." }),
   motivo: esquemaMotivoAdmin,
 });
+
+// ---------------------------------------------------------------------------
+// Editar y eliminar a alguien del equipo (pedido de Sebas, 2026-12-04)
+// ---------------------------------------------------------------------------
+
+/** «Editar» un asesor o secretario: nombre, celular, descripción y si aparece en «Quiénes somos». */
+export const esquemaEditarAsesor = z.object({
+  perfilId: z.uuid({ error: "Falta la persona." }),
+  nombre: esquemaNombreAsociado,
+  telefono: esquemaTelefonoAsociado,
+  descripcion: z
+    .string()
+    .transform((v) => v.trim().replace(/[ \t]+/g, " "))
+    .pipe(
+      z
+        .string()
+        .max(MAX_DESCRIPCION_PUBLICA, { error: `La descripción puede tener máximo ${MAX_DESCRIPCION_PUBLICA} caracteres.` }),
+    ),
+  mostrar: z.enum(["true", "false"]).transform((v) => v === "true"),
+  quitarFoto: z.enum(["true", "false"]).transform((v) => v === "true"),
+});
+export type CampoEditarAsesor = "perfilId" | "nombre" | "telefono" | "descripcion" | "mostrar" | "foto";
+
+export function leerFormularioEditarAsesor(formData: FormData) {
+  return {
+    perfilId: textoDe(formData, "perfilId"),
+    nombre: textoDe(formData, "nombre"),
+    telefono: textoDe(formData, "telefono"),
+    descripcion: textoDe(formData, "descripcion"),
+    mostrar: formData.get("mostrar") === "on" || formData.get("mostrar") === "true" ? "true" : "false",
+    quitarFoto: textoDe(formData, "quitarFoto") === "true" ? "true" : "false",
+  };
+}
+
+/** «Eliminar» un asesor o secretario: a quién pasan sus clientes (vacío = sin asesor) y motivo. */
+export const esquemaEliminarAsesor = z.object({
+  perfilId: z.uuid({ error: "Falta la persona." }),
+  reasignarA: z
+    .string()
+    .trim()
+    .transform((v) => (v === "" || v === "ninguno" ? null : v))
+    .pipe(z.union([z.null(), z.uuid({ error: "Elige a quién pasar los clientes." })])),
+  motivo: esquemaMotivoAdmin,
+});
+export type CampoEliminarAsesor = "perfilId" | "reasignarA" | "motivo";

@@ -15,6 +15,11 @@ import {
   leerFormularioEditarPago,
   type CampoEditarPagoComision,
   esquemaCrearAsesor,
+  esquemaEditarAsesor,
+  esquemaEliminarAsesor,
+  leerFormularioEditarAsesor,
+  type CampoEditarAsesor,
+  type CampoEliminarAsesor,
   esquemaPagoComision,
   leerFormularioAsesor,
   leerFormularioPagoComision,
@@ -22,6 +27,13 @@ import {
   type CampoPagoComision,
 } from "@/lib/validaciones/admin";
 import { textoDe } from "@/lib/validaciones/comunes";
+import {
+  BUCKET_FOTOS_EQUIPO,
+  PESO_MAXIMO_FOTO_EQUIPO,
+  rutaFotoEquipoValida,
+  rutaNuevaFotoEquipo,
+  tipoRealDeImagen,
+} from "@/lib/equipo/fotos";
 
 export type EstadoCrearAsesor = {
   errores?: Partial<Record<CampoCrearAsesor, string>>;
@@ -333,4 +345,152 @@ export async function anularPagoComision(_previo: EstadoAnularPago, formData: Fo
 
   revalidatePath("/admin/asesores");
   return { mensaje: "Pago anulado." };
+}
+
+// ---------------------------------------------------------------------------
+// Editar y eliminar a alguien del equipo (pedido de Sebas, 2026-12-04).
+// Migración 20261204000000_editar_eliminar_asesores.
+// ---------------------------------------------------------------------------
+
+/** Textos de admin_editar_asesor() / admin_eliminar_asesor() listos para mostrar. */
+const MENSAJES_EQUIPO_DE_LA_BASE = [
+  "No puedes editar tus propios datos; debe hacerlo otro administrador",
+  "No puedes eliminarte a ti mismo; debe hacerlo otro administrador",
+  "No encontramos a esa persona del equipo",
+  "Esta persona ya fue eliminada del equipo",
+  "Los administradores no se eliminan desde aquí",
+  "Elige a otra persona para pasarle los clientes",
+  "La persona elegida no puede atender asociados",
+  "No hay cambios para guardar",
+  "El celular debe tener 10 dígitos y empezar por 3",
+];
+
+function mensajeErrorEquipo(error: { code?: string; message?: string }, evento: string) {
+  const conocido = MENSAJES_EQUIPO_DE_LA_BASE.find((m) => error.message?.includes(m));
+  if (conocido) return `${conocido}.`;
+  // La migración todavía no está aplicada en esta base.
+  if (error.code === "PGRST202" || error.code === "42883") {
+    registrar("error", { evento: `${evento}_sin_migracion`, codigo: error.code });
+    return "Falta aplicar la actualización de la base (editar/eliminar asesores). Avisa al equipo técnico.";
+  }
+  registrar("error", { evento, codigo: error.code, mensaje: error.message });
+  return "No pudimos guardar el cambio. Intenta de nuevo.";
+}
+
+function revalidarEquipo() {
+  revalidatePath("/admin/asesores");
+  revalidatePath("/admin/historial");
+  revalidatePath("/afiliacion");
+  revalidatePath("/quienes-somos");
+}
+
+export type EstadoEditarAsesor = {
+  errores?: Partial<Record<CampoEditarAsesor, string>>;
+  error?: string;
+  mensaje?: string;
+};
+
+/**
+ * «Editar» un asesor o secretario: nombre, celular, descripción, foto y si
+ * aparece en «Quiénes somos». La foto (opcional, JPG o PNG hasta 2 MB; el
+ * navegador ya la reduce) se sube al bucket público con service role
+ * DESPUÉS de exigir admin; la RPC valida todo lo demás (no el propio, no un
+ * admin, no un retirado) y devuelve la foto anterior para borrarla.
+ */
+export async function editarAsesor(_previo: EstadoEditarAsesor, formData: FormData): Promise<EstadoEditarAsesor> {
+  const { supabase, userId } = await exigirAdmin();
+
+  const resultado = esquemaEditarAsesor.safeParse(leerFormularioEditarAsesor(formData));
+  if (!resultado.success) {
+    return { errores: erroresPorCampo<CampoEditarAsesor>(resultado.error) };
+  }
+  const datos = resultado.data;
+  if (datos.perfilId === userId) return { error: "No puedes editar tus propios datos; debe hacerlo otro administrador." };
+
+  const admin = crearClienteAdmin();
+  let rutaFoto: string | null = datos.quitarFoto ? "" : null;
+  const archivo = formData.get("foto");
+  if (archivo instanceof File && archivo.size > 0) {
+    if (archivo.size > PESO_MAXIMO_FOTO_EQUIPO) return { errores: { foto: "La foto puede pesar máximo 2 MB." } };
+    const bytes = new Uint8Array(await archivo.arrayBuffer());
+    const tipo = tipoRealDeImagen(bytes);
+    if (!tipo) return { errores: { foto: "La foto debe ser JPG o PNG." } };
+    const ruta = rutaNuevaFotoEquipo(datos.perfilId, tipo, `${Date.now().toString(36)}${crypto.randomUUID().slice(0, 6)}`);
+    const { error: errorSubida } = await admin.storage
+      .from(BUCKET_FOTOS_EQUIPO)
+      .upload(ruta, bytes, { contentType: tipo, upsert: false, cacheControl: "31536000" });
+    if (errorSubida) {
+      registrar("error", { evento: "foto_equipo_subida_fallo", mensaje: errorSubida.message });
+      return { errores: { foto: "No pudimos subir la foto. Intenta de nuevo." } };
+    }
+    rutaFoto = ruta;
+  }
+
+  const { data, error } = await supabase.rpc("admin_editar_asesor", {
+    p_perfil_id: datos.perfilId,
+    p_nombre: datos.nombre,
+    p_telefono: datos.telefono,
+    p_descripcion: datos.descripcion,
+    p_mostrar: datos.mostrar,
+    p_foto_path: rutaFoto,
+  });
+  if (error) {
+    // La foto nueva quedó huérfana: se borra.
+    if (rutaFoto) await admin.storage.from(BUCKET_FOTOS_EQUIPO).remove([rutaFoto]);
+    return { error: mensajeErrorEquipo(error, "editar_asesor_fallo") };
+  }
+
+  const fila = (Array.isArray(data) ? data[0] : data) as { foto_anterior?: string | null } | null;
+  const anterior = fila?.foto_anterior;
+  if (anterior && rutaFotoEquipoValida(anterior)) {
+    const { error: errorBorrado } = await admin.storage.from(BUCKET_FOTOS_EQUIPO).remove([anterior]);
+    if (errorBorrado) registrar("error", { evento: "foto_equipo_borrado_fallo", mensaje: errorBorrado.message });
+  }
+
+  revalidarEquipo();
+  registrar("info", { evento: "equipo_editado", perfil_id: datos.perfilId });
+  return { mensaje: "Cambios guardados." };
+}
+
+export type EstadoEliminarAsesor = {
+  errores?: Partial<Record<CampoEliminarAsesor, string>>;
+  error?: string;
+  mensaje?: string;
+};
+
+/**
+ * «Eliminar» un asesor o secretario. No borra la fila (sus pagos e historial
+ * siguen ligados): la RPC pasa sus clientes a quien elija el admin (o los
+ * deja sin asesor), lo desactiva y lo oculta de /afiliacion y «Quiénes somos».
+ */
+export async function eliminarAsesor(_previo: EstadoEliminarAsesor, formData: FormData): Promise<EstadoEliminarAsesor> {
+  const { supabase, userId } = await exigirAdmin();
+
+  const resultado = esquemaEliminarAsesor.safeParse({
+    perfilId: textoDe(formData, "perfilId"),
+    reasignarA: textoDe(formData, "reasignarA"),
+    motivo: textoDe(formData, "motivo"),
+  });
+  if (!resultado.success) {
+    return { errores: erroresPorCampo<CampoEliminarAsesor>(resultado.error) };
+  }
+  const { perfilId, reasignarA, motivo } = resultado.data;
+  if (perfilId === userId) return { error: "No puedes eliminarte a ti mismo; debe hacerlo otro administrador." };
+
+  const { data, error } = await supabase.rpc("admin_eliminar_asesor", {
+    p_perfil_id: perfilId,
+    p_reasignar_a: reasignarA,
+    p_motivo: motivo,
+  });
+  if (error) return { error: mensajeErrorEquipo(error, "eliminar_asesor_fallo") };
+
+  revalidarEquipo();
+  registrar("info", { evento: "equipo_eliminado", perfil_id: perfilId, clientes_movidos: data });
+  const movidos = typeof data === "number" ? data : 0;
+  return {
+    mensaje:
+      movidos === 0
+        ? "Eliminado del equipo."
+        : `Eliminado del equipo. ${movidos} ${movidos === 1 ? "cliente pasó" : "clientes pasaron"} ${reasignarA ? "a su nuevo asesor" : "a quedar sin asesor"}.`,
+  };
 }

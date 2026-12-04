@@ -25,7 +25,7 @@ export default async function HistorialEquipoPage({ searchParams }: { searchPara
   const filtros = esquemaFiltrosHistorial.parse(await searchParams);
   const [{ eventos, total, error }, { personas }] = await Promise.all([
     cargarHistorialEquipo(supabase, filtros),
-    listarEquipo(supabase),
+    listarEquipo(supabase, { incluirRetirados: true }),
   ]);
   // Quienes pueden aparecer como autores: admins, secretarios y asesores.
   const autores = personas;
