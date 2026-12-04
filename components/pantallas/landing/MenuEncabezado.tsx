@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { BotonTema } from "@/components/ui/BotonTema";
 
 type EnlaceMenu = {
   etiqueta: string;
   href: string;
-  /** Solo en celular: ahí el encabezado no tiene espacio para «Ingresar». */
-  soloCelular?: boolean;
 };
 
 const ENLACES_MENU: EnlaceMenu[] = [
@@ -15,7 +14,6 @@ const ENLACES_MENU: EnlaceMenu[] = [
   { etiqueta: "Cómo funciona", href: "#c-como-funciona" },
   { etiqueta: "Convenios", href: "#c-convenios" },
   { etiqueta: "¿Quiénes somos?", href: "/quienes-somos" },
-  { etiqueta: "Ingresar", href: "/ingresar", soloCelular: true },
 ];
 
 function IconoHamburguesa({ abierto }: { abierto: boolean }) {
@@ -90,7 +88,7 @@ export function MenuEncabezado({ desdePagina = false }: { desdePagina?: boolean 
               key={enlace.etiqueta}
               className={`transition-all duration-300 ease-ga motion-reduce:transition-none ${
                 abierto ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
-              } ${enlace.soloCelular ? "mt-1 border-t border-ga-linea pt-1 sm:hidden" : ""}`}
+              }`}
               style={{ transitionDelay: abierto ? `${60 + indice * 45}ms` : "0ms" }}
             >
               {enlace.href.startsWith("#") ? (
@@ -112,6 +110,16 @@ export function MenuEncabezado({ desdePagina = false }: { desdePagina?: boolean 
               )}
             </li>
           ))}
+          {/* Celular: el sol/luna vive aquí para que el encabezado tenga espacio
+              para Ingresar y Afíliate (pedido de Sebas). */}
+          <li
+            className={`mt-1 border-t border-ga-linea pt-1 transition-all duration-300 ease-ga motion-reduce:transition-none sm:hidden ${
+              abierto ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
+            }`}
+            style={{ transitionDelay: abierto ? `${60 + ENLACES_MENU.length * 45}ms` : "0ms" }}
+          >
+            <BotonTema variante="fila" />
+          </li>
         </ul>
       </div>
     </div>

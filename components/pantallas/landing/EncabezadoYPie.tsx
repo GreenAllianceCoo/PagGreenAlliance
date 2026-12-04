@@ -26,18 +26,19 @@ export function EncabezadoSitio({ desdePagina = false }: { desdePagina?: boolean
             final, donde cae la vista) e Ingresar pasa a secundario. El sol/luna
             cambia entre modo claro y oscuro. */}
         <nav aria-label="Principal" className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 lg:gap-3">
-          <BotonTema />
+          {/* En celular el sol/luna va en el menú ☰ (MenuEncabezado). */}
+          <BotonTema className="hidden sm:inline-flex" />
           {/* Con sesión activa, proxy.ts redirige /ingresar → /cuenta. En
-              celular no cabe junto al logo: va en el menú (MenuEncabezado). */}
+              celular es un enlace de texto para que quepa junto a Afíliate. */}
           <Link
             href="/ingresar"
-            className="hidden h-11 items-center rounded-full border-1.5 border-ga-linea px-4 text-15 font-semibold text-ga-navy no-underline hover:border-ga-verde hover:text-ga-verde active:scale-[.97] sm:inline-flex lg:h-12 lg:px-5 lg:text-16"
+            className="inline-flex h-10 items-center rounded-full px-1.5 text-14 font-semibold text-ga-navy no-underline hover:text-ga-verde active:scale-[.97] sm:h-11 sm:border-1.5 sm:border-ga-linea sm:px-4 sm:text-15 sm:hover:border-ga-verde lg:h-12 lg:px-5 lg:text-16"
           >
             Ingresar
           </Link>
           <Link
             href="/afiliacion"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ga-verde px-4 text-14 font-semibold text-white no-underline shadow-[0_8px_20px_-10px_rgba(30,102,82,0.8)] transition duration-250 ease-ga hover:bg-ga-verde-oscuro active:scale-[.97] sm:h-11 sm:px-5 sm:text-15 lg:h-12 lg:px-6 lg:text-16"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ga-verde px-3.5 text-14 font-semibold text-white no-underline shadow-[0_8px_20px_-10px_rgba(30,102,82,0.8)] transition duration-250 ease-ga hover:bg-ga-verde-oscuro active:scale-[.97] sm:h-11 sm:px-5 sm:text-15 lg:h-12 lg:px-6 lg:text-16"
           >
             Afíliate
             <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="hidden sm:block">
