@@ -1,6 +1,6 @@
 # Green Alliance — pendientes
 
-Actualizado: 4-dic-2026 (animaciones más suaves en todo el sitio, PR #42, falta revisarlo en un Mac antiguo y fusionar; editar y eliminar asesores desde el admin y «Quiénes somos» conectado a la base, PR #40; falta aplicar la migración 20261204000000; faltan textos y fotos de la Mesa Directiva).
+Actualizado: 4-dic-2026 (modo oscuro del sitio, código de referido en la ficha del asociado y registro de cambios completo en /admin/registro; falta aplicar las migraciones 20261204100000 y 20261204200000 y fusionar los PR; animaciones, PR #42; editar y eliminar asesores, PR #40).
 
 ## Dónde quedamos
 
