@@ -97,6 +97,9 @@ const config: Config = {
           "rosa": "var(--ga-admin-rosa)",
           "rosa-fondo": "var(--ga-admin-rosa-fondo)",
           "gris-fondo": "var(--ga-admin-gris-fondo)",
+          // Series de las gráficas del Resumen (validadas para daltonismo sobre --ga-admin-superficie).
+          "serie-1": "var(--ga-admin-serie-1)",
+          "serie-2": "var(--ga-admin-serie-2)",
         },
       },
       // Modo oscuro (dic-2026): el navy y los verdes se usan como TINTA (texto,
@@ -274,6 +277,11 @@ const config: Config = {
           from: { transform: "scaleX(0)" },
           to: { transform: "scaleX(1)" },
         },
+        // Gráficas de tendencia del Resumen: la barra crece desde abajo.
+        "ga-barra-y": {
+          from: { transform: "scaleY(0)" },
+          to: { transform: "scaleY(1)" },
+        },
         "ga-tarjeta-entra": {
           from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
@@ -350,6 +358,7 @@ const config: Config = {
         "ga-trazo": "ga-trazo 500ms cubic-bezier(.2,.7,.2,1) both",
         "ga-aparecer": "ga-aparecer 300ms cubic-bezier(.2,.7,.2,1) both",
         "ga-barra": "ga-barra 600ms cubic-bezier(.2,.7,.2,1) both",
+        "ga-barra-y": "ga-barra-y 600ms cubic-bezier(.2,.7,.2,1) both",
         "ga-tarjeta-entra": "ga-tarjeta-entra 500ms cubic-bezier(.2,.7,.2,1) both",
         "ga-fila-entra": "ga-fila-entra 400ms cubic-bezier(.2,.7,.2,1) both",
         "ga-toast": "ga-toast 320ms cubic-bezier(.2,.7,.2,1) both",
