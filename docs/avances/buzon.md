@@ -11,3 +11,9 @@ Formato (copiar debajo de la línea, uno por tarea):
 - Qué se hizo: una o dos frases.
 - Bloqueos o trabajo nuevo: qué falta, de quién, o «ninguno».
 ```
+
+## 2026-12-09 · sesión principal
+- Actividades: buscador Ctrl+K en el admin (función 4 del plan aprobado)
+- Estado: En curso
+- Qué se hizo: buscador con Ctrl+K / ⌘K (y lupa en celular) que encuentra secciones, asociados, solicitudes de afiliación, equipo y convenios por nombre o cédula, sin tildes; cédula enmascarada; la secretaría solo ve lo suyo. Migración 20261209100000_buscador_admin (probada en Postgres local). El PR 55 (gráficas + Excel) ya está fusionado.
+- Bloqueos o trabajo nuevo: Sebas aplica la migración 20261209100000 y fusiona el PR. Siguiente del plan: carné instalable (PWA), cuando Sebas dé la señal.

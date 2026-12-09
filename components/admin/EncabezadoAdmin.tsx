@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cerrarSesion } from "@/app/cuenta/actions";
 import { IconoSeccion } from "./IconoSeccion";
+import { BotonBuscarCelular, BuscadorAdmin } from "./BuscadorAdmin";
 import { seccionesDelRol, type Seccion } from "./secciones";
 
 type EncabezadoAdminProps = {
@@ -15,6 +16,12 @@ type EncabezadoAdminProps = {
   alertasPendientes?: number;
   /** Un secretario solo ve Resumen, Afiliaciones, Créditos y Asociados (el servidor rechaza el resto). */
   rol?: "admin" | "secretario";
+  /**
+   * Monta aquí la ventana del buscador Ctrl+K. Por defecto sí (páginas que usan
+   * solo este encabezado: /admin/demo y /admin/perfil); AdminShell la monta
+   * una sola vez por su cuenta y pasa `false` para no duplicar el atajo.
+   */
+  conBuscador?: boolean;
 };
 
 /**
@@ -28,7 +35,7 @@ type EncabezadoAdminProps = {
  * ocultan esta barra en `lg:` y usan en su lugar el menú lateral de
  * `AdminShell.tsx`.
  */
-export function EncabezadoAdmin({ nombre, seccion, alertasPendientes = 0, rol = "admin" }: EncabezadoAdminProps) {
+export function EncabezadoAdmin({ nombre, seccion, alertasPendientes = 0, rol = "admin", conBuscador = true }: EncabezadoAdminProps) {
   const secciones = seccionesDelRol(rol);
   const etiquetaRol = rol === "secretario" ? "Secretaría" : "Administrador";
   const [menuAbierto, setMenuAbierto] = useState(false);
@@ -56,6 +63,7 @@ export function EncabezadoAdmin({ nombre, seccion, alertasPendientes = 0, rol = 
     // transparentarse: es justo el efecto que ya se ve bien ahí (barra
     // oscura flotando sobre el cuerpo claro de la demo).
     <header className="relative bg-admin-menu lg:border-b lg:border-admin-borde-sutil">
+      {conBuscador ? <BuscadorAdmin rol={rol} /> : null}
       <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3 lg:h-[70px] lg:px-8 lg:py-0">
         <Link
           href="/admin"
@@ -117,7 +125,9 @@ export function EncabezadoAdmin({ nombre, seccion, alertasPendientes = 0, rol = 
           </form>
         </div>
 
-        {/* Menú «☰»: solo en celular. */}
+        {/* Lupa y menú «☰»: solo en celular. */}
+        <div className={conBuscador ? "flex items-center gap-2 lg:order-last" : "flex items-center gap-2 lg:hidden"}>
+        <BotonBuscarCelular />
         <button
           type="button"
           aria-haspopup="true"
@@ -129,6 +139,7 @@ export function EncabezadoAdmin({ nombre, seccion, alertasPendientes = 0, rol = 
           <span aria-hidden="true">☰</span>
           <span className="sr-only">Menú</span>
         </button>
+        </div>
       </div>
 
       {/* Pestañas en píldora: solo en celular, en todas las secciones (incluida /admin/demo). */}

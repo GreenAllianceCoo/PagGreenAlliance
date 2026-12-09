@@ -5,6 +5,7 @@ import { cerrarSesion } from "@/app/cuenta/actions";
 import { seccionesDelRol, type Seccion } from "./secciones";
 import { EncabezadoAdmin } from "./EncabezadoAdmin";
 import { IconoSeccion } from "./IconoSeccion";
+import { BotonBuscarMenu, BuscadorAdmin } from "./BuscadorAdmin";
 import { contarAlertasPendientes } from "@/lib/admin/alertas";
 import { createClient } from "@/lib/supabase/server";
 
@@ -59,7 +60,7 @@ export async function AdminShell({ nombre, seccion, contadorSeccionActual, rol =
   return (
     <div className="min-h-dvh bg-admin-fondo text-admin-texto lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
       <div className="lg:hidden">
-        <EncabezadoAdmin nombre={nombre} seccion={seccion} alertasPendientes={alertasPendientes} rol={rol} />
+        <EncabezadoAdmin nombre={nombre} seccion={seccion} alertasPendientes={alertasPendientes} rol={rol} conBuscador={false} />
       </div>
 
       <aside className="hidden flex-col gap-7 bg-admin-menu p-4 lg:flex">
@@ -74,7 +75,9 @@ export async function AdminShell({ nombre, seccion, contadorSeccionActual, rol =
           />
         </Link>
 
-        <nav className="flex flex-col gap-0.5 text-15 font-semibold">
+        <BotonBuscarMenu />
+
+        <nav className="-mt-3 flex flex-col gap-0.5 text-15 font-semibold">
           {secciones.map((s) => {
             const activa = s.clave === seccion;
             // «Alertas» muestra siempre cuántas hay pendientes; las demás, el contador de su lista si están activas.
@@ -128,6 +131,9 @@ export async function AdminShell({ nombre, seccion, contadorSeccionActual, rol =
           </form>
         </div>
       </aside>
+
+      {/* Una sola ventana del buscador para escritorio y celular (Ctrl+K / ⌘K). */}
+      <BuscadorAdmin rol={rol} />
 
       <main className="flex flex-col gap-5 px-4 py-5 lg:gap-5 lg:px-[30px] lg:py-[30px]">{children}</main>
     </div>
