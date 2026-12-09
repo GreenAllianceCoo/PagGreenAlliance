@@ -32,6 +32,16 @@ function capitalizar(texto: string | null | undefined): string | null {
   return texto.charAt(0).toUpperCase() + texto.slice(1).replace(/_/g, " ");
 }
 
+/** Orden por la primera columna (el nombre), alfabético en español; los vacíos al final. */
+export function ordenarPorNombre(filas: Celda[][]): Celda[][] {
+  return [...filas].sort((a, b) => {
+    const x = a[0] == null ? "" : String(a[0]);
+    const y = b[0] == null ? "" : String(b[0]);
+    if (!x !== !y) return x ? -1 : 1;
+    return x.localeCompare(y, "es", { sensitivity: "base" });
+  });
+}
+
 function numero(valor: unknown): number | null {
   if (valor === null || valor === undefined || valor === "") return null;
   const n = Number(valor);
@@ -51,16 +61,16 @@ export function tablaAsociados(filas: FilaAsociadoAdmin[]): TablaExportar {
       { titulo: "Inicio del embargo", tipo: "fecha" },
       { titulo: "Asesor", tipo: "texto" },
     ],
-    filas: filas.map((f) => [
+    filas: ordenarPorNombre(filas.map((f) => [
       f.nombre,
       f.cedula,
-      f.institucion,
+      f.institucion ?? "Sin institución",
       f.grado,
       f.activo ? "Sí" : "No",
       f.estadoProcesoTexto,
       fechaCelda(f.fechaInicioEmbargo),
       f.asesorNombre ?? "Sin asesor",
-    ]),
+    ])),
   };
 }
 
@@ -69,6 +79,8 @@ export type FilaCreditoExportar = {
   nombre: string | null;
   cedula: string | null;
   telefono: string | null;
+  institucion: string | null;
+  asesor: string | null;
   grado: string | null;
   estado: string;
   tipo_credito: string | null;
@@ -91,7 +103,9 @@ export function tablaCreditos(filas: FilaCreditoExportar[]): TablaExportar {
       { titulo: "Asociado", tipo: "texto" },
       { titulo: "Cédula", tipo: "texto" },
       { titulo: "Celular", tipo: "texto" },
+      { titulo: "Institución", tipo: "texto" },
       { titulo: "Grado", tipo: "texto" },
+      { titulo: "Asesor", tipo: "texto" },
       { titulo: "Estado", tipo: "texto" },
       { titulo: "Tipo", tipo: "texto" },
       { titulo: "Convenio", tipo: "texto" },
@@ -105,11 +119,13 @@ export function tablaCreditos(filas: FilaCreditoExportar[]): TablaExportar {
       { titulo: "Fecha de desembolso", tipo: "fecha" },
       { titulo: "Motivo de rechazo", tipo: "texto" },
     ],
-    filas: filas.map((f) => [
+    filas: ordenarPorNombre(filas.map((f) => [
       f.nombre,
       f.cedula,
       f.telefono,
+      nombreInstitucion(f.institucion) ?? f.institucion ?? "Sin institución",
       f.grado,
+      f.asesor ?? "Sin asesor",
       capitalizar(f.estado),
       f.tipo_credito === "convenio" ? "Convenio" : f.tipo_credito ? "Cooperativa" : null,
       f.convenio,
@@ -122,7 +138,7 @@ export function tablaCreditos(filas: FilaCreditoExportar[]): TablaExportar {
       fechaCelda(f.fecha_respuesta),
       fechaCelda(f.fecha_desembolso ? String(f.fecha_desembolso).slice(0, 10) : null),
       f.motivo_rechazo,
-    ]),
+    ])),
   };
 }
 
@@ -131,6 +147,7 @@ export type FilaAfiliacionExportar = {
   cedula: string;
   grado: string | null;
   institucion: string | null;
+  asesor?: string | null;
   estado: string;
   created_at: string;
 };
@@ -143,17 +160,19 @@ export function tablaAfiliaciones(filas: FilaAfiliacionExportar[]): TablaExporta
       { titulo: "Cédula", tipo: "texto" },
       { titulo: "Institución", tipo: "texto" },
       { titulo: "Grado", tipo: "texto" },
+      { titulo: "Asesor", tipo: "texto" },
       { titulo: "Estado", tipo: "texto" },
       { titulo: "Fecha de solicitud", tipo: "fecha" },
     ],
-    filas: filas.map((f) => [
+    filas: ordenarPorNombre(filas.map((f) => [
       f.nombre,
       f.cedula,
-      nombreInstitucion(f.institucion) ?? f.institucion,
+      nombreInstitucion(f.institucion) ?? f.institucion ?? "Sin institución",
       f.grado,
+      f.asesor ?? "Sin asesor",
       capitalizar(f.estado),
       fechaCelda(f.created_at),
-    ]),
+    ])),
   };
 }
 
@@ -173,7 +192,7 @@ export function tablaReferidos(filas: FilaReferente[]): TablaExportar {
       { titulo: "Bono alcanzado", tipo: "fecha" },
       { titulo: "Bono pagado", tipo: "fecha" },
     ],
-    filas: filas.map((f) => [
+    filas: ordenarPorNombre(filas.map((f) => [
       f.nombre,
       f.cedula,
       f.codigo,
@@ -185,8 +204,27 @@ export function tablaReferidos(filas: FilaReferente[]): TablaExportar {
       f.nota,
       fechaCelda(f.alcanzadoAt),
       fechaCelda(f.pagadoAt),
-    ]),
+    ])),
   };
+}
+
+/** Título del encabezado del Excel. */
+export const TITULO_LISTA: Record<ListaExportar, string> = {
+  asociados: "Lista de asociados",
+  creditos: "Lista de créditos",
+  afiliaciones: "Solicitudes de afiliación",
+  referidos: "Referidos y bonos",
+};
+
+const NOMBRE_FILTRO: Record<string, string> = { q: "Búsqueda", estado: "Estado" };
+
+/** Líneas bajo el título: quién y cuándo descargó, cuántas filas y con qué filtros. */
+export function lineasEncabezado(fecha: string, quien: string | null, filas: number, filtros: Record<string, string>): string[] {
+  const primera = `Descargado el ${fecha}${quien ? ` por ${quien}` : ""} · ${filas} ${filas === 1 ? "fila" : "filas"}`;
+  const f = Object.entries(filtros)
+    .filter(([, v]) => v)
+    .map(([k, v]) => `${NOMBRE_FILTRO[k] ?? k}: ${k === "estado" ? capitalizar(v) : v}`);
+  return [primera, f.length ? `Filtros: ${f.join(" · ")}` : "Sin filtros", "Cooperativa Green Alliance · uso interno, contiene datos personales"];
 }
 
 /** «asociados-pendientes-2026-12-04.xlsx» */
