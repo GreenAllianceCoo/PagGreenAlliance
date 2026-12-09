@@ -118,6 +118,10 @@
   --ga-admin-rosa: #ffa8cf;
   --ga-admin-rosa-fondo: rgba(255, 168, 207, 0.16);
   --ga-admin-gris-fondo: rgba(197, 210, 218, 0.12);
+  /* Series de las gráficas del Resumen: par validado (daltonismo, contraste y
+     luminosidad) sobre --ga-admin-superficie con el validador de dataviz. */
+  --ga-admin-serie-1: #9b87ea; /* violeta: lo que entra (solicitado, recibidas) */
+  --ga-admin-serie-2: #4caf85; /* verde: el resultado (desembolsado, asociados nuevos) */
 
   /* Modo oscuro (dic-2026): tinta = el mismo color usado como texto, borde o
      anillo (tailwind.config.ts → textColor/borderColor/ringColor). En modo

@@ -1,6 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { listarSolicitudesAfiliacion, esEstadoAfiliacionValido } from "@/app/admin/afiliaciones/_datos";
+import { esEstadoAfiliacionValido } from "@/app/admin/afiliaciones/_datos";
 import { filtrarAsociados, listarAsociadosConProceso } from "@/lib/admin/asociados";
 import { cargarPanelReferidos } from "@/lib/admin/referidos";
 import { registrar } from "@/lib/servidor/registro";
@@ -22,6 +22,22 @@ export type FiltrosExportar = { q?: string; estado?: string };
 export type ResultadoLista =
   | { ok: true; tabla: TablaExportar; filtros: Record<string, string>; detalle: string | null }
   | { ok: false };
+
+/** Nombres de asesores por id (una sola consulta). Si falla, la columna sale vacía en vez de tumbar la descarga. */
+async function nombresPorId(supabase: SupabaseClient, ids: (string | null | undefined)[]): Promise<Map<string, string>> {
+  const unicos = [...new Set(ids.filter((x): x is string => !!x))];
+  const mapa = new Map<string, string>();
+  if (!unicos.length) return mapa;
+  const { data, error } = await supabase.from("perfiles").select("id, nombre_completo").in("id", unicos);
+  if (error) {
+    registrar("error", { evento: "exportar_nombres_asesor_fallo", codigo: error.code, mensaje: error.message });
+    return mapa;
+  }
+  for (const f of (data ?? []) as { id: string; nombre_completo: string | null }[]) {
+    if (f.nombre_completo) mapa.set(f.id, f.nombre_completo);
+  }
+  return mapa;
+}
 
 /**
  * Carga una lista del admin con los MISMOS loaders y filtros de su página y la
@@ -45,8 +61,19 @@ export async function cargarListaExportar(
 
   if (lista === "afiliaciones") {
     const estado = esEstadoAfiliacionValido(filtros.estado) ? filtros.estado : "pendiente";
-    const { filas, error } = await listarSolicitudesAfiliacion(supabase as never, estado);
+    // Mismo filtro y orden de /admin/afiliaciones, más el asesor.
+    const { data, error } = await supabase
+      .from("solicitudes_afiliacion")
+      .select("nombre, cedula, grado, institucion, estado, created_at, asesor_id")
+      .eq("estado", estado)
+      .order("created_at", { ascending: false });
     if (error) return { ok: false };
+    const crudas = (data ?? []) as {
+      nombre: string; cedula: string; grado: string | null; institucion: string | null;
+      estado: string; created_at: string; asesor_id: string | null;
+    }[];
+    const asesores = await nombresPorId(supabase, crudas.map((f) => f.asesor_id));
+    const filas = crudas.map((f) => ({ ...f, asesor: f.asesor_id ? (asesores.get(f.asesor_id) ?? null) : null }));
     return { ok: true, tabla: tablaAfiliaciones(filas), filtros: { estado }, detalle: estado };
   }
 
@@ -61,7 +88,7 @@ export async function cargarListaExportar(
   const { data, error } = await supabase
     .from("solicitudes_credito")
     .select(
-      "id, estado, monto_solicitado, porcentaje_credito, plazo_meses, tipo_credito, convenios:convenio_id(nombre_empresa), grado, fecha_solicitud, fecha_respuesta, fecha_desembolso, motivo_rechazo, perfiles:asociado_id(nombre_completo, cedula, telefono)",
+      "id, estado, monto_solicitado, porcentaje_credito, plazo_meses, tipo_credito, convenios:convenio_id(nombre_empresa), grado, fecha_solicitud, fecha_respuesta, fecha_desembolso, motivo_rechazo, perfiles:asociado_id(nombre_completo, cedula, telefono, institucion, asesor_id)",
     )
     .eq("estado", estado)
     .order("fecha_solicitud", { ascending: false });
@@ -82,7 +109,7 @@ export async function cargarListaExportar(
     fecha_respuesta: string | null;
     fecha_desembolso: string | null;
     motivo_rechazo: string | null;
-    perfiles: { nombre_completo: string; cedula: string; telefono: string | null } | null;
+    perfiles: { nombre_completo: string; cedula: string; telefono: string | null; institucion: string | null; asesor_id: string | null } | null;
   };
   const crudas = (data ?? []) as unknown as Cruda[];
   const tasas = new Map<string, number>();
@@ -102,10 +129,13 @@ export async function cargarListaExportar(
       if (f.total_a_pagar !== null) totales.set(f.id, Number(f.total_a_pagar));
     }
   }
+  const asesores = await nombresPorId(supabase, crudas.map((f) => f.perfiles?.asesor_id));
   const filas: FilaCreditoExportar[] = crudas.map((f) => ({
     nombre: f.perfiles?.nombre_completo ?? null,
     cedula: f.perfiles?.cedula ?? null,
     telefono: f.perfiles?.telefono ?? null,
+    institucion: f.perfiles?.institucion ?? null,
+    asesor: f.perfiles?.asesor_id ? (asesores.get(f.perfiles.asesor_id) ?? null) : null,
     grado: f.grado,
     estado: f.estado,
     tipo_credito: f.tipo_credito,

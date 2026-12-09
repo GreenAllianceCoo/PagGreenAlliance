@@ -2,9 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { exigirAdmin } from "@/lib/admin/servidor";
 import { tablaACsv } from "@/lib/exportar/csv";
 import { cargarListaExportar } from "@/lib/exportar/listas";
-import { LISTAS_EXPORTAR, nombreArchivo, type ListaExportar } from "@/lib/exportar/listasTabla";
+import { LISTAS_EXPORTAR, TITULO_LISTA, lineasEncabezado, nombreArchivo, type ListaExportar } from "@/lib/exportar/listasTabla";
 import { tablaAXlsx } from "@/lib/exportar/xlsx";
-import { hoyBogota } from "@/lib/fechas";
+import { formatearFechaLarga, hoyBogota } from "@/lib/fechas";
 import { registrar } from "@/lib/servidor/registro";
 
 /**
@@ -19,7 +19,7 @@ import { registrar } from "@/lib/servidor/registro";
  * - Sin caché: el archivo tiene datos personales.
  */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ lista: string }> }) {
-  const { supabase } = await exigirAdmin();
+  const { supabase, nombre } = await exigirAdmin();
   const { lista } = await params;
   if (!(LISTAS_EXPORTAR as readonly string[]).includes(lista)) {
     return new NextResponse("Lista no encontrada", { status: 404 });
@@ -45,8 +45,15 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     return new NextResponse("No pudimos registrar la descarga, así que no se generó el archivo. Intenta de nuevo.", { status: 503 });
   }
 
-  const archivo = nombreArchivo(lista as ListaExportar, resultado.detalle, hoyBogota(), formato);
-  const cuerpo = formato === "csv" ? tablaACsv(resultado.tabla) : tablaAXlsx(resultado.tabla);
+  const hoy = hoyBogota();
+  const archivo = nombreArchivo(lista as ListaExportar, resultado.detalle, hoy, formato);
+  const cuerpo =
+    formato === "csv"
+      ? tablaACsv(resultado.tabla)
+      : tablaAXlsx(resultado.tabla, {
+          titulo: TITULO_LISTA[lista as ListaExportar],
+          lineas: lineasEncabezado(formatearFechaLarga(hoy), nombre ?? null, resultado.tabla.filas.length, resultado.filtros),
+        });
   return new NextResponse(typeof cuerpo === "string" ? cuerpo : new Uint8Array(cuerpo), {
     headers: {
       "Content-Type":
