@@ -2032,10 +2032,10 @@
       "depende": [
         "4.34"
       ],
-      "estado": "En curso",
+      "estado": "Hecho",
       "origen": "Agregado",
       "agente": "sesión principal",
-      "nota": "09-dic: función 3 del plan aprobado. PR 55 abierto; migración probada en Postgres local."
+      "nota": "09-dic: función 3 del plan aprobado. PR 55 abierto; migración probada en Postgres local. 09-dic: PR 55 fusionado."
     },
     {
       "id": "4.36",
@@ -2045,10 +2045,10 @@
       "depende": [
         "4.34"
       ],
-      "estado": "En curso",
+      "estado": "Hecho",
       "origen": "Agregado",
       "agente": "sesión principal",
-      "nota": "09-dic: pedido de Sebas, en el PR 55. Falta que Sebas lo abra en Microsoft Excel para confirmar."
+      "nota": "09-dic: pedido de Sebas, en el PR 55. Falta que Sebas lo abra en Microsoft Excel para confirmar. 09-dic: PR 55 fusionado."
     },
     {
       "id": "6.55",
@@ -2059,10 +2059,62 @@
         "4.35",
         "4.36"
       ],
+      "estado": "En curso",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "09-dic: además abrir un Excel descargado en Microsoft Excel para confirmar. PR 55 fusionado; falta confirmar la migración 20261209000000 y el Excel."
+    },
+    {
+      "id": "4.37",
+      "fase": 4,
+      "actividad": "Buscador Ctrl+K / ⌘K en el admin (lupa en celular): secciones, asociados, solicitudes de afiliación, equipo y convenios por nombre o cédula, sin tildes, cédula enmascarada, secretaría solo ve lo suyo (migración 20261209100000_buscador_admin)",
+      "peso": 3,
+      "depende": [
+        "4.7"
+      ],
+      "estado": "Hecho",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "09-dic: función 4 del plan aprobado. PR 56 fusionado; migración probada en Postgres local."
+    },
+    {
+      "id": "5.26",
+      "fase": 5,
+      "actividad": "Carné instalable (PWA): botón «Instalar carné» en Android/Chrome, pasos de Compartir en iPhone, abre sin internet con copia de hasta 30 días y aviso de cuándo se guardó, modo claro/oscuro, copia borrada al salir; service worker compatible con Safari 12–14, sin migración",
+      "peso": 3,
+      "depende": [
+        "5.15"
+      ],
+      "estado": "En curso",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "09-dic: función 5 del plan aprobado. PR 57 abierto; Sebas revisa y fusiona."
+    },
+    {
+      "id": "6.56",
+      "fase": 6,
+      "actividad": "Aplicar la migración 20261209100000_buscador_admin en el SQL Editor (buscador Ctrl+K, PR 56 ya fusionado)",
+      "peso": 1,
+      "depende": [
+        "4.37"
+      ],
       "estado": "Pendiente",
       "origen": "Agregado",
       "agente": "Sebas",
-      "nota": "09-dic: además abrir un Excel descargado en Microsoft Excel para confirmar."
+      "nota": "09-dic: sin aplicarla el buscador no devuelve resultados."
+    },
+    {
+      "id": "6.57",
+      "fase": 6,
+      "actividad": "Revisar y fusionar el PR 57 del carné instalable (PWA) y probar la instalación en un teléfono",
+      "peso": 1,
+      "depende": [
+        "5.26"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "09-dic: sin migración."
     }
   ],
   "pendientes": [
@@ -3899,7 +3951,7 @@
       "tarea": "Gráficas de tendencia en el Resumen de /admin",
       "responsable": "sesión principal",
       "prioridad": "Media",
-      "estado": "En curso",
+      "estado": "Hecho",
       "gantt": "4.35",
       "nota": "09-dic"
     },
@@ -3910,7 +3962,7 @@
       "tarea": "Excel con formato Green Alliance (logo, tabla con filtros, institución y asesor)",
       "responsable": "sesión principal",
       "prioridad": "Media",
-      "estado": "En curso",
+      "estado": "Hecho",
       "gantt": "4.36",
       "nota": "09-dic"
     },
@@ -3923,6 +3975,39 @@
       "prioridad": "Alta",
       "estado": "Pendiente",
       "gantt": "6.55",
+      "nota": "09-dic"
+    },
+    {
+      "id": "P-170",
+      "categoria": "Funcionalidad",
+      "area": "Panel admin",
+      "tarea": "Buscador Ctrl+K en /admin",
+      "responsable": "sesión principal",
+      "prioridad": "Media",
+      "estado": "Hecho",
+      "gantt": "4.37",
+      "nota": "09-dic: PR 56 fusionado"
+    },
+    {
+      "id": "P-171",
+      "categoria": "Configuración",
+      "area": "Base de datos",
+      "tarea": "Aplicar migración 20261209100000_buscador_admin",
+      "responsable": "Sebas",
+      "prioridad": "Alta",
+      "estado": "Pendiente",
+      "gantt": "6.56",
+      "nota": "09-dic"
+    },
+    {
+      "id": "P-172",
+      "categoria": "Funcionalidad",
+      "area": "Carné",
+      "tarea": "Carné instalable (PWA) con copia sin internet; fusionar PR 57",
+      "responsable": "sesión principal",
+      "prioridad": "Media",
+      "estado": "En curso",
+      "gantt": "5.26",
       "nota": "09-dic"
     }
   ],
@@ -4955,6 +5040,27 @@
       "tareas": "4.36 (P-168)",
       "cambio": "Excel con formato Green Alliance",
       "detalle": "Logo, título, filtros, Tabla de Excel, Institución y Asesor en Créditos y Afiliaciones, orden por nombre. En el PR 55; Sebas confirma en Microsoft Excel."
+    },
+    {
+      "fecha": "2026-12-09",
+      "agente": "sesión principal",
+      "tareas": "4.35, 4.36 (P-167, P-168), 6.55",
+      "cambio": "PR 55 fusionado",
+      "detalle": "Gráficas y Excel con formato en producción; falta confirmar la migración 20261209000000 y abrir el Excel en Microsoft Excel."
+    },
+    {
+      "fecha": "2026-12-09",
+      "agente": "sesión principal",
+      "tareas": "4.37, 6.56 (P-170, P-171)",
+      "cambio": "Buscador Ctrl+K fusionado",
+      "detalle": "PR 56 fusionado (función 4). Sebas debe aplicar la migración 20261209100000_buscador_admin."
+    },
+    {
+      "fecha": "2026-12-09",
+      "agente": "sesión principal",
+      "tareas": "5.26, 6.57 (P-172)",
+      "cambio": "Carné instalable PWA en PR 57",
+      "detalle": "Instalación en Android/iPhone, carné sin internet (30 días), sin migración. Con esto el plan aprobado queda completo; en espera: respaldos, estado de cuenta PDF, ideas de diseño."
     }
   ]
 }
