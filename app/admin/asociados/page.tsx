@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { BotonesExportar } from "@/components/admin/BotonesExportar";
 import { exigirAdminOSecretario } from "@/lib/admin/servidor";
-import { listarAsociadosConProceso } from "@/lib/admin/asociados";
+import { filtrarAsociados, listarAsociadosConProceso } from "@/lib/admin/asociados";
 import { enmascararCedula } from "@/lib/mascara";
 import { ESTADOS_PROCESO } from "@/lib/procesoEjecutivo";
 
@@ -13,17 +14,14 @@ export default async function AsociadosPage({ searchParams }: { searchParams: Pr
   const { supabase, nombre, rol } = await exigirAdminOSecretario();
   const { q = "" } = await searchParams;
   const { filas, error } = await listarAsociadosConProceso(supabase);
-  const texto = q.trim().toLowerCase();
-  const digitos = texto.replace(/\D/g, "");
-  const visibles = texto
-    ? filas.filter((f) => f.nombre.toLowerCase().includes(texto) ||
-          (f.asesorNombre ?? "").toLowerCase().includes(texto) ||
-          (digitos !== "" && f.cedula.includes(digitos)))
-    : filas;
+  const visibles = filtrarAsociados(filas, q);
 
   return (
     <AdminShell nombre={nombre} seccion="asociados" rol={rol}>
-      <h1 className="m-0 font-display text-30 font-semibold tracking-titular lg:text-34">Asociados</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="m-0 font-display text-30 font-semibold tracking-titular lg:text-34">Asociados</h1>
+        {rol === "admin" ? <BotonesExportar lista="asociados" filtros={{ q: q.trim() || undefined }} /> : null}
+      </div>
       <form role="search" className="flex">
         <label htmlFor="buscar-asociado" className="sr-only">
           Buscar por nombre, cédula o asesor

@@ -70,6 +70,8 @@ select ok(
 );
 select public.admin_cambiar_pausa_cuenta(false, null);
 
+-- Valores de fábrica primero, por si otra prueba o un uso local los cambió.
+select public.admin_configurar_referidos(true, 5, 500000);
 select public.admin_configurar_referidos(true, 5, 600000);
 select is(
   (select (antes ->> 'monto') || '→' || (despues ->> 'monto') from public.registro_cambios where tabla = 'configuracion_referidos' and id > (select id from marca) order by id desc limit 1),
