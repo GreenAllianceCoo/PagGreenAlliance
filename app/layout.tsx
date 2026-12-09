@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import { BotonWhatsappFlotante } from "@/components/ui/BotonWhatsappFlotante";
 import { SCRIPT_REVELAR } from "@/lib/revelar";
@@ -34,6 +34,15 @@ export const metadata: Metadata = {
     icon: "/logos/vector/favicon-32.png",
     apple: "/logos/vector/apple-touch-icon.png",
   },
+  // Carné instalable en iPhone (Safari): nombre y barra de estado al abrirlo desde el inicio.
+  appleWebApp: { capable: true, title: "Green Alliance", statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b161d" },
+  ],
 };
 
 export default function RootLayout({

@@ -56,6 +56,16 @@ export default function configuracion(phase) {
     // de seguridad básicas, en todas las rutas.
     async headers() {
       return [
+        // Carné instalable: el service worker se revisa en cada visita (nunca de caché)
+        // y puede controlar todo el sitio, aunque solo actúa en /cuenta (public/sw.js).
+        {
+          source: "/sw.js",
+          headers: [
+            { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+            { key: "Service-Worker-Allowed", value: "/" },
+            { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+          ],
+        },
         {
           source: "/:path*",
           headers: [
