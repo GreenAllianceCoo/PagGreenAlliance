@@ -104,7 +104,7 @@ export async function editarMiPerfil(_previo: EstadoMiPerfil, formData: FormData
   revalidatePath("/asesor");
   revalidatePath("/admin/demo");
   revalidatePath("/admin/asesores");
-  revalidatePath("/quienes-somos");
+  revalidatePath("/"); // «¿Quiénes somos?» vive en la landing
   registrar("info", { evento: "mi_perfil_editado" });
   return { mensaje: "Cambios guardados.", guardadoEn: Date.now() };
 }

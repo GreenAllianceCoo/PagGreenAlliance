@@ -6,7 +6,7 @@ import { Logo } from "@/components/ui/Logo";
 
 /**
  * Encabezado y pie del sitio público (pieza 2a), compartidos por la landing y
- * /quienes-somos. `desdePagina`: el menú lleva las anclas (#c-convenios…) a la
+ * otras páginas públicas. `desdePagina`: el menú lleva las anclas (#c-convenios…) a la
  * landing cuando se abre desde otra página.
  */
 

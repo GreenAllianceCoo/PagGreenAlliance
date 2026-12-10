@@ -107,6 +107,7 @@ export async function crearAsesor(
   }
 
   revalidatePath("/admin/asesores");
+  revalidatePath("/"); // «¿Quiénes somos?» (Embajadores) vive en la landing
   // Quién y cuándo: lo escribe el trigger registrar_cambio_rol (historial_cambio_rol); aquí queda además en el registro.
   registrar("info", { evento: "equipo_creado", rol: datos.rol, perfil_id: creado.user.id });
   return { mensaje: `${datos.rol === "secretario" ? "Secretario" : "Asesor"} «${nombreCompleto}» creado.` };
@@ -166,6 +167,7 @@ export async function registrarPagoComision(
   }
 
   revalidatePath("/admin/asesores");
+  revalidatePath("/"); // «¿Quiénes somos?» (Embajadores) vive en la landing
   return { mensaje: "Pago registrado." };
 }
 
@@ -216,6 +218,7 @@ export async function cambiarRolEquipo(
   }
 
   revalidatePath("/admin/asesores");
+  revalidatePath("/"); // «¿Quiénes somos?» (Embajadores) vive en la landing
   revalidatePath("/admin/historial");
   revalidatePath("/afiliacion");
   return { mensaje: "Rol cambiado." };
@@ -256,6 +259,7 @@ export async function alternarAtiendeAsociados(
   if (!data) return { error: "Este interruptor solo aplica a administradores." };
 
   revalidatePath("/admin/asesores");
+  revalidatePath("/"); // «¿Quiénes somos?» (Embajadores) vive en la landing
   revalidatePath("/afiliacion");
   return {
     mensaje: atiende
@@ -316,6 +320,7 @@ export async function editarPagoComision(_previo: EstadoEditarPago, formData: Fo
   if (error) return { error: mensajeErrorPago(error, "editar_pago_comision_fallo") };
 
   revalidatePath("/admin/asesores");
+  revalidatePath("/"); // «¿Quiénes somos?» (Embajadores) vive en la landing
   return { mensaje: "Pago corregido." };
 }
 
@@ -344,6 +349,7 @@ export async function anularPagoComision(_previo: EstadoAnularPago, formData: Fo
   if (error) return { error: mensajeErrorPago(error, "anular_pago_comision_fallo") };
 
   revalidatePath("/admin/asesores");
+  revalidatePath("/"); // «¿Quiénes somos?» (Embajadores) vive en la landing
   return { mensaje: "Pago anulado." };
 }
 
@@ -379,9 +385,9 @@ function mensajeErrorEquipo(error: { code?: string; message?: string }, evento: 
 
 function revalidarEquipo() {
   revalidatePath("/admin/asesores");
+  revalidatePath("/"); // «¿Quiénes somos?» (Embajadores) vive en la landing
   revalidatePath("/admin/historial");
   revalidatePath("/afiliacion");
-  revalidatePath("/quienes-somos");
 }
 
 export type EstadoEditarAsesor = {

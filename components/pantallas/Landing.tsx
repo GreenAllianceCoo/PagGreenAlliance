@@ -3,7 +3,9 @@ import { ComprobanteSolicitud } from "@/components/pantallas/landing/Comprobante
 import { EncabezadoSitio, PieSitio } from "@/components/pantallas/landing/EncabezadoYPie";
 import { ListaConvenios } from "@/components/pantallas/ListaConvenios";
 import { MatrizCirculos } from "@/components/pantallas/landing/MatrizCirculos";
+import { SeccionQuienesSomos } from "@/components/pantallas/landing/SeccionQuienesSomos";
 import { IconoAbajo, IconoUbicacion, IconoWhatsapp } from "@/components/ui/Iconos";
+import type { Embajador } from "@/lib/equipo/publico";
 import type { Convenio } from "@/lib/mock";
 import { retraso } from "@/lib/revelar";
 
@@ -19,6 +21,8 @@ import { retraso } from "@/lib/revelar";
 
 export type LandingProps = {
   convenios: Convenio[];
+  /** Embajadores de «¿Quiénes somos?» (asesores visibles, lib/equipo/publico.ts). */
+  embajadores: Embajador[];
   whatsapp: string;
   /** §13.1: enlace wa.me con mensaje corto (lib/config.ts WHATSAPP_URL_PIE). Sin valor, el número va como texto. */
   whatsappUrl?: string | null;
@@ -91,7 +95,7 @@ const SEDES_CON_VIDEO: Array<{ nombre: string; direccion: string; video: string;
   { nombre: "Sede Valledupar", direccion: "Valledupar, Cesar", video: "/sedes/valledupar.mp4", portada: "/sedes/valledupar.jpg" },
 ];
 
-export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilancia, horario }: LandingProps) {
+export function Landing({ convenios, embajadores, whatsapp, whatsappUrl, correo, textoVigilancia, horario }: LandingProps) {
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip bg-ga-fondo-suave">
       <EncabezadoSitio />
@@ -281,6 +285,9 @@ export function Landing({ convenios, whatsapp, whatsappUrl, correo, textoVigilan
           {/* Detalle por marca (pieza 3n): modal en escritorio, hoja inferior en celular. */}
           <ListaConvenios convenios={convenios} variante="landing" />
         </section>
+
+        {/* ¿Quiénes somos? (pedido de Sebas, 10-dic): entre convenios y sedes. */}
+        <SeccionQuienesSomos embajadores={embajadores} contenedor={CONTENEDOR} />
 
         {/* Sedes y, debajo con espacio, el horario de atención: al final, junto al WhatsApp del pie. */}
         <section
