@@ -11,3 +11,9 @@ Formato (copiar debajo de la línea, uno por tarea):
 - Qué se hizo: una o dos frases.
 - Bloqueos o trabajo nuevo: qué falta, de quién, o «ninguno».
 ```
+
+## 2026-12-10 · sesión principal
+- Actividades: 5.26 (Hecho: PR 57 ya fusionado) y nueva «App instalable del asociado (PWA de toda la cuenta)», peso 3, depende de 5.26
+- Estado: 5.26 Hecho; la nueva En curso (PR abierto, Sebas revisa y fusiona)
+- Qué se hizo: toda la cuenta del asociado (/cuenta) se instala como app con el escudo de Green Alliance, abre en /cuenta a pantalla completa y sin internet muestra la última copia de cada pantalla consultada (hasta 30 días) con una franja «Sin internet»; el carné se guarda en segundo plano; las copias se borran al salir o si la sesión vence; nunca se guarda /admin, /asesor ni /convenio. Sin migración.
+- Bloqueos o trabajo nuevo: siguiente paso posible, notificaciones (en iPhone solo con la app instalada, iOS 16.4+).

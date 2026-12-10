@@ -13,6 +13,7 @@ import { TarjetaTope } from "@/components/cuenta/TarjetaTope";
 import { PasosSolicitud } from "@/components/ui/PasosSolicitud";
 import { SorteoDelMes, type SorteoDelMesProps } from "@/components/sorteo/SorteoDelMes";
 import type { PerfilAsociado } from "@/lib/asociado/servidor";
+import { InstalarApp } from "@/components/app/InstalarApp";
 import type { ConteoCredito } from "@/lib/cuenta";
 import type { ResumenPublicacion } from "@/lib/beneficios/beneficios";
 import type { Convenio, PasoSolicitud } from "@/lib/mock";
@@ -298,6 +299,11 @@ export function Cuenta({
               <IconoSalir tamano={22} grosor={1.8} />
             </button>
           </form>
+        </div>
+
+        {/* App instalable (celular y tableta): solo si el navegador permite instalarla. */}
+        <div className="empty:hidden lg:hidden">
+          <InstalarApp />
         </div>
 
         {ganadorSorteo ? (

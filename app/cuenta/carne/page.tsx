@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CarneSinInternet } from "@/components/carne/CarneSinInternet";
+import { InstalarApp } from "@/components/app/InstalarApp";
 import { CarneVirtual } from "@/components/ui/CarneVirtual";
 import { RUTA_CUENTA_INACTIVA } from "@/lib/asociado/inactivo";
 import { cargarPerfilAsociado } from "@/lib/asociado/servidor";
@@ -58,7 +58,7 @@ export default async function CarneQrPage() {
       </Link>
       <h1 className="m-0 font-display text-26 font-semibold text-ga-navy">Tu carné con QR</h1>
 
-      <CarneSinInternet />
+      <InstalarApp titulo="Ten tu carné a la mano, también sin internet" />
 
       <CarneVirtual
         nombre={perfil?.nombre ?? "Asociado"}
