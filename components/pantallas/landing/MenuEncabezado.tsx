@@ -13,7 +13,7 @@ const ENLACES_MENU: EnlaceMenu[] = [
   { etiqueta: "Apoyos", href: "#c-apoyos" },
   { etiqueta: "Cómo funciona", href: "#c-como-funciona" },
   { etiqueta: "Convenios", href: "#c-convenios" },
-  { etiqueta: "¿Quiénes somos?", href: "/quienes-somos" },
+  { etiqueta: "¿Quiénes somos?", href: "#c-quienes-somos" },
 ];
 
 function IconoHamburguesa({ abierto }: { abierto: boolean }) {
