@@ -1,9 +1,11 @@
+import { AppCuenta } from "@/components/app/AppCuenta";
 import { AvisosAlEntrar, type AvisoPendiente } from "@/components/cuenta/AvisosAlEntrar";
 import { BotonWhatsappFlotante } from "@/components/ui/BotonWhatsappFlotante";
 import { createClient } from "@/lib/supabase/server";
 
 /**
- * Común a /cuenta: el botón flotante de WhatsApp con el nombre del asociado y
+ * Común a /cuenta: la app instalable (AppCuenta: service worker, copias para
+ * ver sin internet y la franja «Sin internet»), el botón flotante de WhatsApp con el nombre del asociado y
  * los avisos que publicó la cooperativa (mis_avisos_pendientes, solo los que
  * le tocan y aún no ha visto). Solo se lee lo del propio usuario (RLS / RPC);
  * cada página sigue haciendo sus propias comprobaciones de sesión y de cuenta activa.
@@ -29,6 +31,7 @@ export default async function CuentaLayout({ children }: { children: React.React
   }
   return (
     <>
+      <AppCuenta />
       {children}
       <BotonWhatsappFlotante nombre={nombre} conNombre />
       {avisos.length > 0 ? <AvisosAlEntrar avisos={avisos} /> : null}

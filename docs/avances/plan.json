@@ -1,6 +1,6 @@
 {
   "parametros": {
-    "actualizado": "2026-12-09",
+    "actualizado": "2026-12-10",
     "bloques_por_semana": 10,
     "nota_bloque": "1 bloque = 1 punto de peso ≈ media jornada de trabajo. Se puede cambiar en la hoja Resumen."
   },
@@ -2085,10 +2085,23 @@
       "depende": [
         "5.15"
       ],
+      "estado": "Hecho",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "10-dic: PR 57 fusionado."
+    },
+    {
+      "id": "5.27",
+      "fase": 5,
+      "actividad": "App instalable del asociado (PWA de toda la cuenta): /cuenta se instala con el escudo, abre a pantalla completa, sin internet muestra la última copia de cada pantalla (hasta 30 días) con franja «Sin internet», copias borradas al salir o al vencer la sesión, nunca guarda /admin, /asesor ni /convenio; sin migración",
+      "peso": 3,
+      "depende": [
+        "5.26"
+      ],
       "estado": "En curso",
       "origen": "Agregado",
       "agente": "sesión principal",
-      "nota": "09-dic: función 5 del plan aprobado. PR 57 abierto; Sebas revisa y fusiona."
+      "nota": "10-dic: PR 59 abierto; Sebas revisa y fusiona."
     },
     {
       "id": "6.56",
@@ -4006,9 +4019,20 @@
       "tarea": "Carné instalable (PWA) con copia sin internet; fusionar PR 57",
       "responsable": "sesión principal",
       "prioridad": "Media",
-      "estado": "En curso",
+      "estado": "Hecho",
       "gantt": "5.26",
-      "nota": "09-dic"
+      "nota": "10-dic: PR 57 fusionado"
+    },
+    {
+      "id": "P-173",
+      "categoria": "Funcionalidad",
+      "area": "Cuenta",
+      "tarea": "App instalable de toda la cuenta del asociado (PWA); fusionar PR 59",
+      "responsable": "sesión principal",
+      "prioridad": "Media",
+      "estado": "En curso",
+      "gantt": "5.27",
+      "nota": "10-dic"
     }
   ],
   "bitacora": [
@@ -5061,6 +5085,13 @@
       "tareas": "5.26, 6.57 (P-172)",
       "cambio": "Carné instalable PWA en PR 57",
       "detalle": "Instalación en Android/iPhone, carné sin internet (30 días), sin migración. Con esto el plan aprobado queda completo; en espera: respaldos, estado de cuenta PDF, ideas de diseño."
+    },
+    {
+      "fecha": "2026-12-10",
+      "agente": "sesión principal",
+      "tareas": "5.26, 5.27 (P-172, P-173)",
+      "cambio": "PR 57 fusionado; PWA de toda la cuenta en PR 59",
+      "detalle": "5.26 queda Hecho. Nueva 5.27: /cuenta instalable, pantalla completa, copia sin internet hasta 30 días con franja «Sin internet», copias borradas al salir o vencer sesión, nunca guarda /admin, /asesor ni /convenio; sin migración. Siguiente posible: notificaciones (iPhone solo con app instalada, iOS 16.4+)."
     }
   ]
 }
