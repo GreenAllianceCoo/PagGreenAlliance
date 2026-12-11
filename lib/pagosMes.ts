@@ -9,8 +9,10 @@
  * pago (descuento_banco, porcentaje_cooperativa) y calcula el resto con
  * columnas generadas, con el MISMO redondeo que `calcularPagoMes()`.
  *
- * Fecha de entrega: 3 días hábiles después del día en que el admin registra el
- * pago (sin sábados, domingos ni festivos de Colombia, Ley 51 de 1983).
+ * Fecha de entrega: el 3.er día hábil contando el día del registro como día 1
+ * (decisión de Sebas, 11-dic-2026), sin sábados, domingos ni festivos de
+ * Colombia (Ley 51 de 1983). Si se registra en un día no hábil, el día 1 es el
+ * siguiente día hábil.
  */
 import type { FechaISO } from "./fechas";
 
@@ -151,9 +153,14 @@ export function sumarDiasHabiles(desde: FechaISO, dias: number): FechaISO {
   return aISO(fecha);
 }
 
-/** Fecha en que el asociado recibe el dinero si el aviso se da `fechaAviso`. */
+/**
+ * Fecha en que el asociado recibe el dinero si el aviso se da `fechaAviso`.
+ * El día del aviso cuenta como día 1 si es hábil: viernes 11-dic-2026 (1),
+ * lunes 14 (2), martes 15 (3) → martes 15.
+ */
 export function fechaEntregaPago(fechaAviso: FechaISO): FechaISO {
-  return sumarDiasHabiles(fechaAviso, DIAS_HABILES_ENTREGA);
+  const yaCuenta = esDiaHabil(fechaAviso) ? 1 : 0;
+  return sumarDiasHabiles(fechaAviso, DIAS_HABILES_ENTREGA - yaCuenta);
 }
 
 // ------------------------------------------------------------------ meses
