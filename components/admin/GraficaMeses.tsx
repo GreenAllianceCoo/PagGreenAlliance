@@ -6,32 +6,41 @@ import { mesCorto, mesLargo, mesTitulo, topeEje, type MesTendencia } from "@/lib
 /** Alto del área de barras en px. Las barras se miden en px (no en %) porque Safari viejo calcula mal alturas en %. */
 const ALTO = 176;
 
-export type SerieGrafica = {
+/** Cada punto de la gráfica: un mes ('AAAA-MM') o una semana (lunes 'AAAA-MM-DD') en `mes`. */
+type Punto = { mes: string };
+
+export type SerieGrafica<T extends Punto = MesTendencia> = {
   nombre: string;
   /** Clase de fondo de la barra y su muestra en la leyenda (tokens --ga-admin-serie-*). */
   claseColor: string;
-  valor: (m: MesTendencia) => number;
+  valor: (m: T) => number;
 };
 
-type Props = {
+type Props<T extends Punto> = {
   id: string;
   titulo: string;
   icono?: ReactNode;
-  meses: MesTendencia[];
+  meses: T[];
   /** Una o dos series, en el mismo orden en todas las gráficas (color fijo por serie). */
-  series: SerieGrafica[];
-  /** Cifra completa (ayuda y tabla). */
+  series: SerieGrafica<T>[];
+  /** Cifra completa (ayuda). */
   formato: (n: number) => string;
   /** Cifra corta del eje. */
   formatoEje: (n: number) => string;
-  /** Filas que solo van en la ayuda y en la tabla (no se dibujan). */
-  extras?: { nombre: string; valor: (m: MesTendencia) => number }[];
+  /** Filas que solo van en la ayuda (no se dibujan). */
+  extras?: { nombre: string; valor: (m: T) => number; formato?: (n: number) => string }[];
+  /** Dentro de otra tarjeta: sin fondo ni relleno propios. */
+  incrustada?: boolean;
   /** Línea bajo el título (p. ej. el total del mes elegido). */
   resumen?: ReactNode;
   /** Mes resaltado ('AAAA-MM'). */
   seleccionado?: string | null;
   /** Clic (o Enter) en un mes. Sin esto la gráfica solo muestra la ayuda. */
   onSeleccionar?: (mes: string) => void;
+  /** Nombres de cada punto (por defecto, meses). En la vista de 3 meses son semanas. */
+  etiquetaCorta?: (clave: string) => string;
+  etiquetaLarga?: (clave: string) => string;
+  etiquetaTitulo?: (clave: string) => string;
 };
 
 /**
@@ -40,9 +49,9 @@ type Props = {
  * - La ayuda aparece al pasar el mouse o al enfocar con el teclado.
  * - Clic en un mes => lo elige (el Resumen muestra su detalle).
  * - Clic en la leyenda => prende o apaga esa serie (siempre queda al menos una).
- * - «Ver tabla» deja leer todas las cifras sin la gráfica.
+ * Las cifras en tabla las muestra el Resumen debajo de las gráficas (una sola tabla).
  */
-export function GraficaMeses({
+export function GraficaMeses<T extends Punto>({
   id,
   titulo,
   icono,
@@ -54,7 +63,11 @@ export function GraficaMeses({
   resumen,
   seleccionado = null,
   onSeleccionar,
-}: Props) {
+  etiquetaCorta = mesCorto,
+  etiquetaLarga = mesLargo,
+  etiquetaTitulo = mesTitulo,
+  incrustada = false,
+}: Props<T>) {
   const [ocultas, setOcultas] = useState<string[]>([]);
   const visibles = series.filter((s) => !ocultas.includes(s.nombre));
   const alternar = (nombre: string) =>
@@ -65,16 +78,16 @@ export function GraficaMeses({
   const maximo = Math.max(0, ...meses.flatMap((m) => visibles.map((s) => s.valor(m))));
   const tope = topeEje(maximo);
   const alto = (v: number) => (v <= 0 ? 0 : Math.max(2, Math.round((v / tope) * ALTO)));
-  const filasAyuda = (m: MesTendencia) => [
-    ...series.map((s) => ({ nombre: s.nombre, valor: s.valor(m), claseColor: s.claseColor as string | null })),
-    ...extras.map((e) => ({ nombre: e.nombre, valor: e.valor(m), claseColor: null })),
+  const filasAyuda = (m: T) => [
+    ...series.map((s) => ({ nombre: s.nombre, valor: s.valor(m), claseColor: s.claseColor as string | null, formato })),
+    ...extras.map((e) => ({ nombre: e.nombre, valor: e.valor(m), claseColor: null, formato: e.formato ?? formato })),
   ];
   // Con muchos meses no caben todos los nombres: uno de cada `paso` (siempre el último).
   const paso = Math.max(1, Math.ceil(meses.length / 12));
   const ultimo = meses.length - 1;
 
   return (
-    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3 rounded-20 bg-admin-superficie p-5">
+    <section aria-labelledby={id} className={`flex min-w-0 flex-col gap-3 ${incrustada ? "" : "rounded-20 bg-admin-superficie p-5"}`}>
       <div className="flex flex-col gap-1">
         <h2 id={id} className="m-0 flex items-center gap-2.5 font-display text-18 font-semibold">
           {icono}
@@ -129,7 +142,7 @@ export function GraficaMeses({
               const filas = filasAyuda(m);
               const elegido = m.mes === seleccionado;
               const lado = i < 3 ? "left-0" : i >= meses.length - 3 ? "right-0" : "left-1/2 -translate-x-1/2";
-              const etiqueta = `${mesLargo(m.mes)}: ${filas.map((f) => `${f.nombre} ${formato(f.valor)}`).join(", ")}`;
+              const etiqueta = `${etiquetaLarga(m.mes)}: ${filas.map((f) => `${f.nombre} ${f.formato(f.valor)}`).join(", ")}`;
               return (
                 <li
                   key={m.mes}
@@ -160,7 +173,7 @@ export function GraficaMeses({
                     aria-hidden="true"
                     className={`pointer-events-none absolute bottom-full z-10 mb-2 hidden w-max min-w-[11rem] flex-col gap-1 rounded-12 bg-admin-menu px-3 py-2 text-13 shadow-[0_8px_24px_rgba(0,0,0,.45),inset_0_0_0_1px_var(--ga-admin-borde)] group-hover:flex group-focus-within:flex ${lado}`}
                   >
-                    <span className="font-semibold text-admin-texto-2">{mesTitulo(m.mes)}</span>
+                    <span className="font-semibold text-admin-texto-2">{etiquetaTitulo(m.mes)}</span>
                     {filas.map((f) => (
                       <span key={f.nombre} className="flex items-center gap-2">
                         {f.claseColor ? (
@@ -168,7 +181,7 @@ export function GraficaMeses({
                         ) : (
                           <span className="inline-block w-3" />
                         )}
-                        <strong className="text-admin-texto">{formato(f.valor)}</strong>
+                        <strong className="text-admin-texto">{f.formato(f.valor)}</strong>
                         <span className="text-admin-texto-3">{f.nombre}</span>
                       </span>
                     ))}
@@ -187,40 +200,14 @@ export function GraficaMeses({
             // En celular cabe la mitad: uno de cada 2·paso.
             const tocaCelular = (ultimo - i) % (paso * 2) === 0;
             return (
-              <li key={m.mes} className={`min-w-0 flex-1 text-center ${m.mes === seleccionado ? "font-semibold text-admin-texto" : ""}`}>
-                {toca ? <span className={tocaCelular ? "" : "hidden sm:inline"}>{mesCorto(m.mes)}</span> : null}
+              <li key={m.mes} className={`min-w-0 flex-1 whitespace-nowrap text-center ${m.mes === seleccionado ? "font-semibold text-admin-texto" : ""}`}>
+                {toca ? <span className={tocaCelular ? "" : "hidden sm:inline"}>{etiquetaCorta(m.mes)}</span> : null}
               </li>
             );
           })}
         </ul>
       </div>
 
-      <details className="text-13">
-        <summary className="cursor-pointer font-semibold text-admin-verde-2">Ver tabla</summary>
-        <div className="mt-2 overflow-x-auto">
-          <table className="w-full border-collapse text-left">
-            <caption className="sr-only">{titulo}</caption>
-            <thead>
-              <tr className="text-admin-texto-3">
-                <th scope="col" className="py-1.5 pr-3 font-semibold">Mes</th>
-                {[...series, ...extras].map((s) => (
-                  <th key={s.nombre} scope="col" className="py-1.5 pr-3 text-right font-semibold">{s.nombre}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {meses.map((m) => (
-                <tr key={m.mes} className={`border-t border-admin-borde-sutil ${m.mes === seleccionado ? "bg-admin-superficie-2" : ""}`}>
-                  <th scope="row" className="py-1.5 pr-3 font-normal text-admin-texto-2">{mesTitulo(m.mes)}</th>
-                  {[...series, ...extras].map((s) => (
-                    <td key={s.nombre} className="whitespace-nowrap py-1.5 pr-3 text-right">{formato(s.valor(m))}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </details>
     </section>
   );
 }

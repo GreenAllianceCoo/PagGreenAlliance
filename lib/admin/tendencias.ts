@@ -159,3 +159,72 @@ export function recortarPeriodo(meses: MesTendencia[], periodo: number): MesTend
 export function porcentaje(valor: number): string {
   return `${Math.round(valor * 100).toLocaleString("es-CO")} %`;
 }
+
+// ---------------------------------------------------------------------------
+// Vista de 3 meses por semanas (pedido de Sebas 2026-12-11).
+// `admin_tendencias_semanas()` (migración 20261211300000). Cada semana va de
+// lunes a domingo; se guarda en `mes` el lunes 'AAAA-MM-DD' para reusar las
+// gráficas por mes.
+// ---------------------------------------------------------------------------
+
+/** Semanas que se piden a la base (≈ 3 meses + la semana en curso). */
+export const SEMANAS_CARGADAS = 14;
+
+function partesDia(dia: string): { anio: number; indice: number; dia: number } | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dia);
+  if (!m) return null;
+  const indice = Number(m[2]) - 1;
+  if (indice < 0 || indice > 11) return null;
+  return { anio: Number(m[1]), indice, dia: Number(m[3]) };
+}
+
+/** «30 nov» para el eje. */
+export function semanaCorta(lunes: string): string {
+  const p = partesDia(lunes);
+  return p ? `${p.dia} ${MESES_CORTOS[p.indice]}` : lunes;
+}
+
+/** «semana del 30 de noviembre de 2026» (ayuda y lectores de pantalla). */
+export function semanaLarga(lunes: string): string {
+  const p = partesDia(lunes);
+  return p ? `semana del ${p.dia} de ${MESES_LARGOS[p.indice]} de ${p.anio}` : lunes;
+}
+
+/** «Semana del 30 nov» (título de la ayuda y filas de la tabla). */
+export function semanaTitulo(lunes: string): string {
+  const p = partesDia(lunes);
+  return p ? `Semana del ${p.dia} ${MESES_CORTOS[p.indice]}` : lunes;
+}
+
+/** 'AAAA-MM' del lunes de la semana. */
+export function mesDeSemana(lunes: string): string | null {
+  const p = partesDia(lunes);
+  return p ? `${p.anio}-${String(p.indice + 1).padStart(2, "0")}` : null;
+}
+
+/** Convierte el jsonb de la RPC semanal (mismo formato que por mes, con `semana`). */
+export function normalizarSemanas(crudo: unknown): MesTendencia[] | null {
+  if (!Array.isArray(crudo)) return null;
+  const salida: MesTendencia[] = [];
+  for (const fila of crudo) {
+    if (!fila || typeof fila !== "object" || Array.isArray(fila)) continue;
+    const r = fila as Record<string, unknown>;
+    if (typeof r.semana !== "string" || !partesDia(r.semana)) continue;
+    salida.push({
+      mes: r.semana,
+      afiliaciones: numeroSeguro(r.afiliaciones),
+      nuevosAsociados: numeroSeguro(r.nuevos_asociados),
+      montoSolicitado: numeroSeguro(r.monto_solicitado),
+      montoAprobado: numeroSeguro(r.monto_aprobado),
+      montoDesembolsado: numeroSeguro(r.monto_desembolsado),
+    });
+  }
+  return salida;
+}
+
+/** null si falta la migración, no tiene permiso o falla: la vista de 3 meses sigue por mes. */
+export async function cargarTendenciasSemanas(supabase: SupabaseClient, semanas = SEMANAS_CARGADAS): Promise<MesTendencia[] | null> {
+  const { data, error } = await supabase.rpc("admin_tendencias_semanas", { p_semanas: semanas });
+  if (error) return null;
+  return normalizarSemanas(data);
+}

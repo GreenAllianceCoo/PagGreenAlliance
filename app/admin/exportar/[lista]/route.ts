@@ -30,6 +30,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     q: busqueda.get("q") ?? undefined,
     estado: busqueda.get("estado") ?? undefined,
     mes: busqueda.get("mes") ?? undefined,
+    grado: busqueda.get("grado") ?? undefined,
+    proceso: busqueda.get("proceso") ?? undefined,
   });
   if (!resultado.ok) {
     return new NextResponse("No pudimos preparar el archivo. Intenta de nuevo.", { status: 500 });

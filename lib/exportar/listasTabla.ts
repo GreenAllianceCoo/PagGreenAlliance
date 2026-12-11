@@ -268,7 +268,7 @@ export const TITULO_LISTA: Record<ListaExportar, string> = {
   pagos: "Pagos del mes",
 };
 
-const NOMBRE_FILTRO: Record<string, string> = { q: "Búsqueda", estado: "Estado", mes: "Mes" };
+const NOMBRE_FILTRO: Record<string, string> = { q: "Búsqueda", estado: "Estado", mes: "Mes", grado: "Grado", proceso: "Proceso" };
 
 /** Líneas bajo el título: quién y cuándo descargó, cuántas filas y con qué filtros. */
 export function lineasEncabezado(fecha: string, quien: string | null, filas: number, filtros: Record<string, string>): string[] {

@@ -2,6 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { esEstadoAfiliacionValido } from "@/app/admin/afiliaciones/_datos";
 import { filtrarAsociados, listarAsociadosConProceso } from "@/lib/admin/asociados";
+import { filtrarPorGradoYProceso, leerFiltrosAsociados } from "@/lib/admin/filtrosAsociados";
 import { cargarPagosDelMes } from "@/lib/admin/pagosMes";
 import { cargarPanelReferidos } from "@/lib/admin/referidos";
 import { esMesISO } from "@/lib/pagosMes";
@@ -20,7 +21,7 @@ import type { TablaExportar } from "./tabla";
 const ESTADOS_CREDITO = ["pendiente", "aprobado", "rechazado"] as const;
 
 /** Filtros que respeta cada lista (los mismos de su página). */
-export type FiltrosExportar = { q?: string; estado?: string; mes?: string };
+export type FiltrosExportar = { q?: string; estado?: string; mes?: string; grado?: string; proceso?: string };
 
 export type ResultadoLista =
   | { ok: true; tabla: TablaExportar; filtros: Record<string, string>; detalle: string | null }
@@ -45,7 +46,7 @@ async function nombresPorId(supabase: SupabaseClient, ids: (string | null | unde
 /**
  * Carga una lista del admin con los MISMOS loaders y filtros de su página y la
  * deja lista para exportar. Quien llama ya pasó por exigirAdmin().
- * - asociados: `q` (nombre, cédula o asesor), igual que /admin/asociados.
+ * - asociados: `q` (nombre, cédula o asesor) y `grado` / `proceso` (desde el Resumen), igual que /admin/asociados.
  * - creditos: `estado` (pendiente por defecto), igual que /admin/creditos.
  * - afiliaciones: `estado` (pendiente por defecto), igual que /admin/afiliaciones.
  * - referidos: sin filtros.
@@ -58,9 +59,20 @@ export async function cargarListaExportar(
 ): Promise<ResultadoLista> {
   if (lista === "asociados") {
     const q = (filtros.q ?? "").trim().slice(0, 100);
+    // Mismos filtros del Resumen (grado / proceso, solo activos) que la página.
+    const extra = leerFiltrosAsociados({ grado: filtros.grado, proceso: filtros.proceso });
     const { filas, error } = await listarAsociadosConProceso(supabase);
     if (error) return { ok: false };
-    return { ok: true, tabla: tablaAsociados(filtrarAsociados(filas, q)), filtros: q ? { q } : {}, detalle: q ? "busqueda" : null };
+    const aplicados: Record<string, string> = {};
+    if (q) aplicados.q = q;
+    if (extra.grado) aplicados.grado = extra.grado;
+    if (extra.proceso) aplicados.proceso = extra.proceso;
+    return {
+      ok: true,
+      tabla: tablaAsociados(filtrarPorGradoYProceso(filtrarAsociados(filas, q), extra)),
+      filtros: aplicados,
+      detalle: Object.keys(aplicados).length ? "busqueda" : null,
+    };
   }
 
   if (lista === "afiliaciones") {
