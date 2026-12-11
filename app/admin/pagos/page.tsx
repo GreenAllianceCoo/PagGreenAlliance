@@ -19,7 +19,8 @@ const CLASE_FLECHA =
 /**
  * «Pagos del mes» (pedido de Sebas, 11-dic-2026): cada asociado con lo que se
  * recibió por su desprendible ese mes, los descuentos (banco y 30 % de la
- * cooperativa), lo que se le entrega y cuándo. Solo admin.
+ * cooperativa), lo que se le entrega y cuándo. Solo admin. Solo salen los
+ * asociados con el proceso ejecutivo en «Operando» (y quien ya tenga pago ese mes).
  */
 export default async function PagosPage({ searchParams }: { searchParams: Promise<{ mes?: string; q?: string }> }) {
   const { supabase, nombre } = await exigirAdmin();
@@ -100,7 +101,9 @@ export default async function PagosPage({ searchParams }: { searchParams: Promis
           </form>
 
           {visibles.length === 0 ? (
-            <p className="m-0 rounded-12 bg-admin-superficie p-4 text-15 text-admin-texto-3">No hay asociados para mostrar.</p>
+            <p className="m-0 rounded-12 bg-admin-superficie p-4 text-15 text-admin-texto-3">
+              No hay asociados con el proceso en «Operando» para mostrar.
+            </p>
           ) : (
             <section className="flex flex-col rounded-20 bg-admin-superficie px-4.5">
               {visibles.map(({ asociado, pago }) => (
@@ -125,7 +128,7 @@ export default async function PagosPage({ searchParams }: { searchParams: Promis
                   </div>
                   {pago ? (
                     <TarjetaPagoMes pago={pago} conMes={false} />
-                  ) : asociado.activo ? (
+                  ) : asociado.activo && asociado.estadoProceso === "operando" ? (
                     <BotonPagoDelMes
                       asociadoId={asociado.id}
                       nombre={asociado.nombre}

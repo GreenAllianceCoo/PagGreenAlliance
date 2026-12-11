@@ -67,6 +67,9 @@ export async function registrarPagoMes(_previo: EstadoRegistrarPagoMes, formData
       return { errores: { mes: "Este asociado ya tiene el pago de ese mes. Corrígelo en su lista de pagos." }, valores: entrada };
     }
     if (error.code === "42P01" || error.code === "PGRST205") return { errorGeneral: MENSAJE_SIN_MIGRACION, valores: entrada };
+    if (error.message?.includes("proceso en Operando")) {
+      return { errorGeneral: "Solo se registran pagos de asociados con el proceso ejecutivo en «Operando».", valores: entrada };
+    }
     if (error.message?.includes("debe ser para un asociado")) {
       return { errorGeneral: "Solo se registran pagos de asociados.", valores: entrada };
     }
