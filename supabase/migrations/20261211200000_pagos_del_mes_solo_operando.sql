@@ -5,8 +5,8 @@
 --  1. sellar_pago_mes(): un pago NUEVO solo se registra si el proceso del
 --     asociado está en «operando». Corregir o borrar un pago ya hecho sigue
 --     permitido (para arreglar errores).
---  2. mis_pagos_mes(): el asociado solo ve sus pagos si su proceso está en
---     «operando» o «terminado» (antes de operando no ve el cuadro).
+--  2. mis_pagos_mes(): el asociado solo ve sus pagos mientras su proceso
+--     esté en «operando» (ni antes ni en «terminado»).
 --
 -- Requiere 20261211000000_pagos_del_mes. Idempotente.
 -- PENDIENTE de aplicar en producción.
@@ -75,11 +75,11 @@ as $$
     from public.pagos_mes p
     join public.procesos_ejecutivos pe on pe.asociado_id = p.asociado_id
    where p.asociado_id = auth.uid()
-     and pe.estado >= 'operando'::public.estado_proceso_ejecutivo
+     and pe.estado = 'operando'::public.estado_proceso_ejecutivo
    order by p.mes desc
    limit 12;
 $$;
 revoke all on function public.mis_pagos_mes() from public, anon;
 grant execute on function public.mis_pagos_mes() to authenticated;
 comment on function public.mis_pagos_mes() is
-  'El asociado ve lo que recibe y la fecha de entrega de sus últimos 12 pagos del mes, solo si su proceso está en operando o terminado. Nunca el valor del desprendible ni los descuentos.';
+  'El asociado ve lo que recibe y la fecha de entrega de sus últimos 12 pagos del mes, solo mientras su proceso esté en operando. Nunca el valor del desprendible ni los descuentos.';
