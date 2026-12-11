@@ -2,12 +2,15 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { esEstadoAfiliacionValido } from "@/app/admin/afiliaciones/_datos";
 import { filtrarAsociados, listarAsociadosConProceso } from "@/lib/admin/asociados";
+import { cargarPagosDelMes } from "@/lib/admin/pagosMes";
 import { cargarPanelReferidos } from "@/lib/admin/referidos";
+import { esMesISO } from "@/lib/pagosMes";
 import { registrar } from "@/lib/servidor/registro";
 import {
   tablaAfiliaciones,
   tablaAsociados,
   tablaCreditos,
+  tablaPagos,
   tablaReferidos,
   type FilaCreditoExportar,
   type ListaExportar,
@@ -17,7 +20,7 @@ import type { TablaExportar } from "./tabla";
 const ESTADOS_CREDITO = ["pendiente", "aprobado", "rechazado"] as const;
 
 /** Filtros que respeta cada lista (los mismos de su página). */
-export type FiltrosExportar = { q?: string; estado?: string };
+export type FiltrosExportar = { q?: string; estado?: string; mes?: string };
 
 export type ResultadoLista =
   | { ok: true; tabla: TablaExportar; filtros: Record<string, string>; detalle: string | null }
@@ -46,6 +49,7 @@ async function nombresPorId(supabase: SupabaseClient, ids: (string | null | unde
  * - creditos: `estado` (pendiente por defecto), igual que /admin/creditos.
  * - afiliaciones: `estado` (pendiente por defecto), igual que /admin/afiliaciones.
  * - referidos: sin filtros.
+ * - pagos: `mes` («2026-12», obligatorio) y `q`, igual que /admin/pagos.
  */
 export async function cargarListaExportar(
   supabase: SupabaseClient,
@@ -75,6 +79,17 @@ export async function cargarListaExportar(
     const asesores = await nombresPorId(supabase, crudas.map((f) => f.asesor_id));
     const filas = crudas.map((f) => ({ ...f, asesor: f.asesor_id ? (asesores.get(f.asesor_id) ?? null) : null }));
     return { ok: true, tabla: tablaAfiliaciones(filas), filtros: { estado }, detalle: estado };
+  }
+
+  if (lista === "pagos") {
+    if (!filtros.mes || !esMesISO(filtros.mes)) return { ok: false };
+    const mes = filtros.mes;
+    const q = (filtros.q ?? "").trim().slice(0, 100);
+    const resultado = await cargarPagosDelMes(supabase, mes);
+    if (!resultado.ok) return { ok: false };
+    const ids = new Set(filtrarAsociados(resultado.filas.map((f) => f.asociado), q).map((a) => a.id));
+    const filas = resultado.filas.filter((f) => ids.has(f.asociado.id));
+    return { ok: true, tabla: tablaPagos(filas, mes), filtros: q ? { mes, q } : { mes }, detalle: mes };
   }
 
   if (lista === "referidos") {

@@ -29,6 +29,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const resultado = await cargarListaExportar(supabase, lista as ListaExportar, {
     q: busqueda.get("q") ?? undefined,
     estado: busqueda.get("estado") ?? undefined,
+    mes: busqueda.get("mes") ?? undefined,
   });
   if (!resultado.ok) {
     return new NextResponse("No pudimos preparar el archivo. Intenta de nuevo.", { status: 500 });

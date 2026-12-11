@@ -17,6 +17,8 @@ import { createClient } from "@/lib/supabase/server";
 import { Cuenta } from "@/components/pantallas/Cuenta";
 import { ComprobanteDesembolso } from "@/components/cuenta/ComprobanteDesembolso";
 import { TarjetaReferidos } from "@/components/cuenta/TarjetaReferidos";
+import { TarjetaPagoMes } from "@/components/cuenta/TarjetaPagoMes";
+import { cargarMisPagosMes } from "@/lib/asociado/pagosMes";
 import { rutaAfiliacionConCodigo } from "@/lib/referidos/codigo";
 import { cargarMiCodigoReferido } from "@/lib/referidos/servidor";
 import { urlDelSitio } from "@/lib/servidor/sitio";
@@ -88,12 +90,14 @@ export default async function CuentaPage({
   // S-13: solo los asociados participan en el sorteo.
   const esAsociado = perfil?.rol === "asociado";
 
-  const [fotoCarne, publicacionesConvenios, miReferido] = await Promise.all([
+  const [fotoCarne, publicacionesConvenios, miReferido, misPagos] = await Promise.all([
     esAsociado ? urlFotoCarneDeAsociado(user.id) : null,
     // §B5: el detalle de cada convenio muestra sus publicaciones activas (solo asociados; RLS).
     esAsociado ? resumenesPorConvenio(supabase) : {},
     // Código de referido (20261202000000): solo asociados activos; la base lo crea la primera vez.
     esAsociado ? cargarMiCodigoReferido(supabase) : null,
+    // Pago del mes (20261211000000): solo lo que recibe y la fecha de entrega.
+    esAsociado ? cargarMisPagosMes(supabase) : [],
   ]);
   // Con el programa apagado solo se muestra si ya tiene un bono (para ver su estado).
   const mostrarReferidos = miReferido && (miReferido.programaActivo || miReferido.bonoEstado);
@@ -127,6 +131,7 @@ export default async function CuentaPage({
       accionSalir={cerrarSesion}
       perfilAsociado={perfil}
       ganadorSorteo={ganadorSorteo}
+      pagoMes={misPagos.length ? <TarjetaPagoMes pagos={misPagos} hoy={hoy} /> : undefined}
       referidos={
         mostrarReferidos ? (
           <TarjetaReferidos

@@ -71,6 +71,8 @@ export type CuentaProps = {
   accionDesembolso?: ReactNode;
   /** Cuadro del código de referido (components/cuenta/TarjetaReferidos.tsx), debajo del carné. */
   referidos?: ReactNode;
+  /** «Tu pago del mes» (components/cuenta/TarjetaPagoMes.tsx): lo que recibe y cuándo. Sin pagos, no se pinta. */
+  pagoMes?: ReactNode;
 };
 
 /** «Aprobada» → verde, «Rechazada» → rojo, «En revisión» / cualquier otro → ámbar (pieza 3a, Badge). */
@@ -254,6 +256,7 @@ export function Cuenta({
   ganadorSorteo,
   accionDesembolso,
   referidos,
+  pagoMes,
 }: CuentaProps) {
   // D-16: mensaje si NO puede pedir crédito (no operando, inactivo, sin cupo…); null = puede.
   const creditoBloqueado = perfilAsociado && !perfilAsociado.credito.puedeSolicitar ? perfilAsociado.credito.mensaje : null;
@@ -317,6 +320,8 @@ export function Cuenta({
             </span>
           </p>
         ) : null}
+
+        {pagoMes}
 
         <div className="flex flex-col gap-4 lg:grid lg:grid-cols-3 lg:gap-6">
           <section className="relative flex flex-col gap-4 overflow-hidden rounded-28 bg-ga-superficie p-5 lg:col-span-2 lg:gap-5.5 lg:p-8">
