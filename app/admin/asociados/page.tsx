@@ -4,25 +4,51 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { BotonesExportar } from "@/components/admin/BotonesExportar";
 import { exigirAdminOSecretario } from "@/lib/admin/servidor";
 import { filtrarAsociados, listarAsociadosConProceso } from "@/lib/admin/asociados";
+import { filtrarPorGradoYProceso, hayFiltrosAsociados, leerFiltrosAsociados, textoFiltrosAsociados } from "@/lib/admin/filtrosAsociados";
 import { enmascararCedula } from "@/lib/mascara";
 import { ESTADOS_PROCESO } from "@/lib/procesoEjecutivo";
 
 export const metadata: Metadata = { title: "Asociados · Admin · Green Alliance" };
 
 /** Lista de asociados con el estado de su proceso ejecutivo (pieza 3m). La ven admin y secretario. */
-export default async function AsociadosPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+export default async function AsociadosPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; grado?: string; proceso?: string }>;
+}) {
   const { supabase, nombre, rol } = await exigirAdminOSecretario();
-  const { q = "" } = await searchParams;
+  const params = await searchParams;
+  const q = params.q ?? "";
+  // Desde el Resumen (D11): clic en un grado o en un estado del proceso.
+  const filtros = leerFiltrosAsociados(params);
   const { filas, error } = await listarAsociadosConProceso(supabase);
-  const visibles = filtrarAsociados(filas, q);
+  const visibles = filtrarPorGradoYProceso(filtrarAsociados(filas, q), filtros);
 
   return (
     <AdminShell nombre={nombre} seccion="asociados" rol={rol}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="m-0 font-display text-30 font-semibold tracking-titular lg:text-34">Asociados</h1>
-        {rol === "admin" ? <BotonesExportar lista="asociados" filtros={{ q: q.trim() || undefined }} /> : null}
+        {rol === "admin" ? <BotonesExportar
+            lista="asociados"
+            filtros={{ q: q.trim() || undefined, grado: filtros.grado ?? undefined, proceso: filtros.proceso ?? undefined }}
+          /> : null}
       </div>
+      {hayFiltrosAsociados(filtros) ? (
+        <p className="m-0 flex flex-wrap items-center gap-2 text-14 text-admin-texto-2">
+          <span className="inline-flex items-center rounded-full bg-admin-verde-fondo px-3 py-1.5 font-semibold text-admin-verde-2">
+            {textoFiltrosAsociados(filtros)} · solo activos
+          </span>
+          <span className="text-admin-texto-3">
+            {visibles.length} {visibles.length === 1 ? "asociado" : "asociados"}
+          </span>
+          <Link href="/admin/asociados" className="font-semibold text-admin-verde-2 no-underline hover:underline">
+            Quitar filtro
+          </Link>
+        </p>
+      ) : null}
       <form role="search" className="flex">
+        {filtros.grado ? <input type="hidden" name="grado" value={filtros.grado} /> : null}
+        {filtros.proceso ? <input type="hidden" name="proceso" value={filtros.proceso} /> : null}
         <label htmlFor="buscar-asociado" className="sr-only">
           Buscar por nombre, cédula o asesor
         </label>

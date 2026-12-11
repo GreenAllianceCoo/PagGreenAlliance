@@ -8,12 +8,16 @@ import {
   buscarMes,
   conversionAfiliacion,
   mesAnterior,
+  mesDeSemana,
   mesLargo,
   mesTitulo,
   PERIODOS_TENDENCIA,
   pesosCorto,
   porcentaje,
   recortarPeriodo,
+  semanaCorta,
+  semanaLarga,
+  semanaTitulo,
   variacion,
   type MesTendencia,
   type PeriodoTendencia,
@@ -208,6 +212,88 @@ function DetalleMes({ todos, mes, esActual }: { todos: MesTendencia[]; mes: MesT
   );
 }
 
+/** Columnas de la tabla única (debajo de las gráficas). */
+const COLUMNAS_TABLA: FilaDetalle[] = FILAS_DETALLE;
+
+/**
+ * Una sola tabla con todas las cifras del periodo (antes había un «Ver tabla»
+ * por gráfica; Sebas pidió que se viera mejor y como botón). Ocupa todo el
+ * ancho y se desplaza de lado en celular.
+ */
+function TablaCifras({
+  puntos,
+  porSemanas,
+  resaltado,
+}: {
+  puntos: MesTendencia[];
+  porSemanas: boolean;
+  resaltado: string | null;
+}) {
+  const [abierta, setAbierta] = useState(false);
+  const titulo = porSemanas ? semanaTitulo : mesTitulo;
+  return (
+    <section aria-label="Cifras en tabla" className="flex flex-col gap-3">
+      <button
+        type="button"
+        aria-expanded={abierta}
+        aria-controls="tabla-cifras"
+        onClick={() => setAbierta((a) => !a)}
+        className="flex h-11 items-center justify-center gap-2 self-start rounded-full bg-admin-superficie px-5 text-14 font-semibold text-admin-verde-2 shadow-[inset_0_0_0_1px_var(--ga-admin-borde)] outline-none transition-colors hover:bg-admin-superficie-2 hover:text-admin-texto focus-visible:shadow-[0_0_0_2px_var(--ga-admin-verde)]"
+      >
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <rect x="1.5" y="2.5" width="13" height="11" rx="2" />
+          <path d="M1.5 6.5h13M6 6.5v7" />
+        </svg>
+        {abierta ? "Ocultar la tabla" : `Ver las cifras en tabla (${porSemanas ? "por semana" : "por mes"})`}
+        <svg
+          aria-hidden="true"
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          className={`transition-transform ${abierta ? "rotate-180" : ""}`}
+        >
+          <path d="M2.5 4.5 6 8l3.5-3.5" />
+        </svg>
+      </button>
+      {abierta ? (
+        <div id="tabla-cifras" className="overflow-x-auto rounded-20 bg-admin-superficie p-3 sm:p-5">
+          <table className="w-full min-w-[720px] border-collapse text-left text-14">
+            <caption className="sr-only">Cifras {porSemanas ? "por semana" : "por mes"} del periodo elegido</caption>
+            <thead>
+              <tr className="text-13 text-admin-texto-3">
+                <th scope="col" className="sticky left-0 bg-admin-superficie py-2 pr-4 font-semibold">{porSemanas ? "Semana" : "Mes"}</th>
+                {COLUMNAS_TABLA.map((c) => (
+                  <th key={c.nombre} scope="col" className="py-2 pr-4 text-right font-semibold">{c.nombre}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {[...puntos].reverse().map((m) => (
+                <tr key={m.mes} className={`border-t border-admin-borde-sutil ${m.mes === resaltado ? "bg-admin-superficie-2" : ""}`}>
+                  <th scope="row" className={`sticky left-0 py-2 pr-4 font-normal text-admin-texto-2 ${m.mes === resaltado ? "bg-admin-superficie-2" : "bg-admin-superficie"}`}>
+                    {titulo(m.mes)}
+                  </th>
+                  {COLUMNAS_TABLA.map((c) => {
+                    const v = c.valor(m);
+                    return (
+                      <td key={c.nombre} className="whitespace-nowrap py-2 pr-4 text-right">
+                        {v == null ? <span className="text-admin-texto-3">—</span> : c.formato(v)}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
 function BotonPeriodo({ activo, onClick, children }: { activo: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button
@@ -230,9 +316,10 @@ function BotonPeriodo({ activo, onClick, children }: { activo: boolean; onClick:
  * series, y el detalle del mes elegido frente al mes anterior y al año pasado.
  * Todo con los datos de `admin_tendencias_resumen()` (sin SQL nuevo).
  */
-export function TableroTendencias({ meses }: { meses: MesTendencia[] | null }) {
+export function TableroTendencias({ meses, semanas = null }: { meses: MesTendencia[] | null; semanas?: MesTendencia[] | null }) {
   const [periodo, setPeriodo] = useState<PeriodoTendencia>(12);
   const [elegido, setElegido] = useState<string | null>(null);
+  const [semanaElegida, setSemanaElegida] = useState<string | null>(null);
 
   if (!meses) {
     return (
@@ -246,10 +333,28 @@ export function TableroTendencias({ meses }: { meses: MesTendencia[] | null }) {
   const periodos = PERIODOS_TENDENCIA.filter((p, i) => p <= meses.length || i === 0);
   const visibles = recortarPeriodo(meses, periodo);
   const actual = meses[meses.length - 1];
-  const mes = buscarMes(visibles, elegido) ?? actual;
+  const mes = buscarMes(meses, elegido) ?? actual;
   const esActual = mes.mes === actual.mes;
   const prefijo = esActual ? "Este mes" : mesTitulo(mes.mes);
-  const elegir = (m: string) => setElegido(m === actual.mes ? null : m);
+  const elegir = (m: string) => {
+    setSemanaElegida(null);
+    setElegido(m === actual.mes ? null : m);
+  };
+
+  // Vista de 3 meses por semanas (si la base ya tiene la función semanal).
+  const porSemanas = periodo === 3 && !!semanas && semanas.length > 0;
+  const puntos = porSemanas && semanas ? semanas : visibles;
+  const ultimaSemana = semanas && semanas.length > 0 ? semanas[semanas.length - 1].mes : null;
+  const resaltado = porSemanas ? semanaElegida ?? (esActual ? ultimaSemana : null) : mes.mes;
+  const elegirSemana = (lunes: string) => {
+    const delMes = mesDeSemana(lunes);
+    setElegido(delMes && delMes !== actual.mes ? delMes : null);
+    setSemanaElegida(lunes);
+  };
+  const etiquetas = porSemanas
+    ? { etiquetaCorta: semanaCorta, etiquetaLarga: semanaLarga, etiquetaTitulo: semanaTitulo }
+    : {};
+  const tramo = porSemanas ? `últimas ${puntos.length} semanas` : `últimos ${visibles.length} meses`;
 
   return (
     <section aria-labelledby="tendencias" className="flex flex-col gap-4">
@@ -259,12 +364,13 @@ export function TableroTendencias({ meses }: { meses: MesTendencia[] | null }) {
           <p className="m-0 text-14 text-admin-texto-3" aria-live="polite">
             Mostrando <strong className="text-admin-texto">{mesLargo(mes.mes)}</strong>
             {esActual ? " (mes en curso)" : null}
+            {porSemanas ? " · gráficas por semana" : null}
             {!esActual ? (
               <>
                 {" · "}
                 <button
                   type="button"
-                  onClick={() => setElegido(null)}
+                  onClick={() => elegir(actual.mes)}
                   className="bg-transparent p-0 font-semibold text-admin-verde-2 underline-offset-2 hover:underline"
                 >
                   Volver al mes en curso
@@ -291,9 +397,9 @@ export function TableroTendencias({ meses }: { meses: MesTendencia[] | null }) {
       <div className="grid gap-4 lg:grid-cols-2">
         <GraficaMeses
           id="tendencia-creditos"
-          titulo={`Créditos · últimos ${visibles.length} meses`}
+          titulo={`Créditos · ${tramo}`}
           icono={<IconoSeccion seccion="creditos" />}
-          meses={visibles}
+          meses={puntos}
           series={[
             { nombre: "Solicitado", claseColor: "bg-admin-serie-1", valor: (m) => m.montoSolicitado },
             { nombre: "Desembolsado", claseColor: "bg-admin-serie-2", valor: (m) => m.montoDesembolsado },
@@ -301,26 +407,30 @@ export function TableroTendencias({ meses }: { meses: MesTendencia[] | null }) {
           extras={[{ nombre: "Aprobado", valor: (m) => m.montoAprobado }]}
           formato={formatearPesos}
           formatoEje={pesosCorto}
-          seleccionado={mes.mes}
-          onSeleccionar={elegir}
+          seleccionado={resaltado}
+          onSeleccionar={porSemanas ? elegirSemana : elegir}
+          {...etiquetas}
           resumen={<>{prefijo}: <strong className="text-admin-texto">{formatearPesos(mes.montoDesembolsado)}</strong> desembolsado</>}
         />
         <GraficaMeses
           id="tendencia-afiliaciones"
-          titulo={`Afiliaciones · últimos ${visibles.length} meses`}
+          titulo={`Afiliaciones · ${tramo}`}
           icono={<IconoSeccion seccion="afiliaciones" />}
-          meses={visibles}
+          meses={puntos}
           series={[
             { nombre: "Solicitudes recibidas", claseColor: "bg-admin-serie-1", valor: (m) => m.afiliaciones },
             { nombre: "Asociados nuevos", claseColor: "bg-admin-serie-2", valor: (m) => m.nuevosAsociados },
           ]}
           formato={formatoConteo}
           formatoEje={formatoEjeConteo}
-          seleccionado={mes.mes}
-          onSeleccionar={elegir}
+          seleccionado={resaltado}
+          onSeleccionar={porSemanas ? elegirSemana : elegir}
+          {...etiquetas}
           resumen={<>{prefijo}: <strong className="text-admin-texto">{formatoConteo(mes.nuevosAsociados)}</strong> asociados nuevos</>}
         />
       </div>
+
+      <TablaCifras puntos={puntos} porSemanas={porSemanas} resaltado={resaltado} />
 
       <DetalleMes todos={meses} mes={mes} esActual={esActual} />
     </section>

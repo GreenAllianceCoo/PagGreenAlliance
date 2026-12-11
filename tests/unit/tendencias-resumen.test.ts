@@ -4,6 +4,11 @@ import { createElement } from "react";
 import {
   buscarMes,
   cargarTendencias,
+  cargarTendenciasSemanas,
+  mesDeSemana,
+  normalizarSemanas,
+  semanaCorta,
+  semanaLarga,
   conversionAfiliacion,
   mesAnterior,
   mesCorto,
@@ -88,8 +93,8 @@ const meses: MesTendencia[] = Array.from({ length: 12 }, (_, i) => ({
   montoDesembolsado: i * 500_000,
 }));
 
-const html = (tendencias: MesTendencia[] | null) =>
-  renderToStaticMarkup(createElement(ResumenAdmin, { metricas, tendencias, alertasPendientes: 0 }));
+const html = (tendencias: MesTendencia[] | null, semanas: MesTendencia[] | null = null) =>
+  renderToStaticMarkup(createElement(ResumenAdmin, { metricas, tendencias, semanas, alertasPendientes: 0 }));
 
 describe("tendencias del Resumen: gráficas", () => {
   it("dibuja las dos gráficas con leyenda, ayuda por mes y tabla", () => {
@@ -98,7 +103,7 @@ describe("tendencias del Resumen: gráficas", () => {
     expect(h).toContain("Afiliaciones · últimos 12 meses");
     expect(h).toContain("Desembolsado");
     expect(h).toContain("Asociados nuevos");
-    expect(h).toContain("Ver tabla");
+    expect(h).toContain("Ver las cifras en tabla (por mes)");
     // Ayuda accesible por mes con todas las series (y el «Aprobado» que solo va en la ayuda).
     expect(h).toContain('aria-label="diciembre de 2026: Solicitado $ 11.000.000, Desembolsado $ 5.500.000, Aprobado $ 8.800.000"');
     // Este mes (el último): total desembolsado.
@@ -172,5 +177,27 @@ describe("tablero interactivo: lo que se ve", () => {
     expect(h).toContain("24 meses");
     // Asociados nuevos dic-2026 (8) vs dic-2025 (4): ▲ 4 (+100 %).
     expect(h).toContain("▲ 4 (+100 %)");
+  });
+});
+
+describe("vista de 3 meses por semanas", () => {
+  it("normaliza la RPC semanal y nombra las semanas", async () => {
+    expect(normalizarSemanas([{ semana: "2026-11-30", afiliaciones: 2, nuevos_asociados: "1" }, { semana: "2026-11" }])).toEqual([
+      { mes: "2026-11-30", afiliaciones: 2, nuevosAsociados: 1, montoSolicitado: 0, montoAprobado: 0, montoDesembolsado: 0 },
+    ]);
+    expect(normalizarSemanas(null)).toBeNull();
+    expect(semanaCorta("2026-11-30")).toBe("30 nov");
+    expect(semanaLarga("2026-12-07")).toBe("semana del 7 de diciembre de 2026");
+    expect(mesDeSemana("2026-11-30")).toBe("2026-11");
+    const rpc = vi.fn(async () => ({ data: [], error: null }));
+    await cargarTendenciasSemanas({ rpc } as never);
+    expect(rpc).toHaveBeenCalledWith("admin_tendencias_semanas", { p_semanas: 14 });
+    expect(await cargarTendenciasSemanas({ rpc: async () => ({ data: null, error: { message: "no existe" } }) } as never)).toBeNull();
+  });
+  it("la tabla es una sola, con botón, y ya no hay un «Ver tabla» por gráfica", () => {
+    const h = html(meses);
+    expect(h).not.toContain("<details");
+    expect(h.match(/Ver las cifras en tabla/g)).toHaveLength(1);
+    expect(h).toMatch(/<button[^>]*aria-expanded="false"[^>]*aria-controls="tabla-cifras"/);
   });
 });
