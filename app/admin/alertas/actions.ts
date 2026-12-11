@@ -5,6 +5,7 @@ import { exigirAdmin } from "@/lib/admin/servidor";
 import { registrar } from "@/lib/servidor/registro";
 import { textoDe } from "@/lib/validaciones/comunes";
 import { esquemaMarcarAlerta } from "@/lib/validaciones/admin";
+import { PATRON_CLAVE_ALERTA_AUTO } from "@/lib/alertasAutomaticasTipos";
 import { esquemaRechazarRecuperacion, type CampoRechazarRecuperacion } from "@/lib/validaciones/recuperacion";
 import { erroresPorCampo } from "@/lib/validaciones/comunes";
 
@@ -80,4 +81,25 @@ export async function rechazarRecuperacion(
 
   revalidatePath("/admin/alertas");
   return { mensaje: "Solicitud rechazada." };
+}
+
+/**
+ * «Marcar atendida» de una alerta automática (pago por entregar, sin pago del
+ * mes, fin del conteo, cumpleaños). Solo admin; la RPC lo vuelve a comprobar.
+ */
+export async function atenderAlertaAutomatica(
+  _previo: EstadoMarcarAlerta,
+  formData: FormData,
+): Promise<EstadoMarcarAlerta> {
+  const { supabase } = await exigirAdmin();
+  const clave = textoDe(formData, "clave");
+  if (!PATRON_CLAVE_ALERTA_AUTO.test(clave)) return { error: "Falta la alerta." };
+
+  const { error } = await supabase.rpc("admin_atender_alerta_auto", { p_clave: clave });
+  if (error) {
+    registrar("error", { evento: "admin_atender_alerta_auto_fallo", codigo: error.code, mensaje: error.message });
+    return { error: "No pudimos marcar la alerta. Intenta de nuevo." };
+  }
+  revalidatePath("/admin", "layout");
+  return { mensaje: "Alerta atendida." };
 }

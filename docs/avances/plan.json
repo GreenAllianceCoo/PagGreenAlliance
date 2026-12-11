@@ -2154,6 +2154,32 @@
       "origen": "Agregado",
       "agente": "Sebas",
       "nota": "11-dic: sin la migración no funciona «Pago del mes»."
+    },
+    {
+      "id": "4.39",
+      "fase": 4,
+      "actividad": "Alertas automáticas del admin: pagos por entregar, asociados en Operando sin pago del mes (desde el día 18), créditos sin responder, afiliaciones con más de 2 días sin revisar, 36 meses por terminar (60 días) y cumpleaños de la semana; nueva «Fecha de nacimiento» en la ficha del asociado (migración 20261212000000)",
+      "peso": 3,
+      "depende": [
+        "4.38"
+      ],
+      "estado": "En curso",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "11-dic: PR abierto."
+    },
+    {
+      "id": "6.59",
+      "fase": 6,
+      "actividad": "Aplicar la migración 20261212000000 en el SQL Editor, fusionar el PR de alertas y llenar a mano las fechas de nacimiento en cada ficha",
+      "peso": 1,
+      "depende": [
+        "4.39"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "11-dic: sin la migración las alertas nuevas no funcionan."
     }
   ],
   "pendientes": [
@@ -4081,6 +4107,28 @@
       "estado": "Pendiente",
       "gantt": "6.58",
       "nota": "11-dic"
+    },
+    {
+      "id": "P-176",
+      "categoria": "Funcionalidad",
+      "area": "Panel admin",
+      "tarea": "Alertas automáticas del admin (pagos, créditos, afiliaciones, 36 meses, cumpleaños); PR abierto",
+      "responsable": "sesión principal",
+      "prioridad": "Media",
+      "estado": "En curso",
+      "gantt": "4.39",
+      "nota": "11-dic"
+    },
+    {
+      "id": "P-177",
+      "categoria": "Configuración",
+      "area": "Base de datos",
+      "tarea": "Aplicar migración 20261212000000, fusionar el PR de alertas y llenar fechas de nacimiento",
+      "responsable": "Sebas",
+      "prioridad": "Alta",
+      "estado": "Pendiente",
+      "gantt": "6.59",
+      "nota": "11-dic"
     }
   ],
   "bitacora": [
@@ -5147,6 +5195,13 @@
       "tareas": "4.38, 6.58 (P-174, P-175)",
       "cambio": "Pago del mes por asociado en PR 60",
       "detalle": "Botón «Pago del mes» en Admin, 120.000 banco + 30 % cooperativa, entrega a 3 días hábiles (festivos de Colombia), tarjeta en /cuenta, Excel «pagos» con formato GA y registro de cambios. Sebas debe aplicar la migración 20261211000000 y confirmar si el 30 % va después del descuento del banco."
+    },
+    {
+      "fecha": "2026-12-11",
+      "agente": "sesión principal",
+      "tareas": "4.39, 6.59 (P-176, P-177)",
+      "cambio": "Alertas automáticas del admin (PR abierto)",
+      "detalle": "Alertas avisa de pagos por entregar, asociados en Operando sin pago del mes (desde el día 18), créditos sin responder, afiliaciones con más de 2 días sin revisar, 36 meses por terminar (60 días) y cumpleaños de la semana; nueva fecha de nacimiento en la ficha. Sebas debe correr la migración 20261212000000 y fusionar el PR; las fechas de nacimiento se llenan a mano."
     }
   ]
 }

@@ -3,21 +3,29 @@ import Link from "next/link";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { FilaAlerta } from "@/components/admin/FilaAlerta";
 import { FilaRecuperacion } from "@/components/admin/FilaRecuperacion";
+import { FilaAlertaAutomatica } from "@/components/admin/FilaAlertaAutomatica";
+import { listarAlertasAutomaticas } from "@/lib/admin/alertasAutomaticas";
+import { TITULO_ALERTA_AUTOMATICA } from "@/lib/alertasAutomaticasTipos";
 import { exigirAdmin } from "@/lib/admin/servidor";
 import { listarAlertas, type EstadoAlerta } from "@/lib/admin/alertas";
 import { listarRecuperaciones } from "@/lib/admin/recuperaciones";
 
 export const metadata: Metadata = { title: "Alertas · Admin · Green Alliance" };
 
-/** Bandeja de alertas de retiro anticipado y renovación (pieza 3m). */
+/**
+ * Bandeja de alertas (pieza 3m): retiro anticipado y renovación, recuperación de
+ * acceso y, en «Pendientes», las alertas automáticas (20261212000000).
+ */
 export default async function AlertasPage({ searchParams }: { searchParams: Promise<{ estado?: string }> }) {
   const { supabase, nombre, userId } = await exigirAdmin();
   const { estado: crudo } = await searchParams;
   const estado: EstadoAlerta = crudo === "atendida" ? "atendida" : "pendiente";
-  const [{ filas, error }, recuperaciones] = await Promise.all([
+  const [{ filas, error }, recuperaciones, automaticas] = await Promise.all([
     listarAlertas(supabase, estado),
     listarRecuperaciones(supabase, userId, estado === "pendiente" ? "pendiente" : "resueltas"),
+    estado === "pendiente" ? listarAlertasAutomaticas(supabase) : Promise.resolve({ grupos: [], total: 0, error: false }),
   ]);
+  const totalVisibles = filas.length + recuperaciones.filas.length + automaticas.total;
 
   return (
     <AdminShell nombre={nombre} seccion="alertas">
@@ -36,7 +44,7 @@ export default async function AlertasPage({ searchParams }: { searchParams: Prom
             }
           >
             {e === "pendiente"
-              ? `Pendientes${estado === e ? ` · ${filas.length + recuperaciones.filas.length}` : ""}`
+              ? `Pendientes${estado === e ? ` · ${totalVisibles}` : ""}`
               : "Atendidas"}
           </Link>
         ))}
@@ -64,17 +72,39 @@ export default async function AlertasPage({ searchParams }: { searchParams: Prom
         <p className="m-0 rounded-12 bg-admin-superficie p-4 text-15 text-admin-rojo-2">
           No pudimos cargar las alertas. Intenta de nuevo.
         </p>
-      ) : filas.length === 0 && recuperaciones.filas.length === 0 ? (
+      ) : totalVisibles === 0 ? (
         <p className="m-0 rounded-12 bg-admin-superficie p-4 text-15 text-admin-texto-3">
           No hay alertas {estado === "pendiente" ? "pendientes" : "atendidas"}.
         </p>
       ) : filas.length === 0 ? null : (
-        <section className="max-w-[820px] overflow-hidden rounded-20 bg-admin-superficie">
-          {filas.map((a) => (
-            <FilaAlerta key={a.id} alerta={a} />
-          ))}
+        <section aria-labelledby="pedidos-titulo" className="flex max-w-[820px] flex-col gap-2.5">
+          <h2 id="pedidos-titulo" className="m-0 text-12 font-semibold text-admin-texto-3">
+            Retiro anticipado y renovación
+          </h2>
+          <div className="overflow-hidden rounded-20 bg-admin-superficie">
+            {filas.map((a) => (
+              <FilaAlerta key={a.id} alerta={a} />
+            ))}
+          </div>
         </section>
       )}
+      {automaticas.error ? (
+        <p className="m-0 rounded-12 bg-admin-superficie p-4 text-15 text-admin-rojo-2">
+          No pudimos cargar las alertas automáticas. Intenta de nuevo.
+        </p>
+      ) : null}
+      {automaticas.grupos.map((g) => (
+        <section key={g.tipo} aria-labelledby={`auto-${g.tipo}`} className="flex max-w-[820px] flex-col gap-2.5">
+          <h2 id={`auto-${g.tipo}`} className="m-0 text-12 font-semibold text-admin-texto-3">
+            {TITULO_ALERTA_AUTOMATICA[g.tipo]} · {g.filas.length}
+          </h2>
+          <div className="overflow-hidden rounded-20 bg-admin-superficie">
+            {g.filas.map((f) => (
+              <FilaAlertaAutomatica key={f.clave} fila={f} />
+            ))}
+          </div>
+        </section>
+      ))}
     </AdminShell>
   );
 }
