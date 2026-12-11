@@ -12,6 +12,9 @@ import { cargarResumenPagos, normalizarResumenPagos, promedioPorPago, type Resum
 import { ResumenAdmin } from "@/components/admin/ResumenAdmin";
 import type { MetricasAdmin } from "@/lib/admin/metricas";
 
+// El Resumen incluye el formulario de metas (Server Action con server-only).
+vi.mock("@/app/admin/actions-metas", () => ({ guardarMetaMes: async () => ({}) }));
+
 describe("D11: filtros de Asociados desde el Resumen", () => {
   const filas = [
     { grado: "PT", estadoProceso: "operando" as const, activo: true },

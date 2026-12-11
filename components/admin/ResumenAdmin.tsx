@@ -10,6 +10,9 @@ import { TableroTendencias } from "@/components/admin/TableroTendencias";
 import { enlaceAsociados } from "@/lib/admin/filtrosAsociados";
 import { PagosResumen } from "@/components/admin/PagosResumen";
 import type { ResumenPagos } from "@/lib/admin/pagosResumen";
+import { MetasMes } from "@/components/admin/MetasMes";
+import { EmbudoAfiliacion, RankingAsesoresMes } from "@/components/admin/EmbudoYRanking";
+import type { MesEmbudo, MetasMes as DatosMetas, RankingAsesores } from "@/lib/admin/tableroExtra";
 import { ESTADOS_PROCESO, ETIQUETA_ESTADO_PROCESO } from "@/lib/procesoEjecutivo";
 import { nombreInstitucion } from "@/lib/validaciones/instituciones";
 
@@ -22,6 +25,10 @@ type Props = {
   semanas?: MesTendencia[] | null;
   /** «Pagos del mes» (D6). Solo admin; null = secretario, sin migración o falló: no se muestra. */
   pagos?: ResumenPagos | null;
+  /** D7, D9 y D10. null = sin migración o falló: ese cuadro no se muestra. */
+  embudo?: MesEmbudo[] | null;
+  metas?: DatosMetas | null;
+  ranking?: RankingAsesores | null;
   alertasPendientes: number;
   /** El secretario ve las mismas cifras, sin enlaces a secciones que no tiene (Sorteo, Alertas). */
   soloLectura?: boolean;
@@ -38,7 +45,7 @@ function Relleno({ parte, indice, clase = "bg-admin-verde" }: { parte: number; i
 }
 
 /** Pieza 3r (4.7): «Resumen de clientes». Solo cifras agregadas, sin datos personales ni tasa. */
-export function ResumenAdmin({ metricas, tendencias = null, semanas = null, pagos = null, alertasPendientes, soloLectura = false }: Props) {
+export function ResumenAdmin({ metricas, tendencias = null, semanas = null, pagos = null, embudo = null, metas = null, ranking = null, alertasPendientes, soloLectura = false }: Props) {
   const encabezado = (
     <div className="flex flex-col gap-1">
       <h1 className="m-0 font-display text-30 font-semibold tracking-titular lg:text-34">Resumen de clientes</h1>
@@ -96,9 +103,18 @@ export function ResumenAdmin({ metricas, tendencias = null, semanas = null, pago
         />
       </section>
 
+      <MetasMes metas={metas} puedeEditar={!soloLectura} />
+
       <TableroTendencias meses={tendencias} semanas={semanas} />
 
       {soloLectura ? null : <PagosResumen resumen={pagos} />}
+
+      {embudo || ranking ? (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <EmbudoAfiliacion meses={embudo} />
+          <RankingAsesoresMes ranking={ranking} />
+        </div>
+      ) : null}
 
       {metricas.asociadosActivos === 0 ? (
         <p className="m-0 rounded-20 bg-admin-superficie p-5 text-15 text-admin-texto-3">Todavía no hay asociados activos.</p>

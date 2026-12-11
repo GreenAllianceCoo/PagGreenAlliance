@@ -63,6 +63,18 @@ export default function RootLayout({
       <body>
         {children}
         <BotonWhatsappFlotante />
+        {/*
+          P1 (dic-2026): Vercel Web Analytics, sin cookies ni datos personales.
+          Script oficial servido por Vercel desde el mismo dominio (no agrega
+          dependencias). Solo cuenta si «Analytics» está prendido en el
+          proyecto de Vercel; si no, la ruta no existe y no pasa nada.
+        */}
+        {process.env.NODE_ENV === "production" ? (
+          <>
+            <script dangerouslySetInnerHTML={{ __html: "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};" }} />
+            <script defer src="/_vercel/insights/script.js" />
+          </>
+        ) : null}
       </body>
     </html>
   );

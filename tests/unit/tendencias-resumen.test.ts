@@ -25,6 +25,9 @@ import {
 import { ResumenAdmin } from "@/components/admin/ResumenAdmin";
 import type { MetricasAdmin } from "@/lib/admin/metricas";
 
+// El Resumen incluye el formulario de metas (Server Action con server-only).
+vi.mock("@/app/admin/actions-metas", () => ({ guardarMetaMes: async () => ({}) }));
+
 describe("tendencias del Resumen: datos", () => {
   it("normaliza el arreglo de la RPC y descarta filas raras", () => {
     const t = normalizarTendencias([
