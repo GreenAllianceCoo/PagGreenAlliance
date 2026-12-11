@@ -1,6 +1,6 @@
 {
   "parametros": {
-    "actualizado": "2026-12-10",
+    "actualizado": "2026-12-11",
     "bloques_por_semana": 10,
     "nota_bloque": "1 bloque = 1 punto de peso ≈ media jornada de trabajo. Se puede cambiar en la hoja Resumen."
   },
@@ -2128,6 +2128,32 @@
       "origen": "Agregado",
       "agente": "Sebas",
       "nota": "09-dic: sin migración."
+    },
+    {
+      "id": "4.38",
+      "fase": 4,
+      "actividad": "Pago del mes por asociado: botón «Pago del mes» en Admin (ficha del asociado y sección «Pagos del mes»), cálculo 120.000 banco + 30 % cooperativa, fecha de entrega a 3 días hábiles con festivos de Colombia, tarjeta en /cuenta, Excel «pagos» con formato GA y registro de cambios (migración 20261211000000_pagos_del_mes)",
+      "peso": 4,
+      "depende": [
+        "4.36"
+      ],
+      "estado": "En curso",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "11-dic: PR 60 abierto."
+    },
+    {
+      "id": "6.58",
+      "fase": 6,
+      "actividad": "Aplicar la migración 20261211000000_pagos_del_mes en el SQL Editor, confirmar si el 30 % va después del descuento del banco y fusionar el PR 60",
+      "peso": 1,
+      "depende": [
+        "4.38"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "11-dic: sin la migración no funciona «Pago del mes»."
     }
   ],
   "pendientes": [
@@ -4033,6 +4059,28 @@
       "estado": "En curso",
       "gantt": "5.27",
       "nota": "10-dic"
+    },
+    {
+      "id": "P-174",
+      "categoria": "Funcionalidad",
+      "area": "Panel admin",
+      "tarea": "Pago del mes por asociado (Admin, /cuenta y Excel); PR 60",
+      "responsable": "sesión principal",
+      "prioridad": "Media",
+      "estado": "En curso",
+      "gantt": "4.38",
+      "nota": "11-dic"
+    },
+    {
+      "id": "P-175",
+      "categoria": "Configuración",
+      "area": "Base de datos",
+      "tarea": "Aplicar migración 20261211000000_pagos_del_mes y confirmar si el 30 % va después del descuento del banco",
+      "responsable": "Sebas",
+      "prioridad": "Alta",
+      "estado": "Pendiente",
+      "gantt": "6.58",
+      "nota": "11-dic"
     }
   ],
   "bitacora": [
@@ -5092,6 +5140,13 @@
       "tareas": "5.26, 5.27 (P-172, P-173)",
       "cambio": "PR 57 fusionado; PWA de toda la cuenta en PR 59",
       "detalle": "5.26 queda Hecho. Nueva 5.27: /cuenta instalable, pantalla completa, copia sin internet hasta 30 días con franja «Sin internet», copias borradas al salir o vencer sesión, nunca guarda /admin, /asesor ni /convenio; sin migración. Siguiente posible: notificaciones (iPhone solo con app instalada, iOS 16.4+)."
+    },
+    {
+      "fecha": "2026-12-11",
+      "agente": "sesión principal",
+      "tareas": "4.38, 6.58 (P-174, P-175)",
+      "cambio": "Pago del mes por asociado en PR 60",
+      "detalle": "Botón «Pago del mes» en Admin, 120.000 banco + 30 % cooperativa, entrega a 3 días hábiles (festivos de Colombia), tarjeta en /cuenta, Excel «pagos» con formato GA y registro de cambios. Sebas debe aplicar la migración 20261211000000 y confirmar si el 30 % va después del descuento del banco."
     }
   ]
 }
