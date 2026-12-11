@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useState, type ReactNode } from "react";
 import { mesCorto, mesLargo, mesTitulo, topeEje, type MesTendencia } from "@/lib/admin/tendencias";
 
 /** Alto del área de barras en px. Las barras se miden en px (no en %) porque Safari viejo calcula mal alturas en %. */
@@ -24,24 +26,52 @@ type Props = {
   formatoEje: (n: number) => string;
   /** Filas que solo van en la ayuda y en la tabla (no se dibujan). */
   extras?: { nombre: string; valor: (m: MesTendencia) => number }[];
-  /** Línea bajo el título (p. ej. el total del mes en curso). */
+  /** Línea bajo el título (p. ej. el total del mes elegido). */
   resumen?: ReactNode;
+  /** Mes resaltado ('AAAA-MM'). */
+  seleccionado?: string | null;
+  /** Clic (o Enter) en un mes. Sin esto la gráfica solo muestra la ayuda. */
+  onSeleccionar?: (mes: string) => void;
 };
 
 /**
  * Gráfica de barras agrupadas por mes, en HTML y CSS (sin librería): funciona
- * en Safari 14, toma los colores del admin oscuro y no agrega peso al sitio.
- * La ayuda aparece al pasar el mouse o al enfocar con el teclado; la tabla
- * («Ver tabla») deja leer todas las cifras sin la gráfica.
+ * en Safari viejo, toma los colores del admin oscuro y no agrega peso al sitio.
+ * - La ayuda aparece al pasar el mouse o al enfocar con el teclado.
+ * - Clic en un mes => lo elige (el Resumen muestra su detalle).
+ * - Clic en la leyenda => prende o apaga esa serie (siempre queda al menos una).
+ * - «Ver tabla» deja leer todas las cifras sin la gráfica.
  */
-export function GraficaMeses({ id, titulo, icono, meses, series, formato, formatoEje, extras = [], resumen }: Props) {
-  const maximo = Math.max(0, ...meses.flatMap((m) => series.map((s) => s.valor(m))));
+export function GraficaMeses({
+  id,
+  titulo,
+  icono,
+  meses,
+  series,
+  formato,
+  formatoEje,
+  extras = [],
+  resumen,
+  seleccionado = null,
+  onSeleccionar,
+}: Props) {
+  const [ocultas, setOcultas] = useState<string[]>([]);
+  const visibles = series.filter((s) => !ocultas.includes(s.nombre));
+  const alternar = (nombre: string) =>
+    setOcultas((prev) =>
+      prev.includes(nombre) ? prev.filter((n) => n !== nombre) : visibles.length > 1 ? [...prev, nombre] : prev,
+    );
+
+  const maximo = Math.max(0, ...meses.flatMap((m) => visibles.map((s) => s.valor(m))));
   const tope = topeEje(maximo);
   const alto = (v: number) => (v <= 0 ? 0 : Math.max(2, Math.round((v / tope) * ALTO)));
   const filasAyuda = (m: MesTendencia) => [
     ...series.map((s) => ({ nombre: s.nombre, valor: s.valor(m), claseColor: s.claseColor as string | null })),
     ...extras.map((e) => ({ nombre: e.nombre, valor: e.valor(m), claseColor: null })),
   ];
+  // Con muchos meses no caben todos los nombres: uno de cada `paso` (siempre el último).
+  const paso = Math.max(1, Math.ceil(meses.length / 12));
+  const ultimo = meses.length - 1;
 
   return (
     <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3 rounded-20 bg-admin-superficie p-5">
@@ -54,13 +84,31 @@ export function GraficaMeses({ id, titulo, icono, meses, series, formato, format
       </div>
 
       {series.length > 1 ? (
-        <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-13 text-admin-texto-2" aria-label="Convenciones">
-          {series.map((s) => (
-            <li key={s.nombre} className="flex items-center gap-1.5">
-              <span aria-hidden="true" className={`inline-block h-2.5 w-2.5 rounded-[3px] ${s.claseColor}`} />
-              {s.nombre}
-            </li>
-          ))}
+        <ul className="m-0 flex list-none flex-wrap gap-2 p-0 text-13" aria-label="Series (clic para mostrar u ocultar)">
+          {series.map((s) => {
+            const activa = !ocultas.includes(s.nombre);
+            return (
+              <li key={s.nombre}>
+                <button
+                  type="button"
+                  aria-pressed={activa}
+                  onClick={() => alternar(s.nombre)}
+                  title={activa ? `Ocultar ${s.nombre}` : `Mostrar ${s.nombre}`}
+                  className={`flex h-8 items-center gap-1.5 rounded-full px-3 font-semibold outline-none transition-colors focus-visible:shadow-[0_0_0_2px_var(--ga-admin-verde)] ${
+                    activa
+                      ? "bg-admin-superficie-2 text-admin-texto-2 hover:text-admin-texto"
+                      : "text-admin-texto-3 line-through shadow-[inset_0_0_0_1px_var(--ga-admin-borde-sutil)] hover:text-admin-texto-2"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block h-2.5 w-2.5 rounded-[3px] ${activa ? s.claseColor : "bg-admin-borde"}`}
+                  />
+                  {s.nombre}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       ) : null}
 
@@ -79,15 +127,17 @@ export function GraficaMeses({ id, titulo, icono, meses, series, formato, format
           <ul className="absolute inset-0 m-0 flex list-none gap-1 p-0">
             {meses.map((m, i) => {
               const filas = filasAyuda(m);
+              const elegido = m.mes === seleccionado;
               const lado = i < 3 ? "left-0" : i >= meses.length - 3 ? "right-0" : "left-1/2 -translate-x-1/2";
+              const etiqueta = `${mesLargo(m.mes)}: ${filas.map((f) => `${f.nombre} ${formato(f.valor)}`).join(", ")}`;
               return (
                 <li
                   key={m.mes}
-                  tabIndex={0}
-                  aria-label={`${mesLargo(m.mes)}: ${filas.map((f) => `${f.nombre} ${formato(f.valor)}`).join(", ")}`}
-                  className="group relative flex min-w-0 flex-1 items-end justify-center gap-[2px] rounded-[6px] outline-none hover:bg-admin-superficie-2 focus-visible:bg-admin-superficie-2 focus-visible:shadow-[0_0_0_2px_var(--ga-admin-verde)]"
+                  className={`group relative flex min-w-0 flex-1 items-end justify-center gap-[2px] rounded-[6px] ${
+                    elegido ? "bg-admin-superficie-2 shadow-[inset_0_-2px_0_var(--ga-admin-verde)]" : "hover:bg-admin-superficie-2"
+                  }`}
                 >
-                  {series.map((s, j) => (
+                  {visibles.map((s, j) => (
                     <span
                       key={s.nombre}
                       aria-hidden="true"
@@ -95,9 +145,20 @@ export function GraficaMeses({ id, titulo, icono, meses, series, formato, format
                       style={{ height: alto(s.valor(m)), animationDelay: `${i * 30 + j * 15}ms` }}
                     />
                   ))}
+                  {onSeleccionar ? (
+                    <button
+                      type="button"
+                      aria-pressed={elegido}
+                      aria-label={etiqueta}
+                      onClick={() => onSeleccionar(m.mes)}
+                      className="absolute inset-0 cursor-pointer rounded-[6px] bg-transparent outline-none focus-visible:shadow-[0_0_0_2px_var(--ga-admin-verde)]"
+                    />
+                  ) : (
+                    <span tabIndex={0} aria-label={etiqueta} className="absolute inset-0 rounded-[6px] outline-none focus-visible:shadow-[0_0_0_2px_var(--ga-admin-verde)]" />
+                  )}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute bottom-full z-10 mb-2 hidden w-max min-w-[11rem] flex-col gap-1 rounded-12 bg-admin-menu px-3 py-2 text-13 shadow-[0_8px_24px_rgba(0,0,0,.45),inset_0_0_0_1px_var(--ga-admin-borde)] group-hover:flex group-focus:flex ${lado}`}
+                    className={`pointer-events-none absolute bottom-full z-10 mb-2 hidden w-max min-w-[11rem] flex-col gap-1 rounded-12 bg-admin-menu px-3 py-2 text-13 shadow-[0_8px_24px_rgba(0,0,0,.45),inset_0_0_0_1px_var(--ga-admin-borde)] group-hover:flex group-focus-within:flex ${lado}`}
                   >
                     <span className="font-semibold text-admin-texto-2">{mesTitulo(m.mes)}</span>
                     {filas.map((f) => (
@@ -111,6 +172,7 @@ export function GraficaMeses({ id, titulo, icono, meses, series, formato, format
                         <span className="text-admin-texto-3">{f.nombre}</span>
                       </span>
                     ))}
+                    {onSeleccionar ? <span className="text-12 text-admin-texto-3">Clic para ver el detalle</span> : null}
                   </div>
                 </li>
               );
@@ -120,12 +182,16 @@ export function GraficaMeses({ id, titulo, icono, meses, series, formato, format
 
         <div />
         <ul className="m-0 mt-1.5 flex list-none gap-1 p-0 text-12 text-admin-texto-3" aria-hidden="true">
-          {meses.map((m, i) => (
-            <li key={m.mes} className="min-w-0 flex-1 text-center">
-              {/* En celular solo cabe un mes de por medio; siempre se ve el último. */}
-              <span className={i % 2 === (meses.length - 1) % 2 ? "" : "hidden sm:inline"}>{mesCorto(m.mes)}</span>
-            </li>
-          ))}
+          {meses.map((m, i) => {
+            const toca = (ultimo - i) % paso === 0;
+            // En celular cabe la mitad: uno de cada 2·paso.
+            const tocaCelular = (ultimo - i) % (paso * 2) === 0;
+            return (
+              <li key={m.mes} className={`min-w-0 flex-1 text-center ${m.mes === seleccionado ? "font-semibold text-admin-texto" : ""}`}>
+                {toca ? <span className={tocaCelular ? "" : "hidden sm:inline"}>{mesCorto(m.mes)}</span> : null}
+              </li>
+            );
+          })}
         </ul>
       </div>
 
@@ -144,7 +210,7 @@ export function GraficaMeses({ id, titulo, icono, meses, series, formato, format
             </thead>
             <tbody>
               {meses.map((m) => (
-                <tr key={m.mes} className="border-t border-admin-borde-sutil">
+                <tr key={m.mes} className={`border-t border-admin-borde-sutil ${m.mes === seleccionado ? "bg-admin-superficie-2" : ""}`}>
                   <th scope="row" className="py-1.5 pr-3 font-normal text-admin-texto-2">{mesTitulo(m.mes)}</th>
                   {[...series, ...extras].map((s) => (
                     <td key={s.nombre} className="whitespace-nowrap py-1.5 pr-3 text-right">{formato(s.valor(m))}</td>

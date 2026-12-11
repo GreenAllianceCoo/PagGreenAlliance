@@ -5,15 +5,15 @@ import { IconoBilletera, IconoInstitucion, IconoPersonaMas, IconoPersonas, Icono
 import { formatearPesos } from "@/lib/cuenta";
 import { GRUPOS_CREDITO } from "@/lib/gradosCatalogo";
 import type { MetricasAdmin } from "@/lib/admin/metricas";
-import { pesosCorto, type MesTendencia } from "@/lib/admin/tendencias";
-import { GraficaMeses } from "@/components/admin/GraficaMeses";
+import type { MesTendencia } from "@/lib/admin/tendencias";
+import { TableroTendencias } from "@/components/admin/TableroTendencias";
 import { ESTADOS_PROCESO, ETIQUETA_ESTADO_PROCESO } from "@/lib/procesoEjecutivo";
 import { nombreInstitucion } from "@/lib/validaciones/instituciones";
 
 type Props = {
   /** null = no se pudo cargar (no es admin o falló la RPC): estado de error. */
   metricas: MetricasAdmin | null;
-  /** Últimos 12 meses para las gráficas. null = no se pudo cargar (o falta la migración): las gráficas no se muestran. */
+  /** Últimos 24 meses para el tablero de tendencias. null = no se pudo cargar (o falta la migración): las gráficas no se muestran. */
   tendencias?: MesTendencia[] | null;
   alertasPendientes: number;
   /** El secretario ve las mismas cifras, sin enlaces a secciones que no tiene (Sorteo, Alertas). */
@@ -89,7 +89,7 @@ export function ResumenAdmin({ metricas, tendencias = null, alertasPendientes, s
         />
       </section>
 
-      <Tendencias meses={tendencias} />
+      <TableroTendencias meses={tendencias} />
 
       {metricas.asociadosActivos === 0 ? (
         <p className="m-0 rounded-20 bg-admin-superficie p-5 text-15 text-admin-texto-3">Todavía no hay asociados activos.</p>
@@ -163,52 +163,5 @@ export function ResumenAdmin({ metricas, tendencias = null, alertasPendientes, s
         ) : null}
       </section>
     </>
-  );
-}
-
-const formatoConteo = (n: number) => Math.round(n).toLocaleString("es-CO");
-const formatoEjeConteo = (n: number) => (Number.isInteger(n) ? n.toLocaleString("es-CO") : n.toLocaleString("es-CO", { maximumFractionDigits: 1 }));
-
-/** Función 3 del plan: dos gráficas de los últimos 12 meses (dinero en créditos y afiliaciones). */
-function Tendencias({ meses }: { meses: MesTendencia[] | null }) {
-  if (!meses) {
-    return (
-      <p className="m-0 rounded-20 bg-admin-superficie p-5 text-14 text-admin-texto-3">
-        No pudimos cargar las gráficas de los últimos meses.
-      </p>
-    );
-  }
-  if (meses.length === 0) return null;
-  const actual = meses[meses.length - 1];
-  return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <GraficaMeses
-        id="tendencia-creditos"
-        titulo="Créditos · últimos 12 meses"
-        icono={<IconoSeccion seccion="creditos" />}
-        meses={meses}
-        series={[
-          { nombre: "Solicitado", claseColor: "bg-admin-serie-1", valor: (m) => m.montoSolicitado },
-          { nombre: "Desembolsado", claseColor: "bg-admin-serie-2", valor: (m) => m.montoDesembolsado },
-        ]}
-        extras={[{ nombre: "Aprobado", valor: (m) => m.montoAprobado }]}
-        formato={formatearPesos}
-        formatoEje={pesosCorto}
-        resumen={<>Este mes: <strong className="text-admin-texto">{formatearPesos(actual.montoDesembolsado)}</strong> desembolsado</>}
-      />
-      <GraficaMeses
-        id="tendencia-afiliaciones"
-        titulo="Afiliaciones · últimos 12 meses"
-        icono={<IconoSeccion seccion="afiliaciones" />}
-        meses={meses}
-        series={[
-          { nombre: "Solicitudes recibidas", claseColor: "bg-admin-serie-1", valor: (m) => m.afiliaciones },
-          { nombre: "Asociados nuevos", claseColor: "bg-admin-serie-2", valor: (m) => m.nuevosAsociados },
-        ]}
-        formato={formatoConteo}
-        formatoEje={formatoEjeConteo}
-        resumen={<>Este mes: <strong className="text-admin-texto">{formatoConteo(actual.nuevosAsociados)}</strong> asociados nuevos</>}
-      />
-    </div>
   );
 }

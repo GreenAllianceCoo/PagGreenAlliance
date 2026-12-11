@@ -99,3 +99,63 @@ export async function cargarTendencias(supabase: SupabaseClient, meses = 12): Pr
   if (error) return null;
   return normalizarTendencias(data);
 }
+
+// ---------------------------------------------------------------------------
+// Tablero interactivo (dic-2026): comparaciones y periodos. Funciones puras.
+// ---------------------------------------------------------------------------
+
+/** Periodos que se pueden elegir en el Resumen (meses hacia atrás, incluido el mes en curso). */
+export const PERIODOS_TENDENCIA = [3, 6, 12, 24] as const;
+export type PeriodoTendencia = (typeof PERIODOS_TENDENCIA)[number];
+
+/** Cuántos meses se le piden a la base: 24, para poder comparar con el mismo mes del año pasado. */
+export const MESES_CARGADOS = 24;
+
+/**
+ * Conversión de afiliación del mes: asociados nuevos ÷ solicitudes recibidas.
+ * null si no hubo solicitudes (no se puede dividir). Puede pasar de 1 porque
+ * una solicitud de un mes se puede aprobar al mes siguiente.
+ */
+export function conversionAfiliacion(m: Pick<MesTendencia, "afiliaciones" | "nuevosAsociados">): number | null {
+  return m.afiliaciones > 0 ? m.nuevosAsociados / m.afiliaciones : null;
+}
+
+export type Variacion = {
+  /** actual − anterior. */
+  diferencia: number;
+  /** Cambio relativo (0,25 = +25 %). null si el anterior es 0 (no hay base para el porcentaje). */
+  relativa: number | null;
+};
+
+/** Compara dos cifras. null si falta alguna de las dos. */
+export function variacion(actual: number | null | undefined, anterior: number | null | undefined): Variacion | null {
+  if (actual == null || anterior == null || !Number.isFinite(actual) || !Number.isFinite(anterior)) return null;
+  const diferencia = actual - anterior;
+  return { diferencia, relativa: anterior > 0 ? diferencia / anterior : null };
+}
+
+/** 'AAAA-MM' de hace `n` meses respecto a `mes`. */
+export function mesAnterior(mes: string, n = 1): string | null {
+  const p = partesMes(mes);
+  if (!p) return null;
+  const total = p.anio * 12 + p.indice - n;
+  const anio = Math.floor(total / 12);
+  const indice = total - anio * 12;
+  return `${anio}-${String(indice + 1).padStart(2, "0")}`;
+}
+
+/** Busca un mes en la serie. */
+export function buscarMes(meses: MesTendencia[], mes: string | null): MesTendencia | null {
+  if (!mes) return null;
+  return meses.find((m) => m.mes === mes) ?? null;
+}
+
+/** Los últimos `periodo` meses de la serie (la serie viene en orden, del más viejo al mes en curso). */
+export function recortarPeriodo(meses: MesTendencia[], periodo: number): MesTendencia[] {
+  return periodo >= meses.length ? meses : meses.slice(meses.length - periodo);
+}
+
+/** «25 %» (sin decimales). */
+export function porcentaje(valor: number): string {
+  return `${Math.round(valor * 100).toLocaleString("es-CO")} %`;
+}
