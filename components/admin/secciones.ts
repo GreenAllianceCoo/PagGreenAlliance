@@ -10,6 +10,8 @@ export const SECCIONES = [
   { href: "/admin/creditos", etiqueta: "Créditos", clave: "creditos" },
   // Pieza 3m: «Asociados» (proceso ejecutivo) y «Alertas» (retiro/renovación).
   { href: "/admin/asociados", etiqueta: "Asociados", clave: "asociados" },
+  // Solo admin (11-dic): lo que se recibe de cada asociado por su desprendible y lo que se le entrega.
+  { href: "/admin/pagos", etiqueta: "Pagos del mes", clave: "pagos" },
   { href: "/admin/asesores", etiqueta: "Asesores", clave: "asesores" },
   { href: "/admin/alertas", etiqueta: "Alertas", clave: "alertas" },
   { href: "/admin/convenios", etiqueta: "Convenios", clave: "convenios" },

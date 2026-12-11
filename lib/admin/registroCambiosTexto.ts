@@ -4,6 +4,7 @@
  * lista de campos «Sector: Salud → Bienestar».
  */
 import { formatearCuandoEquipo } from "./historialEquipoTexto";
+import { nombreMes } from "@/lib/pagosMes";
 import type { TablaRegistro } from "@/lib/validaciones/registroCambios";
 
 /** Fila tal como la devuelve la RPC. */
@@ -55,6 +56,7 @@ export const NOMBRE_SECCION: Record<TablaRegistro, string> = {
   avisos_asociados: "Avisos a los asociados",
   configuracion_referidos: "Programa de referidos",
   codigos_referido: "Códigos de referido",
+  pagos_mes: "Pagos del mes",
   exportaciones: "Descargas de listas",
 };
 
@@ -68,6 +70,7 @@ const ARTICULO_OBJETO: Record<TablaRegistro, string> = {
   avisos_asociados: "el aviso",
   configuracion_referidos: "el programa de referidos",
   codigos_referido: "un código de referido",
+  pagos_mes: "el pago de",
   exportaciones: "la lista",
 };
 
@@ -129,10 +132,21 @@ const NOMBRE_CAMPO: Partial<Record<TablaRegistro, Record<string, string>>> = {
     codigo: "Código",
     codigo_anterior: "Código anterior",
   },
+  pagos_mes: {
+    monto_recibido: "Valor recibido",
+    descuento_banco: "Descuento banco",
+    descuento_cooperativa: "Descuento cooperativa",
+    valor_asociado: "Para el asociado",
+    fecha_entrega: "Fecha de entrega",
+    nota: "Nota",
+  },
 };
 
 /** Campos de dinero (pesos) y de porcentaje (fracción → «5,08 %»). */
-const CAMPOS_PESOS = new Set(["capacidad_maxima", "cuota_mensual", "total_credito", "monto"]);
+const CAMPOS_PESOS = new Set([
+  "capacidad_maxima", "cuota_mensual", "total_credito", "monto",
+  "monto_recibido", "descuento_banco", "descuento_cooperativa", "valor_asociado",
+]);
 const CAMPOS_TASA = new Set(["tasa_interes_mensual"]);
 const CAMPOS_FECHA_HORA = new Set(["eliminado_en", "desactivado_at"]);
 
@@ -179,6 +193,8 @@ function objetivo(tabla: TablaRegistro, fila: Pick<FilaRegistroCambio, "registro
   }
   if (tabla === "configuracion_plataforma" || tabla === "configuracion_referidos") return "";
   if (tabla === "codigos_referido") return fila.etiqueta ? `(ahora ${fila.etiqueta})` : "";
+  // Etiqueta = mes del pago («2026-12-01» → «diciembre de 2026»).
+  if (tabla === "pagos_mes") return fila.etiqueta && /^\d{4}-\d{2}/.test(fila.etiqueta) ? nombreMes(fila.etiqueta).toLowerCase() : "";
   return fila.etiqueta ?? "";
 }
 
@@ -187,6 +203,7 @@ const NOMBRE_LISTA_DESCARGADA: Record<string, string> = {
   creditos: "créditos",
   afiliaciones: "afiliaciones",
   referidos: "referidos",
+  pagos: "pagos del mes",
 };
 
 /** «Descargó la lista de créditos en Excel (12 filas)». */
@@ -214,7 +231,7 @@ export function camposCambiados(fila: Pick<FilaRegistroCambio, "tabla" | "operac
   if (fila.tabla === "exportaciones") {
     // Los filtros con que se descargó: «Estado: pendiente», «Búsqueda: ana».
     const filtros = ((fila.despues as { filtros?: Record<string, unknown> } | null)?.filtros ?? {}) as Record<string, unknown>;
-    const nombres: Record<string, string> = { estado: "Estado", q: "Búsqueda" };
+    const nombres: Record<string, string> = { estado: "Estado", q: "Búsqueda", mes: "Mes" };
     return Object.entries(filtros)
       .filter(([k, v]) => k in nombres && typeof v === "string" && v)
       .map(([k, v]) => ({ campo: nombres[k], antes: null, despues: formatearValor(k, v) }));

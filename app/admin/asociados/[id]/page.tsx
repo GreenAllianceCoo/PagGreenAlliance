@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { ComprobantesPorBorrar, type ComprobantePorBorrar } from "@/components/admin/ComprobantesPorBorrar";
-import { fechaBogotaDeInstante } from "@/lib/fechas";
+import { fechaBogotaDeInstante, hoyBogota } from "@/lib/fechas";
 import { CorreoIngresoAsociado } from "@/components/admin/CorreoIngresoAsociado";
 import { CorregirCedula } from "@/components/admin/CorregirCedula";
 import { DetalleProcesoAsociado } from "@/components/admin/DetalleProcesoAsociado";
@@ -14,6 +14,8 @@ import { cargarFotosAfiliacionAsociado } from "@/lib/admin/fotosAfiliacionAsocia
 import { EditarDatosAsociado } from "@/components/admin/EditarDatosAsociado";
 import { EliminarAsociado } from "@/components/admin/EliminarAsociado";
 import { ReferidoAsociado } from "@/components/admin/ReferidoAsociado";
+import { PagosAsociado } from "@/components/admin/PagosAsociado";
+import { cargarPagosDeAsociado } from "@/lib/admin/pagosMes";
 import { cargarReferidoDeAsociado } from "@/lib/admin/referidos";
 import { cargarProgramaReferidos } from "@/lib/referidos/servidor";
 import { IconoVolver } from "@/components/ui/Iconos";
@@ -44,7 +46,7 @@ export default async function DetalleAsociadoPage({ params }: { params: Promise<
     esAdmin && !asociado.eliminado && asociado.rol === "asociado" ? await cargarDatosEditablesAsociado(supabase, id) : null;
   const esAsociadoVivo = esAdmin && !asociado.eliminado && asociado.rol === "asociado";
   // Foto del carné, fotos de afiliación (URLs firmadas cortas) y PDF del proceso: solo para el admin.
-  const [fotoCarne, fotosAfiliacion, documentos, referido, programaReferidos] = esAsociadoVivo
+  const [fotoCarne, fotosAfiliacion, documentos, referido, programaReferidos, pagosMes] = esAsociadoVivo
     ? await Promise.all([
         urlFotoCarneDeAsociado(asociado.id),
         cargarFotosAfiliacionAsociado(asociado.id),
@@ -52,8 +54,10 @@ export default async function DetalleAsociadoPage({ params }: { params: Promise<
         // Código de referido (20261204100000): la base lo crea si el asociado aún no abrió /cuenta.
         cargarReferidoDeAsociado(supabase, asociado.id),
         cargarProgramaReferidos(supabase),
+        // Pago del mes (20261211000000): lo recibido por el desprendible y lo que se le entrega.
+        cargarPagosDeAsociado(supabase, asociado.id),
       ])
-    : [null, null, null, null, null];
+    : [null, null, null, null, null, null];
   // Comprobantes de desembolso del eliminado: se guardan 30 días y solo el admin los ve.
   let comprobantesPorBorrar: ComprobantePorBorrar[] = [];
   if (esAdmin && asociado.eliminado) {
@@ -101,6 +105,9 @@ export default async function DetalleAsociadoPage({ params }: { params: Promise<
       ) : (
         <div className="flex max-w-[640px] flex-col gap-4">
           <DetalleProcesoAsociado detalle={detalle} bloqueado={procesoBloqueado} soloProceso={!esAdmin} />
+          {esAsociadoVivo && pagosMes ? (
+            <PagosAsociado asociadoId={asociado.id} nombre={asociado.nombre} hoy={hoyBogota()} datos={pagosMes} />
+          ) : null}
           {esAsociadoVivo && documentos ? (
             <DocumentosProceso
               asociadoId={asociado.id}

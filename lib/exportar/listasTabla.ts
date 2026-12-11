@@ -4,12 +4,13 @@
  * así la descarga trae exactamente lo que se ve con los mismos filtros.
  */
 import type { FilaAsociadoAdmin } from "@/lib/admin/asociados";
+import { nombreMes, type PagoMesAdmin } from "@/lib/pagosMes";
 import { NOMBRE_ESTADO_BONO, type FilaReferente } from "@/lib/admin/referidos";
 import { fechaBogotaDeInstante } from "@/lib/fechas";
 import { nombreInstitucion } from "@/lib/validaciones/instituciones";
 import type { Celda, TablaExportar } from "./tabla";
 
-export const LISTAS_EXPORTAR = ["asociados", "creditos", "afiliaciones", "referidos"] as const;
+export const LISTAS_EXPORTAR = ["asociados", "creditos", "afiliaciones", "referidos", "pagos"] as const;
 export type ListaExportar = (typeof LISTAS_EXPORTAR)[number];
 
 export const NOMBRE_LISTA: Record<ListaExportar, string> = {
@@ -17,6 +18,7 @@ export const NOMBRE_LISTA: Record<ListaExportar, string> = {
   creditos: "Créditos",
   afiliaciones: "Afiliaciones",
   referidos: "Referidos",
+  pagos: "Pagos del mes",
 };
 
 /** Instante o fecha → «2026-12-04» (día de Colombia). */
@@ -208,22 +210,72 @@ export function tablaReferidos(filas: FilaReferente[]): TablaExportar {
   };
 }
 
+/**
+ * Pagos del mes (pedido de Sebas, 11-dic-2026): todos los valores de cada pago,
+ * con las mismas columnas para filtrar que la lista de asociados (institución,
+ * grado, activo, asesor). Los asociados sin pago ese mes salen con «Sin registrar».
+ */
+export function tablaPagos(filas: { asociado: FilaAsociadoAdmin; pago: PagoMesAdmin | null }[], mes: string): TablaExportar {
+  return {
+    hoja: "Pagos del mes",
+    columnas: [
+      { titulo: "Nombre", tipo: "texto" },
+      { titulo: "Cédula", tipo: "texto" },
+      { titulo: "Institución", tipo: "texto" },
+      { titulo: "Grado", tipo: "texto" },
+      { titulo: "Activo", tipo: "texto" },
+      { titulo: "Asesor", tipo: "texto" },
+      { titulo: "Mes", tipo: "texto" },
+      { titulo: "Estado del pago", tipo: "texto" },
+      { titulo: "Valor recibido", tipo: "pesos" },
+      { titulo: "Descuento banco", tipo: "pesos" },
+      { titulo: "Cooperativa (%)", tipo: "numero" },
+      { titulo: "Descuento cooperativa", tipo: "pesos" },
+      { titulo: "Para el asociado", tipo: "pesos" },
+      { titulo: "Fecha de aviso", tipo: "fecha" },
+      { titulo: "Fecha de entrega", tipo: "fecha" },
+      { titulo: "Registró", tipo: "texto" },
+      { titulo: "Nota", tipo: "texto" },
+    ],
+    filas: ordenarPorNombre(filas.map(({ asociado: a, pago: p }) => [
+      a.nombre,
+      a.cedula,
+      a.institucion ?? "Sin institución",
+      a.grado,
+      a.activo ? "Sí" : "No",
+      a.asesorNombre ?? "Sin asesor",
+      nombreMes(mes),
+      p ? "Registrado" : "Sin registrar",
+      p?.montoRecibido ?? null,
+      p?.descuentoBanco ?? null,
+      p?.porcentajeCooperativa ?? null,
+      p?.descuentoCooperativa ?? null,
+      p?.valorAsociado ?? null,
+      p ? p.fechaAviso : null,
+      p ? p.fechaEntrega : null,
+      p?.registradoPor ?? null,
+      p?.nota ?? null,
+    ])),
+  };
+}
+
 /** Título del encabezado del Excel. */
 export const TITULO_LISTA: Record<ListaExportar, string> = {
   asociados: "Lista de asociados",
   creditos: "Lista de créditos",
   afiliaciones: "Solicitudes de afiliación",
   referidos: "Referidos y bonos",
+  pagos: "Pagos del mes",
 };
 
-const NOMBRE_FILTRO: Record<string, string> = { q: "Búsqueda", estado: "Estado" };
+const NOMBRE_FILTRO: Record<string, string> = { q: "Búsqueda", estado: "Estado", mes: "Mes" };
 
 /** Líneas bajo el título: quién y cuándo descargó, cuántas filas y con qué filtros. */
 export function lineasEncabezado(fecha: string, quien: string | null, filas: number, filtros: Record<string, string>): string[] {
   const primera = `Descargado el ${fecha}${quien ? ` por ${quien}` : ""} · ${filas} ${filas === 1 ? "fila" : "filas"}`;
   const f = Object.entries(filtros)
     .filter(([, v]) => v)
-    .map(([k, v]) => `${NOMBRE_FILTRO[k] ?? k}: ${k === "estado" ? capitalizar(v) : v}`);
+    .map(([k, v]) => `${NOMBRE_FILTRO[k] ?? k}: ${k === "estado" ? capitalizar(v) : k === "mes" ? nombreMes(v) : v}`);
   return [primera, f.length ? `Filtros: ${f.join(" · ")}` : "Sin filtros", "Cooperativa Green Alliance · uso interno, contiene datos personales"];
 }
 
