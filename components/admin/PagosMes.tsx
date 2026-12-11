@@ -55,7 +55,7 @@ function DesgloseCalculo({ monto, fechaEntrega }: { monto: number | null; fechaE
       </p>
       {fechaEntrega ? (
         <p className="m-0 text-13 text-admin-texto-2">
-          Le llega el <strong className="text-admin-texto">{formatearFechaLarga(fechaEntrega)}</strong> (3 días hábiles desde hoy).
+          Le llega el <strong className="text-admin-texto">{formatearFechaLarga(fechaEntrega)}</strong> (3 días hábiles contando hoy).
         </p>
       ) : null}
     </div>

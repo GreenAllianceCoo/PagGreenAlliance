@@ -67,29 +67,34 @@ describe("festivos de Colombia", () => {
   });
 });
 
-describe("fecha de entrega (3 días hábiles)", () => {
-  it("viernes 11-dic-2026 → miércoles 16", () => {
-    expect(fechaEntregaPago("2026-12-11")).toBe("2026-12-16");
+describe("fecha de entrega (3 días hábiles, el día del registro es el día 1)", () => {
+  it("viernes 11-dic-2026 → martes 15 (vie 1, lun 2, mar 3)", () => {
+    expect(fechaEntregaPago("2026-12-11")).toBe("2026-12-15");
   });
 
-  it("salta festivos: lunes 7-dic-2026 → viernes 11 (el 8 es festivo)", () => {
-    expect(fechaEntregaPago("2026-12-07")).toBe("2026-12-11");
+  it("salta festivos: lunes 7-dic-2026 → jueves 10 (el 8 es festivo)", () => {
+    expect(fechaEntregaPago("2026-12-07")).toBe("2026-12-10");
   });
 
   it("salta Navidad y Año Nuevo", () => {
-    // Mié 23-dic → jue 24 (1), lun 28 (2), mar 29 (3).
-    expect(fechaEntregaPago("2026-12-23")).toBe("2026-12-29");
-    // Mié 30-dic → jue 31 (1), lun 4-ene (2), mar 5-ene (3). 1-ene es festivo.
-    expect(fechaEntregaPago("2026-12-30")).toBe("2027-01-05");
+    // Mié 23 (1), jue 24 (2), [vie 25 festivo], lun 28 (3).
+    expect(fechaEntregaPago("2026-12-23")).toBe("2026-12-28");
+    // Mié 30 (1), jue 31 (2), [vie 1-ene festivo], lun 4-ene (3).
+    expect(fechaEntregaPago("2026-12-30")).toBe("2027-01-04");
   });
 
   it("salta Semana Santa", () => {
-    // Mar 31-mar-2026 → mié 1-abr (1), [jue 2 y vie 3 festivos], lun 6 (2), mar 7 (3).
-    expect(fechaEntregaPago("2026-03-31")).toBe("2026-04-07");
+    // Mar 31-mar-2026 (1), mié 1-abr (2), [jue 2 y vie 3 festivos], lun 6 (3).
+    expect(fechaEntregaPago("2026-03-31")).toBe("2026-04-06");
   });
 
-  it("un aviso en sábado cuenta desde el lunes", () => {
-    expect(sumarDiasHabiles("2026-12-12", 3)).toBe("2026-12-16");
+  it("un aviso en sábado o festivo empieza a contar el siguiente día hábil", () => {
+    expect(fechaEntregaPago("2026-12-12")).toBe("2026-12-16"); // lun 14, mar 15, mié 16
+    expect(fechaEntregaPago("2026-12-08")).toBe("2026-12-11"); // mié 9, jue 10, vie 11
+  });
+
+  it("sumarDiasHabiles no cuenta el día de partida", () => {
+    expect(sumarDiasHabiles("2026-12-11", 2)).toBe("2026-12-15");
   });
 });
 
