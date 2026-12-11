@@ -15,6 +15,7 @@ import { EditarDatosAsociado } from "@/components/admin/EditarDatosAsociado";
 import { EliminarAsociado } from "@/components/admin/EliminarAsociado";
 import { ReferidoAsociado } from "@/components/admin/ReferidoAsociado";
 import { PagosAsociado } from "@/components/admin/PagosAsociado";
+import { FechaNacimientoAsociado } from "@/components/admin/FechaNacimientoAsociado";
 import { cargarPagosDeAsociado } from "@/lib/admin/pagosMes";
 import { cargarReferidoDeAsociado } from "@/lib/admin/referidos";
 import { cargarProgramaReferidos } from "@/lib/referidos/servidor";
@@ -58,6 +59,12 @@ export default async function DetalleAsociadoPage({ params }: { params: Promise<
         cargarPagosDeAsociado(supabase, asociado.id),
       ])
     : [null, null, null, null, null, null];
+  // Fecha de nacimiento (20261212000000), para la alerta de cumpleaños. Sin migración: no se muestra.
+  let fechaNacimiento: { valor: string | null } | null = null;
+  if (esAsociadoVivo) {
+    const { data, error } = await supabase.from("perfiles").select("fecha_nacimiento").eq("id", asociado.id).maybeSingle();
+    if (!error) fechaNacimiento = { valor: (data?.fecha_nacimiento as string | null | undefined) ?? null };
+  }
   // Comprobantes de desembolso del eliminado: se guardan 30 días y solo el admin los ve.
   let comprobantesPorBorrar: ComprobantePorBorrar[] = [];
   if (esAdmin && asociado.eliminado) {
@@ -126,6 +133,13 @@ export default async function DetalleAsociadoPage({ params }: { params: Promise<
           ) : null}
           {datosEditables ? (
             <EditarDatosAsociado asociadoId={asociado.id} datos={datosEditables} bloqueado={correoBloqueado} />
+          ) : null}
+          {fechaNacimiento ? (
+            <FechaNacimientoAsociado
+              asociadoId={asociado.id}
+              fecha={fechaNacimiento.valor}
+              anioActual={Number(hoyBogota().slice(0, 4))}
+            />
           ) : null}
           {/* «Corregir cédula»: mismo componente de /admin/creditos; mismas condiciones que «Editar datos». */}
           {datosEditables ? (

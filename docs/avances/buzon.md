@@ -11,3 +11,4 @@ Formato (copiar debajo de la línea, uno por tarea):
 - Qué se hizo: una o dos frases.
 - Bloqueos o trabajo nuevo: qué falta, de quién, o «ninguno».
 ```
+

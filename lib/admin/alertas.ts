@@ -4,6 +4,7 @@ import { normalizarCelularColombiano } from "@/lib/admin/whatsapp";
 import { formatearFecha } from "@/lib/cuenta";
 import { ETIQUETA_ALERTA, type TipoAlertaAsociado } from "@/lib/alertasAsociado";
 import { contarRecuperacionesPendientes } from "@/lib/admin/recuperaciones";
+import { contarAlertasAutomaticas } from "@/lib/admin/alertasAutomaticas";
 import { registrar } from "@/lib/servidor/registro";
 
 /**
@@ -96,6 +97,10 @@ export async function contarAlertasPendientes(supabase: SupabaseClient): Promise
     registrar("error", { evento: "admin_alertas_conteo_fallo", codigo: error.code, mensaje: error.message });
     return 0;
   }
-  // Las solicitudes de recuperación de acceso viven en la misma bandeja.
-  return (count ?? 0) + (await contarRecuperacionesPendientes(supabase));
+  // Las solicitudes de recuperación de acceso y las alertas automáticas viven en la misma bandeja.
+  const [recuperaciones, automaticas] = await Promise.all([
+    contarRecuperacionesPendientes(supabase),
+    contarAlertasAutomaticas(supabase),
+  ]);
+  return (count ?? 0) + recuperaciones + automaticas;
 }
