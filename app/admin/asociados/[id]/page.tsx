@@ -106,7 +106,7 @@ export default async function DetalleAsociadoPage({ params }: { params: Promise<
         <div className="flex max-w-[640px] flex-col gap-4">
           <DetalleProcesoAsociado detalle={detalle} bloqueado={procesoBloqueado} soloProceso={!esAdmin} />
           {esAsociadoVivo && pagosMes ? (
-            <PagosAsociado asociadoId={asociado.id} nombre={asociado.nombre} hoy={hoyBogota()} datos={pagosMes} />
+            <PagosAsociado asociadoId={asociado.id} nombre={asociado.nombre} hoy={hoyBogota()} datos={pagosMes} operando={detalle.estado === "operando"} />
           ) : null}
           {esAsociadoVivo && documentos ? (
             <DocumentosProceso

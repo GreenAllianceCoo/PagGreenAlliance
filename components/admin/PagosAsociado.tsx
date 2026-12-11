@@ -11,10 +11,13 @@ export function PagosAsociado({
   nombre,
   hoy,
   datos,
+  operando,
 }: {
   asociadoId: string;
   nombre: string;
   hoy: FechaISO;
+  /** Pedido de Sebas (11-dic): solo se registran pagos con el proceso ejecutivo en «Operando». */
+  operando: boolean;
   datos: { ok: true; pagos: PagoMesAdmin[] } | { ok: false; sinMigracion: boolean };
 }) {
   return (
@@ -30,15 +33,23 @@ export function PagosAsociado({
         </p>
       ) : (
         <>
-          <BotonPagoDelMes
-            asociadoId={asociadoId}
-            nombre={nombre}
-            meses={mesesParaElegir(hoy)}
-            mesInicial={mesDeFecha(hoy)}
-            hoy={hoy}
-          />
+          {operando ? (
+            <BotonPagoDelMes
+              asociadoId={asociadoId}
+              nombre={nombre}
+              meses={mesesParaElegir(hoy)}
+              mesInicial={mesDeFecha(hoy)}
+              hoy={hoy}
+            />
+          ) : (
+            <p className="m-0 text-14 text-admin-texto-2">
+              Los pagos se registran cuando su proceso ejecutivo esté en «Operando».
+            </p>
+          )}
           {datos.pagos.length === 0 ? (
-            <p className="m-0 text-14 text-admin-texto-2">Todavía no tiene pagos registrados.</p>
+            operando ? (
+              <p className="m-0 text-14 text-admin-texto-2">Todavía no tiene pagos registrados.</p>
+            ) : null
           ) : (
             <div className="flex flex-col">
               {datos.pagos.map((p) => (

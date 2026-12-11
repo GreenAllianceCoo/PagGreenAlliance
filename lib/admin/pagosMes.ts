@@ -91,7 +91,8 @@ export type ResultadoMes =
 
 /**
  * Todos los asociados con su pago de `mes` («2026-12»), o null si aún no se registra.
- * Salen los activos y los inactivos que ya tienen pago ese mes (para no esconder un pago hecho).
+ * Salen los activos con el proceso en «Operando» (pedido de Sebas, 11-dic) y cualquiera
+ * que ya tenga pago ese mes (para no esconder un pago hecho).
  */
 export async function cargarPagosDelMes(supabase: SupabaseClient, mes: string): Promise<ResultadoMes> {
   const [{ filas: asociados, error: errorAsociados }, pagosRes] = await Promise.all([
@@ -108,7 +109,7 @@ export async function cargarPagosDelMes(supabase: SupabaseClient, mes: string): 
   const nombres = await nombresEquipo(supabase, crudas.flatMap((f) => [f.registrado_por, f.actualizado_por]));
   const porAsociado = new Map(crudas.map((f) => [f.asociado_id, aVista(f, nombres)]));
   const filas = asociados
-    .filter((a) => a.activo || porAsociado.has(a.id))
+    .filter((a) => (a.activo && a.estadoProceso === "operando") || porAsociado.has(a.id))
     .map((a) => ({ asociado: a, pago: porAsociado.get(a.id) ?? null }));
   return { ok: true, filas };
 }
