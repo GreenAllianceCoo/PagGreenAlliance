@@ -2,13 +2,19 @@ import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import {
+  buscarMes,
   cargarTendencias,
+  conversionAfiliacion,
+  mesAnterior,
   mesCorto,
   mesLargo,
   mesTitulo,
   normalizarTendencias,
   pesosCorto,
+  porcentaje,
+  recortarPeriodo,
   topeEje,
+  variacion,
   type MesTendencia,
 } from "@/lib/admin/tendencias";
 import { ResumenAdmin } from "@/components/admin/ResumenAdmin";
@@ -108,5 +114,63 @@ describe("tendencias del Resumen: gráficas", () => {
     const h = html(null);
     expect(h).toContain("No pudimos cargar las gráficas");
     expect(h).toContain("Resumen de clientes");
+  });
+});
+
+describe("tablero interactivo: comparaciones", () => {
+  it("mes anterior y mismo mes del año pasado cruzan el cambio de año", () => {
+    expect(mesAnterior("2026-01")).toBe("2025-12");
+    expect(mesAnterior("2026-12", 12)).toBe("2025-12");
+    expect(mesAnterior("2026-03", 3)).toBe("2025-12");
+    expect(mesAnterior("raro")).toBeNull();
+  });
+  it("variación con porcentaje solo si el anterior no es cero", () => {
+    expect(variacion(15, 12)).toEqual({ diferencia: 3, relativa: 0.25 });
+    expect(variacion(4, 0)).toEqual({ diferencia: 4, relativa: null });
+    expect(variacion(null, 3)).toBeNull();
+    expect(variacion(3, undefined)).toBeNull();
+  });
+  it("conversión = nuevos ÷ solicitudes; sin solicitudes no hay conversión", () => {
+    expect(conversionAfiliacion({ afiliaciones: 4, nuevosAsociados: 3 })).toBe(0.75);
+    expect(conversionAfiliacion({ afiliaciones: 0, nuevosAsociados: 2 })).toBeNull();
+    expect(porcentaje(0.754)).toBe("75 %");
+  });
+  it("el periodo recorta desde el mes en curso hacia atrás", () => {
+    expect(recortarPeriodo(meses, 3).map((m) => m.mes)).toEqual(["2026-10", "2026-11", "2026-12"]);
+    expect(recortarPeriodo(meses, 24)).toHaveLength(12);
+    expect(buscarMes(meses, "2026-05")?.afiliaciones).toBe(4);
+    expect(buscarMes(meses, "2030-01")).toBeNull();
+  });
+});
+
+describe("tablero interactivo: lo que se ve", () => {
+  it("selector de periodo, tarjetas con cambio vs el mes anterior y detalle del mes", () => {
+    const h = html(meses);
+    for (const p of ["3 meses", "6 meses", "12 meses"]) expect(h).toContain(p);
+    // Con 12 meses cargados no se ofrece «24 meses».
+    expect(h).not.toContain("24 meses");
+    expect(h).toContain("Conversión de afiliación");
+    // Diciembre (11 solicitudes) vs noviembre (10): ▲ 1 (+10 %).
+    expect(h).toContain("▲ 1 (+10 %)");
+    expect(h).toContain("Detalle de diciembre de 2026");
+    expect(h).toContain("Mismo mes del año pasado");
+    // Los meses se eligen con botones accesibles; el mes en curso empieza elegido.
+    expect(h).toMatch(/<button[^>]*aria-pressed="true"[^>]*aria-label="diciembre de 2026/);
+    // La leyenda prende y apaga series.
+    expect(h).toMatch(/<button[^>]*aria-pressed="true"[^>]*>.*?Desembolsado<\/button>/);
+  });
+  it("con 24 meses ofrece el periodo de 24 y compara con el año pasado", () => {
+    const largos: MesTendencia[] = Array.from({ length: 24 }, (_, i) => ({
+      mes: `${2025 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`,
+      afiliaciones: 10,
+      nuevosAsociados: i < 12 ? 4 : 8,
+      montoSolicitado: 0,
+      montoAprobado: 0,
+      montoDesembolsado: 0,
+    }));
+    const h = html(largos);
+    expect(h).toContain("24 meses");
+    // Asociados nuevos dic-2026 (8) vs dic-2025 (4): ▲ 4 (+100 %).
+    expect(h).toContain("▲ 4 (+100 %)");
   });
 });

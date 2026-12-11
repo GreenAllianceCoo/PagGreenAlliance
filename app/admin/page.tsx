@@ -3,7 +3,7 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { ResumenAdmin } from "@/components/admin/ResumenAdmin";
 import { contarAlertasPendientes } from "@/lib/admin/alertas";
 import { cargarMetricasAdmin } from "@/lib/admin/metricas";
-import { cargarTendencias } from "@/lib/admin/tendencias";
+import { cargarTendencias, MESES_CARGADOS } from "@/lib/admin/tendencias";
 import { exigirAdminOSecretario } from "@/lib/admin/servidor";
 
 export const metadata: Metadata = { title: "Resumen · Admin · Green Alliance" };
@@ -13,7 +13,8 @@ export default async function AdminPage() {
   const { supabase, nombre, rol } = await exigirAdminOSecretario();
   const [metricas, tendencias, alertasPendientes] = await Promise.all([
     cargarMetricasAdmin(supabase),
-    cargarTendencias(supabase),
+    // 24 meses: el tablero compara con el mismo mes del año pasado.
+    cargarTendencias(supabase, MESES_CARGADOS),
     // El secretario no tiene «Alertas»: no se consulta.
     rol === "admin" ? contarAlertasPendientes(supabase) : Promise.resolve(0),
   ]);
