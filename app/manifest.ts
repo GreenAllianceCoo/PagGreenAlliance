@@ -20,18 +20,23 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     orientation: "portrait",
     lang: "es-CO",
-    background_color: "#1e6652",
+    background_color: "#ffffff",
     theme_color: "#1e6652",
+    // Íconos con fondo blanco, iguales al de iPhone (apple-touch-icon). El
+    // «maskable» deja el escudo dentro de la zona segura para que Android lo
+    // pueda recortar en círculo o gota sin cortarlo. Si se vuelven a cambiar,
+    // usar un nombre de archivo nuevo: Chrome solo actualiza el ícono de las
+    // apps ya instaladas cuando cambia la dirección del archivo.
     icons: [
-      { src: "/pwa/icono-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/pwa/icono-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/pwa/icono-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/pwa/icono-blanco-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/pwa/icono-blanco-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/pwa/icono-blanco-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     // Accesos al dejar presionado el ícono (Android).
     shortcuts: [
-      { name: "Mi carné", short_name: "Carné", url: "/cuenta/carne", icons: [{ src: "/pwa/icono-192.png", sizes: "192x192" }] },
-      { name: "Solicitar crédito", short_name: "Solicitar", url: "/cuenta/solicitar", icons: [{ src: "/pwa/icono-192.png", sizes: "192x192" }] },
-      { name: "Beneficios", short_name: "Beneficios", url: "/cuenta/beneficios", icons: [{ src: "/pwa/icono-192.png", sizes: "192x192" }] },
+      { name: "Mi carné", short_name: "Carné", url: "/cuenta/carne", icons: [{ src: "/pwa/icono-blanco-192.png", sizes: "192x192" }] },
+      { name: "Solicitar crédito", short_name: "Solicitar", url: "/cuenta/solicitar", icons: [{ src: "/pwa/icono-blanco-192.png", sizes: "192x192" }] },
+      { name: "Beneficios", short_name: "Beneficios", url: "/cuenta/beneficios", icons: [{ src: "/pwa/icono-blanco-192.png", sizes: "192x192" }] },
     ],
   };
 }
