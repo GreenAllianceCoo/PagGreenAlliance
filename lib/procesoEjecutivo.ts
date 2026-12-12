@@ -67,7 +67,41 @@ export type FilaMiProceso = {
   renovacion_pendiente: boolean;
 };
 
-export type PasoProceso = { clave: EstadoProceso; etiqueta: string; estado: EstadoPaso };
+export type PasoProceso = {
+  clave: EstadoProceso;
+  etiqueta: string;
+  estado: EstadoPaso;
+  /** P6: día en que el proceso llegó a este paso (solo pasos hechos o actual, si se sabe). */
+  fecha?: FechaISO;
+};
+
+/** Fila de `public.mi_historial_proceso()` (migración 20261212100000). */
+export type FilaHistorialProceso = { estado: string; fecha: string };
+
+/**
+ * P6: pone la fecha del historial en cada paso ya alcanzado. Los pasos
+ * pendientes nunca llevan fecha (aunque el proceso haya pasado por ahí y lo
+ * hayan devuelto). Un paso «hecho» que se saltó (sin fila) queda sin fecha.
+ */
+export function pasosConFechas(pasos: PasoProceso[], historial: FilaHistorialProceso[] | null): PasoProceso[] {
+  if (!historial || historial.length === 0) return pasos;
+  const porEstado = new Map<string, FechaISO>();
+  for (const fila of historial) {
+    const fecha = typeof fila.fecha === "string" ? fila.fecha.slice(0, 10) : "";
+    if (esEstadoProceso(fila.estado) && /^\d{4}-\d{2}-\d{2}$/.test(fecha)) porEstado.set(fila.estado, fecha);
+  }
+  return pasos.map((paso) => {
+    const fecha = paso.estado === "pendiente" ? undefined : porEstado.get(paso.clave);
+    return fecha ? { ...paso, fecha } : paso;
+  });
+}
+
+/** «15 oct 2026» para la línea de pasos. */
+const MESES_PASO = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+export function fechaPasoTexto(fecha: FechaISO): string {
+  const [anio, mes, dia] = fecha.split("-").map(Number);
+  return `${dia} ${MESES_PASO[mes - 1] ?? ""} ${anio}`;
+}
 
 export type VistaProcesoEjecutivo = {
   /** false = el admin todavía no ha creado el proceso (sin fila). */

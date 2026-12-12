@@ -61,6 +61,13 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_REVELAR }} />
       </head>
       <body>
+        {/* P10: primer Tab de la página → saltar el encabezado e ir al contenido (<main id="contenido">). */}
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-12 focus:bg-ga-verde focus:px-4 focus:py-3 focus:font-semibold focus:text-white"
+        >
+          Saltar al contenido
+        </a>
         {children}
         <BotonWhatsappFlotante />
         {/*

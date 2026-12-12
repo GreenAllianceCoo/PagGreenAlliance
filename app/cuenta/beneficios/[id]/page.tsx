@@ -37,7 +37,7 @@ export default async function BeneficioPage({ params }: { params: Promise<{ id: 
     <div className="min-h-dvh bg-ga-fondo-suave pb-28 lg:pb-0">
       <EncabezadoCuenta nombre={nombre} seccion="beneficios" accionSalir={cerrarSesion} />
       <RegistrarVista id={b.id} />
-      <main className="flex flex-col gap-5 px-5 pb-6 pt-5 md:mx-auto md:max-w-2xl lg:max-w-5xl lg:px-10 lg:py-10">
+      <main id="contenido" tabIndex={-1} className="flex flex-col gap-5 px-5 pb-6 pt-5 md:mx-auto md:max-w-2xl lg:max-w-5xl lg:px-10 lg:py-10">
         <Link href="/cuenta/beneficios" className="flex items-center gap-1.5 self-start text-15 font-semibold text-ga-verde no-underline">
           <IconoVolver tamano={18} />
           Beneficios

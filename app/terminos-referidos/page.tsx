@@ -59,7 +59,7 @@ export default async function TerminosReferidosPage() {
           <Logo tone="dark" />
         </Link>
       </header>
-      <main className="flex flex-col gap-8 px-6 py-6 md:mx-auto md:max-w-2xl lg:py-12 print:max-w-none print:px-0 print:py-4">
+      <main id="contenido" tabIndex={-1} className="flex flex-col gap-8 px-6 py-6 md:mx-auto md:max-w-2xl lg:py-12 print:max-w-none print:px-0 print:py-4">
         <div className="flex flex-col gap-3">
           <h1 className="m-0 text-28 font-semibold leading-115 text-ga-navy lg:text-40 lg:leading-110 print:text-[20pt]">
             Términos y condiciones del programa de referidos

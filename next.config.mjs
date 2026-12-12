@@ -66,6 +66,14 @@ export default function configuracion(phase) {
             { key: "Content-Type", value: "application/javascript; charset=utf-8" },
           ],
         },
+        // P9: videos, portadas y logos de /public no llevan huella en el nombre;
+        // se guardan 7 días en el navegador (y se revisan en segundo plano otro día)
+        // en vez de volver a preguntar en cada visita. Cambiar un archivo con el
+        // mismo nombre tarda hasta 7 días en verse: mejor subirlo con otro nombre.
+        {
+          source: "/:carpeta(convenios|sedes|logos|quienes-somos)/:archivo*",
+          headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+        },
         {
           source: "/:path*",
           headers: [

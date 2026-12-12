@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { useAvisoGuardado } from "@/components/admin/AvisoGuardado";
 import { guardarMetaMes, type EstadoMetas } from "@/app/admin/actions-metas";
 import { IconoSeccion } from "@/components/admin/IconoSeccion";
 import { formatearPesos } from "@/lib/cuenta";
@@ -80,6 +81,7 @@ export function MetasMes({ metas, puedeEditar }: { metas: DatosMetas | null; pue
     if (r.mensaje) setEditando(false);
     return r;
   }, VACIO);
+  useAvisoGuardado(estado.mensaje);
 
   if (!metas) return null;
   const hayMetas = metas.metaAsociados !== null || metas.metaDesembolsos !== null;

@@ -10,8 +10,14 @@ export const metadata: Metadata = {
 
 export default async function AfiliacionEnviadaPage() {
   // Correo enmascarado del envío (cookie de 10 min). Si se entra directo → /afiliacion.
-  const correoEnmascarado = await leerFlashAfiliacion();
-  if (!correoEnmascarado) redirect("/afiliacion");
+  const flash = await leerFlashAfiliacion();
+  if (!flash) redirect("/afiliacion");
 
-  return <AfiliacionEnviada correoEnmascarado={correoEnmascarado} tiempoRespuesta={TIEMPO_RESPUESTA} />;
+  return (
+    <AfiliacionEnviada
+      correoEnmascarado={flash.correoEnmascarado}
+      codigo={flash.codigo}
+      tiempoRespuesta={TIEMPO_RESPUESTA}
+    />
+  );
 }

@@ -112,7 +112,7 @@ export function PanelIngreso({
       {/* Entre 1024 y 1279 px el relleno baja a 32 px: con el panel de 540 px no caben 48 + 440 + 48. */}
       {/* Escritorio (fase 2): fondo gris muy claro, el formulario en una tarjeta blanca,
           el sello de la cooperativa como marca de agua y un pie con la línea legal. */}
-      <main className="relative flex grow flex-col lg:min-w-0 lg:items-center lg:overflow-hidden lg:bg-ga-fondo-suave lg:p-8 xl:p-12">
+      <main id="contenido" tabIndex={-1} className="relative flex grow flex-col lg:min-w-0 lg:items-center lg:overflow-hidden lg:bg-ga-fondo-suave lg:p-8 xl:p-12">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-16 -left-16 hidden h-[280px] w-[280px] -rotate-12 items-center justify-center rounded-full border-4 border-dashed border-ga-verde opacity-[0.07] lg:flex"

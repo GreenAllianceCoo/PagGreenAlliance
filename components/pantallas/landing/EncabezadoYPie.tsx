@@ -81,6 +81,10 @@ export function PieSitio({ whatsapp, whatsappUrl, correo, textoVigilancia }: Pie
             Política de datos
           </Link>
           <span className="hidden lg:inline"> · </span>
+          <Link href="/afiliacion/estado" className="enlace font-semibold">
+            ¿Cómo va mi solicitud?
+          </Link>
+          <span className="hidden lg:inline"> · </span>
           <span className="inline-flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-ga-verde" aria-hidden />
             {textoVigilancia}

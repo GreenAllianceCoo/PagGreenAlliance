@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AvisoGuardado } from "@/components/admin/AvisoGuardado";
 import Image from "next/image";
 import Link from "next/link";
 import { cerrarSesion } from "@/app/cuenta/actions";
@@ -136,7 +137,8 @@ export async function AdminShell({ nombre, seccion, contadorSeccionActual, rol =
       {/* Una sola ventana del buscador para escritorio y celular (Ctrl+K / ⌘K). */}
       <BuscadorAdmin rol={rol} />
 
-      <main className="flex flex-col gap-5 px-4 py-5 lg:gap-5 lg:px-[30px] lg:py-[30px]">{children}</main>
+      <main id="contenido" tabIndex={-1} className="flex flex-col gap-5 px-4 py-5 lg:gap-5 lg:px-[30px] lg:py-[30px]">{children}</main>
+      <AvisoGuardado />
     </div>
   );
 }

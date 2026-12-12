@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { asesoresParaAfiliacion } from "@/lib/afiliacion/asesores";
 import { guardarFlashAfiliacion } from "@/lib/afiliacion/flash";
+import { generarCodigoSeguimiento } from "@/lib/afiliacion/seguimiento";
 import {
   borrarFotosSiHuerfanas,
   crearSubidasAfiliacion,
@@ -165,7 +166,8 @@ export async function enviarAfiliacion(
   if (textoDe(formData, "sitio_web").trim() !== "") {
     registrar("warn", { evento: "afiliacion_trampa_activada" });
     await descartarFotos();
-    await guardarFlashAfiliacion(entrada.email);
+    // Código inventado: el bot ve lo mismo que una persona (no existe en la base).
+    await guardarFlashAfiliacion(entrada.email, generarCodigoSeguimiento());
     redirect("/afiliacion/enviada");
   }
 
@@ -225,9 +227,9 @@ export async function enviarAfiliacion(
   }
 
   // 4. Insert con service role (RLS no deja insertar a nadie más).
-  const { data: fila, error } = await admin
-    .from("solicitudes_afiliacion")
-    .insert({
+  // P3: código de seguimiento que la persona usa con su cédula en /afiliacion/estado.
+  let codigoSeguimiento: string | null = generarCodigoSeguimiento();
+  const filaNueva = {
       id: fotos.solicitudId,
       nombres: datos.nombres,
       apellidos: datos.apellidos,
@@ -249,9 +251,17 @@ export async function enviarAfiliacion(
       acepto_datos_at: new Date().toISOString(),
       // Versión de la política que aceptó (queda sellada en la base; no se puede cambiar después).
       version_politica_datos: VERSION_POLITICA_DATOS,
-    })
-    .select("id")
-    .single();
+  };
+  const insertar = (columnas: Record<string, unknown>) =>
+    admin.from("solicitudes_afiliacion").insert(columnas).select("id").single();
+  let { data: fila, error } = await insertar({ ...filaNueva, codigo_seguimiento: codigoSeguimiento });
+  if (error && (error.code === "PGRST204" || error.code === "42703")) {
+    // La migración 20261212100000 aún no corre en esta base: se guarda sin código
+    // (la página de enviada no lo muestra) para no frenar ninguna afiliación.
+    registrar("warn", { evento: "afiliacion_sin_columna_codigo" });
+    codigoSeguimiento = null;
+    ({ data: fila, error } = await insertar(filaNueva));
+  }
 
   if (error || !fila) {
     // No dejar fotos huérfanas (si ya existe una solicitud con ese id, NO se borran).
@@ -261,8 +271,10 @@ export async function enviarAfiliacion(
     if (error?.code === "23505") {
       // S-06: cédula con solicitud pendiente (o envío repetido con el mismo
       // ticket): se responde igual que un envío exitoso, sin decir por qué.
+      // El código que se muestra no queda guardado: consultarlo dice «no encontramos»,
+      // igual que un código mal escrito (no delata que la cédula ya tenía solicitud).
       registrar("warn", { evento: "afiliacion_duplicada" });
-      await guardarFlashAfiliacion(datos.email);
+      await guardarFlashAfiliacion(datos.email, codigoSeguimiento);
       redirect("/afiliacion/enviada");
     }
     registrar("error", { evento: "afiliacion_insert_fallo", codigo: error?.code, mensaje: error?.message });
@@ -272,7 +284,7 @@ export async function enviarAfiliacion(
     };
   }
 
-  // 5. «Solicitud enviada» (el flash guarda el correo personal ENMASCARADO).
-  await guardarFlashAfiliacion(datos.email);
+  // 5. «Solicitud enviada» (el flash guarda el correo personal ENMASCARADO y el código).
+  await guardarFlashAfiliacion(datos.email, codigoSeguimiento);
   redirect("/afiliacion/enviada");
 }

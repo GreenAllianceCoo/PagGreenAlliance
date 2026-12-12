@@ -143,7 +143,7 @@ export function Afiliacion({
         </div>
       </header>
 
-      <main className="relative flex flex-col lg:flex-row lg:items-start lg:gap-10 lg:overflow-hidden lg:px-14 lg:py-12 xl:gap-12">
+      <main id="contenido" tabIndex={-1} className="relative flex flex-col lg:flex-row lg:items-start lg:gap-10 lg:overflow-hidden lg:px-14 lg:py-12 xl:gap-12">
         {/* Sello de la cooperativa como marca de agua (igual que en /ingresar). */}
         <span
           aria-hidden="true"

@@ -100,7 +100,7 @@ export function Landing({ convenios, embajadores, whatsapp, whatsappUrl, correo,
     <div className="flex min-h-dvh flex-col overflow-x-clip bg-ga-fondo-suave">
       <EncabezadoSitio />
 
-      <main className="flex grow flex-col">
+      <main id="contenido" tabIndex={-1} className="flex grow flex-col">
         {/* Hero */}
         <section className={`${CONTENEDOR} grid gap-8 pb-10 pt-8 lg:grid-cols-2 lg:items-center lg:gap-12 lg:pb-[72px] lg:pt-14 xl:gap-16 xl:pb-24 xl:pt-20`}>
           <div className="flex flex-col gap-5 lg:gap-6 xl:gap-7">

@@ -1,4 +1,4 @@
-import type { PasoProceso } from "@/lib/procesoEjecutivo";
+import { fechaPasoTexto, type PasoProceso } from "@/lib/procesoEjecutivo";
 import { cx } from "./cx";
 import { IconoCheck } from "./Iconos";
 
@@ -72,6 +72,12 @@ export function LineaProceso({ pasos, className }: LineaProcesoProps) {
               <span className="sr-only">Paso {i + 1} de {pasos.length}: </span>
               {paso.etiqueta}
             </span>
+            {paso.fecha ? (
+              <span className="text-12 font-normal leading-tight text-ga-texto-3">
+                <span className="sr-only">desde el </span>
+                {fechaPasoTexto(paso.fecha)}
+              </span>
+            ) : null}
           </li>
         ))}
       </ol>
@@ -91,7 +97,13 @@ export function LineaProceso({ pasos, className }: LineaProcesoProps) {
           >
             <Circulo estado={paso.estado} tamano="chico" />
             <span className="sr-only">Paso {i + 1} de {pasos.length}: </span>
-            {paso.etiqueta}
+            <span className="grow">{paso.etiqueta}</span>
+            {paso.fecha ? (
+              <span className="text-13 font-normal text-ga-texto-3">
+                <span className="sr-only">desde el </span>
+                {fechaPasoTexto(paso.fecha)}
+              </span>
+            ) : null}
           </li>
         ))}
       </ol>

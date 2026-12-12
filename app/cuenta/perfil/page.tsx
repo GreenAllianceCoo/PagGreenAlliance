@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { RUTA_CUENTA_INACTIVA } from "@/lib/asociado/inactivo";
-import { cargarPerfilAsociado } from "@/lib/asociado/servidor";
+import { cargarMiHistorialProceso, cargarPerfilAsociado } from "@/lib/asociado/servidor";
 import { vistaSolicitud, type FilaSolicitud } from "@/lib/cuenta";
 import { hoyBogota } from "@/lib/fechas";
-import { vistaProcesoEjecutivo } from "@/lib/procesoEjecutivo";
+import { pasosConFechas, vistaProcesoEjecutivo } from "@/lib/procesoEjecutivo";
 import { createClient } from "@/lib/supabase/server";
 import { PerfilCliente } from "./PerfilCliente";
 
@@ -26,6 +26,8 @@ export default async function PerfilPage() {
   if (!user) redirect("/ingresar");
 
   const hoy = hoyBogota(new Date());
+  // P6: fechas de cada etapa del proceso (en paralelo con el resto).
+  const historialProceso = cargarMiHistorialProceso(supabase);
 
   // Con la sesión del usuario (RLS): solo ve lo suyo. Nunca la tasa.
   const { data: solicitudes } = await supabase
@@ -45,6 +47,9 @@ export default async function PerfilPage() {
   // §12.6: cuenta dada de baja → sin datos; se cierra la sesión y se avisa en /ingresar.
   if (perfil && !perfil.activo) redirect(RUTA_CUENTA_INACTIVA);
 
+  const procesoBase = perfil?.proceso ?? vistaProcesoEjecutivo(null, hoy);
+  const proceso = { ...procesoBase, pasos: pasosConFechas(procesoBase.pasos, await historialProceso) };
+
   return (
     <PerfilCliente
       nombre={perfil?.nombre ?? "Asociado"}
@@ -52,7 +57,7 @@ export default async function PerfilPage() {
       grado={perfil?.gradoNombre ?? perfil?.gradoCodigo ?? "Sin asignar"}
       institucion={perfil?.institucion ?? null}
       asesorNombre={perfil?.asesorNombre ?? null}
-      proceso={perfil?.proceso ?? vistaProcesoEjecutivo(null, hoy)}
+      proceso={proceso}
       camino={perfil?.caminoEstabilidad}
       conteoCredito={solicitud?.conteo ?? null}
       plazoCreditoMeses={Number.parseInt(solicitud?.plazo ?? "3", 10) || 3}

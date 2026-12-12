@@ -445,3 +445,8 @@ html[data-tema="oscuro"] .ga-icono-tema-luna {
   -webkit-transform: rotate(-90deg) scale(0.5);
   transform: rotate(-90deg) scale(0.5);
 }
+
+/* P10: al saltar al contenido, <main> recibe el foco sin dibujar un marco alrededor de toda la página. */
+main#contenido:focus {
+  outline: none;
+}

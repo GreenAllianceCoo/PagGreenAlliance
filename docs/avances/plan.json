@@ -1,6 +1,6 @@
 {
   "parametros": {
-    "actualizado": "2026-12-11",
+    "actualizado": "2026-12-12",
     "bloques_por_semana": 10,
     "nota_bloque": "1 bloque = 1 punto de peso ≈ media jornada de trabajo. Se puede cambiar en la hoja Resumen."
   },
@@ -2180,6 +2180,32 @@
       "origen": "Agregado",
       "agente": "Sebas",
       "nota": "11-dic: sin la migración las alertas nuevas no funcionan."
+    },
+    {
+      "id": "4.40",
+      "fase": 4,
+      "actividad": "Mejoras del documento «Mejoras para la página» (PR 66): metas del mes, embudo de afiliación y ranking de asesores en el Resumen; analítica de Vercel; código de seguimiento y página /afiliacion/estado; fechas en la línea del proceso ejecutivo; tendencia de 6 meses en el resumen del asesor; avisos «Guardado» y esqueletos de carga; videos más livianos y caché de 7 días; enlace «Saltar al contenido» (D7, D9, D10, P1, P3, P6, P7, P8, P9, P10; migraciones 20261211400000 y 20261212100000)",
+      "peso": 5,
+      "depende": [
+        "4.39"
+      ],
+      "estado": "En curso",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "12-dic: código listo en el PR 66."
+    },
+    {
+      "id": "6.60",
+      "fase": 6,
+      "actividad": "Fusionar el PR 66, correr las migraciones 20261211400000 y 20261212100000 en el SQL Editor y prender Analytics en Vercel",
+      "peso": 1,
+      "depende": [
+        "4.40"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "12-dic: sin las migraciones fallan metas, seguimiento y embudo."
     }
   ],
   "pendientes": [
@@ -4129,6 +4155,28 @@
       "estado": "Pendiente",
       "gantt": "6.59",
       "nota": "11-dic"
+    },
+    {
+      "id": "P-178",
+      "categoria": "Funcionalidad",
+      "area": "Panel admin",
+      "tarea": "Mejoras del documento «Mejoras para la página» (D7, D9, D10, P1, P3, P6–P10); PR 66 abierto",
+      "responsable": "sesión principal",
+      "prioridad": "Media",
+      "estado": "En curso",
+      "gantt": "4.40",
+      "nota": "12-dic"
+    },
+    {
+      "id": "P-179",
+      "categoria": "Configuración",
+      "area": "Base de datos",
+      "tarea": "Fusionar PR 66, aplicar migraciones 20261211400000 y 20261212100000 y prender Analytics en Vercel",
+      "responsable": "Sebas",
+      "prioridad": "Alta",
+      "estado": "Pendiente",
+      "gantt": "6.60",
+      "nota": "12-dic"
     }
   ],
   "bitacora": [
@@ -5202,6 +5250,13 @@
       "tareas": "4.39, 6.59 (P-176, P-177)",
       "cambio": "Alertas automáticas del admin (PR abierto)",
       "detalle": "Alertas avisa de pagos por entregar, asociados en Operando sin pago del mes (desde el día 18), créditos sin responder, afiliaciones con más de 2 días sin revisar, 36 meses por terminar (60 días) y cumpleaños de la semana; nueva fecha de nacimiento en la ficha. Sebas debe correr la migración 20261212000000 y fusionar el PR; las fechas de nacimiento se llenan a mano."
+    },
+    {
+      "fecha": "2026-12-12",
+      "agente": "sesión principal",
+      "tareas": "4.40, 6.60 (P-178, P-179)",
+      "cambio": "Mejoras de la página y tablero interactivo en PR 66",
+      "detalle": "Metas del mes, embudo de afiliación y ranking de asesores; analítica de Vercel; seguimiento /afiliacion/estado; fechas en proceso ejecutivo; tendencia de 6 meses del asesor; avisos Guardado y esqueletos; videos livianos y caché 7 días; enlace Saltar al contenido. Sebas debe fusionar el PR 66, correr las migraciones 20261211400000 y 20261212100000 y prender Analytics en Vercel."
     }
   ]
 }

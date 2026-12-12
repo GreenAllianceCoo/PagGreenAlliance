@@ -92,7 +92,7 @@ export function MarcoConvenio({
         </div>
       </div>
 
-      <main className="relative mx-auto -mt-16 flex w-full max-w-5xl flex-col gap-6 px-4 pb-14">{children}</main>
+      <main id="contenido" tabIndex={-1} className="relative mx-auto -mt-16 flex w-full max-w-5xl flex-col gap-6 px-4 pb-14">{children}</main>
     </div>
   );
 }

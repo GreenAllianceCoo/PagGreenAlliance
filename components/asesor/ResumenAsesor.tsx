@@ -2,6 +2,8 @@ import { BarraBono } from "@/components/asesor/PanelComisiones";
 import { ESTADOS_PROCESO, ETIQUETA_ESTADO_PROCESO } from "@/lib/procesoEjecutivo";
 import type { VistaComisiones } from "@/lib/asesor/comisiones";
 import type { MetricasAsesor } from "@/lib/asesor/metricas";
+import type { MesAsesor } from "@/lib/asesor/tendencia";
+import { TendenciaAsesor } from "@/components/asesor/TendenciaAsesor";
 
 type Props = {
   /** null = no se pudo cargar (el asesor no atiende hoy o falló la RPC). */
@@ -9,6 +11,8 @@ type Props = {
   /** Mismos datos de la pestaña Comisiones: el avance a bonos no se recalcula aquí. */
   comisiones: VistaComisiones | null;
   onIrAComisiones: () => void;
+  /** P7: últimos meses de su cartera (null = no se pudo cargar; el bloque no sale). */
+  tendencia?: MesAsesor[] | null;
 };
 
 function Tarjeta({ titulo, cifra, nota, indice }: { titulo: string; cifra: number; nota: string; indice: number }) {
@@ -28,7 +32,7 @@ function Tarjeta({ titulo, cifra, nota, indice }: { titulo: string; cifra: numbe
  * Pestaña «Resumen» del asesor (pieza 3s, 4.8): solo conteos de SU cartera, sin
  * celular, correo, Nequi ni fotos. El avance a bonos reutiliza `BarraBono` de Comisiones.
  */
-export function ResumenAsesor({ metricas, comisiones, onIrAComisiones }: Props) {
+export function ResumenAsesor({ metricas, comisiones, onIrAComisiones, tendencia = null }: Props) {
   if (!metricas) {
     return (
       <p role="alert" className="m-0 rounded-16 bg-ga-superficie p-5 text-15 text-ga-texto-2">
@@ -79,6 +83,8 @@ export function ResumenAsesor({ metricas, comisiones, onIrAComisiones }: Props) 
           })}
         </ul>
       </section>
+
+      {tendencia ? <TendenciaAsesor meses={tendencia} /> : null}
 
       {comisiones ? (
         <section aria-labelledby="resumen-bonos" className="flex flex-col gap-3.5 rounded-20 bg-ga-superficie p-5 lg:rounded-26 lg:px-6 lg:py-6">

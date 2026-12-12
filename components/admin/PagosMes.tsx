@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { useAvisoGuardado } from "@/components/admin/AvisoGuardado";
 import {
   borrarPagoMes,
   corregirPagoMes,
@@ -93,6 +94,7 @@ export function BotonPagoDelMes({
     }
     return r;
   }, INICIAL_REGISTRAR);
+  useAvisoGuardado(estado.mensaje);
   const v = estado.valores;
   const monto = leerMontoPesos(texto || v?.monto || "");
 
@@ -176,6 +178,7 @@ export function BotonPagoDelMes({
 
 function FormularioCorregir({ pago, alCerrar }: { pago: PagoMesAdmin; alCerrar: () => void }) {
   const [estado, despachar] = useActionState(corregirPagoMes, INICIAL_CORREGIR);
+  useAvisoGuardado(estado.mensaje);
   const [texto, setTexto] = useState(String(pago.montoRecibido));
   return (
     <form action={despachar} noValidate className="flex flex-col gap-3 rounded-14 bg-admin-fondo p-4 motion-safe:animate-ga-formulario">
@@ -211,6 +214,7 @@ function FormularioCorregir({ pago, alCerrar }: { pago: PagoMesAdmin; alCerrar: 
 
 function FormularioBorrar({ pago, alCerrar }: { pago: PagoMesAdmin; alCerrar: () => void }) {
   const [estado, despachar] = useActionState(borrarPagoMes, INICIAL_BORRAR);
+  useAvisoGuardado(estado.mensaje, "Borrado");
   return (
     <form
       action={despachar}

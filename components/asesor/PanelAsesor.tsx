@@ -14,6 +14,7 @@ import { BarraInferior } from "@/components/ui/BarraInferior";
 import { cx } from "@/components/ui/cx";
 import type { VistaComisiones } from "@/lib/asesor/comisiones";
 import type { MetricasAsesor } from "@/lib/asesor/metricas";
+import type { MesAsesor } from "@/lib/asesor/tendencia";
 import type { MetaPremio, VistaPremios } from "@/lib/asesor/premios";
 import type { FilaResumenAsesor } from "@/lib/asesor/resumen";
 
@@ -25,6 +26,8 @@ type PanelAsesorProps = {
   comisiones: VistaComisiones | null;
   /** Conteos de la pestaña «Resumen» (4.8); null = no se pudieron cargar. */
   metricas: MetricasAsesor | null;
+  /** P7: tendencia de los últimos meses (null si no se pudo cargar). */
+  tendencia?: MesAsesor[] | null;
   /** Premios por cantidad de asociados (null = no se pudieron cargar). */
   premios?: VistaPremios | null;
   /** `registrarClicPremios` (app/asesor/actions.ts). */
@@ -47,7 +50,7 @@ const RUTA_PDF_CLIENTES = "/asesor/clientes/pdf";
  * Panel del asesor (piezas 2c y 3l): pestañas «Mis clientes» (lista + búsqueda por cédula)
  * y «Comisiones». Es una sola pantalla: un solo <h1> visible a la vez.
  */
-export function PanelAsesor({ nombre, filas, comisiones, metricas, premios = null, registrarClic, accionSalir, perfil, revelar, buscar, buscarGeneral }: PanelAsesorProps) {
+export function PanelAsesor({ nombre, filas, comisiones, metricas, tendencia = null, premios = null, registrarClic, accionSalir, perfil, revelar, buscar, buscarGeneral }: PanelAsesorProps) {
   const [pestana, setPestana] = useState<Pestana>("resumen");
 
   return (
@@ -61,14 +64,19 @@ export function PanelAsesor({ nombre, filas, comisiones, metricas, premios = nul
         perfil={perfil}
       />
 
-      <main className="flex flex-col gap-4 px-5 pb-6 pt-4 md:mx-auto md:max-w-3xl lg:max-w-none lg:gap-6 lg:px-14 lg:py-10">
+      <main id="contenido" tabIndex={-1} className="flex flex-col gap-4 px-5 pb-6 pt-4 md:mx-auto md:max-w-3xl lg:max-w-none lg:gap-6 lg:px-14 lg:py-10">
         {pestana === "resumen" ? (
           <>
             <div className="flex flex-col gap-0.5 lg:gap-1.5">
               <span className="text-15 text-ga-texto-3 lg:hidden">Hola, {nombre}</span>
               <h1 className="m-0 font-display text-30 font-semibold tracking-titular text-ga-navy lg:text-44">Resumen</h1>
             </div>
-            <ResumenAsesor metricas={metricas} comisiones={comisiones} onIrAComisiones={() => setPestana("comisiones")} />
+            <ResumenAsesor
+              metricas={metricas}
+              comisiones={comisiones}
+              tendencia={tendencia}
+              onIrAComisiones={() => setPestana("comisiones")}
+            />
             {registrarClic ? <PremiosAsesor premios={premios} registrarClic={registrarClic} /> : null}
           </>
         ) : pestana === "clientes" ? (

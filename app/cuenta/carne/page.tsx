@@ -49,7 +49,7 @@ export default async function CarneQrPage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-[760px] flex-col gap-5 px-5 py-6 lg:py-10">
+    <main id="contenido" tabIndex={-1} className="mx-auto flex w-full max-w-[760px] flex-col gap-5 px-5 py-6 lg:py-10">
       <Link
         href="/cuenta"
         className="text-15 font-semibold text-ga-verde no-underline hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
