@@ -18,12 +18,12 @@
  * Al cerrar sesión, /ingresar borra estas copias (components/app/LimpiarDatosGuardados.tsx).
  * Sin sintaxis nueva: debe correr en Safari 12–14.
  */
-var VERSION = "v2";
+var VERSION = "v3";
 var CACHE_PAGINAS = "ga-cuenta-paginas-" + VERSION;
 var CACHE_RECURSOS = "ga-cuenta-recursos-" + VERSION;
 var CACHE_BASE = "ga-base-" + VERSION;
 var PAGINA_SIN_CONEXION = "/sin-conexion.html";
-var ICONO = "/pwa/icono-192.png";
+var ICONO = "/pwa/icono-blanco-192.png";
 var MAX_DIAS = 30;
 var MAX_RECURSOS = 400;
 var CABECERA_GUARDADO = "x-ga-guardado";

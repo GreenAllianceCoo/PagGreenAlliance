@@ -96,7 +96,7 @@ export function InstalarApp({ titulo = "Instala la app de Green Alliance" }: { t
     <section aria-labelledby="titulo-instalar" className="flex flex-col gap-3 rounded-28 bg-ga-superficie p-5">
       <div className="flex items-start gap-3.5">
         {/* eslint-disable-next-line @next/next/no-img-element -- ícono fijo de la app, ya guardado para sin internet */}
-        <img src="/pwa/icono-192.png" alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-[12px]" />
+        <img src="/pwa/icono-blanco-192.png" alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-[12px]" />
         <div className="flex flex-col gap-1">
           <h2 id="titulo-instalar" className="m-0 font-display text-18 font-semibold text-ga-navy">
             {titulo}
