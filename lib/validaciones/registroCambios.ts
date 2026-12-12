@@ -15,6 +15,8 @@ export const TABLAS_REGISTRO = [
   "codigos_referido",
   // Pago del mes de cada asociado (migración 20261211000000).
   "pagos_mes",
+  // Metas del mes del Resumen (migración 20261211400000).
+  "metas_mensuales",
   // No es una tabla: cada descarga de una lista del admin (migración 20261205200000).
   "exportaciones",
 ] as const;

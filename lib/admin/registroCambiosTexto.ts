@@ -57,6 +57,7 @@ export const NOMBRE_SECCION: Record<TablaRegistro, string> = {
   configuracion_referidos: "Programa de referidos",
   codigos_referido: "Códigos de referido",
   pagos_mes: "Pagos del mes",
+  metas_mensuales: "Metas del mes",
   exportaciones: "Descargas de listas",
 };
 
@@ -71,6 +72,7 @@ const ARTICULO_OBJETO: Record<TablaRegistro, string> = {
   configuracion_referidos: "el programa de referidos",
   codigos_referido: "un código de referido",
   pagos_mes: "el pago de",
+  metas_mensuales: "la meta de",
   exportaciones: "la lista",
 };
 
@@ -140,12 +142,17 @@ const NOMBRE_CAMPO: Partial<Record<TablaRegistro, Record<string, string>>> = {
     fecha_entrega: "Fecha de entrega",
     nota: "Nota",
   },
+  metas_mensuales: {
+    meta_asociados: "Meta de asociados nuevos",
+    meta_desembolsos: "Meta de desembolsos",
+  },
 };
 
 /** Campos de dinero (pesos) y de porcentaje (fracción → «5,08 %»). */
 const CAMPOS_PESOS = new Set([
   "capacidad_maxima", "cuota_mensual", "total_credito", "monto",
   "monto_recibido", "descuento_banco", "descuento_cooperativa", "valor_asociado",
+  "meta_desembolsos",
 ]);
 const CAMPOS_TASA = new Set(["tasa_interes_mensual"]);
 const CAMPOS_FECHA_HORA = new Set(["eliminado_en", "desactivado_at"]);
@@ -194,6 +201,7 @@ function objetivo(tabla: TablaRegistro, fila: Pick<FilaRegistroCambio, "registro
   if (tabla === "configuracion_plataforma" || tabla === "configuracion_referidos") return "";
   if (tabla === "codigos_referido") return fila.etiqueta ? `(ahora ${fila.etiqueta})` : "";
   // Etiqueta = mes del pago («2026-12-01» → «diciembre de 2026»).
+  if (tabla === "metas_mensuales") return fila.registro_id && /^\d{4}-\d{2}/.test(fila.registro_id) ? nombreMes(fila.registro_id).toLowerCase() : "";
   if (tabla === "pagos_mes") return fila.etiqueta && /^\d{4}-\d{2}/.test(fila.etiqueta) ? nombreMes(fila.etiqueta).toLowerCase() : "";
   return fila.etiqueta ?? "";
 }

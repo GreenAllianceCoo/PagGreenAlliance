@@ -22,7 +22,7 @@ export function PaginaPerfil({ perfil, fotoPorDefecto, encabezado, volver }: Pro
   return (
     <div className="min-h-dvh bg-ga-fondo-suave text-ga-texto">
       {encabezado}
-      <main className="flex flex-col gap-4 px-5 pb-10 pt-4 md:mx-auto md:max-w-2xl lg:max-w-none lg:gap-6 lg:px-14 lg:py-10">
+      <main id="contenido" tabIndex={-1} className="flex flex-col gap-4 px-5 pb-10 pt-4 md:mx-auto md:max-w-2xl lg:max-w-none lg:gap-6 lg:px-14 lg:py-10">
         <div className="flex items-center gap-3">
           <Link
             href={volver.href}

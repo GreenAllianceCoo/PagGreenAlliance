@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { useAvisoGuardado } from "@/components/admin/AvisoGuardado";
 import { guardarFechaNacimiento, type EstadoFechaNacimiento } from "@/app/admin/asociados/nacimiento-actions";
 import { formatearFechaLarga } from "@/lib/fechas";
 import { BotonAdmin, SelectAdmin } from "./CamposAdmin";
@@ -25,6 +26,7 @@ export function FechaNacimientoAsociado({ asociadoId, fecha, anioActual }: Props
     if (r.mensaje) setAbierto(false);
     return r;
   }, INICIAL);
+  useAvisoGuardado(estado.mensaje);
   const [anio, mes, dia] = fecha ? fecha.split("-") : ["", "", ""];
   const anios = Array.from({ length: anioActual - 16 - 1930 + 1 }, (_, i) => anioActual - 16 - i);
 

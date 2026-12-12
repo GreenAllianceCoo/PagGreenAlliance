@@ -4,6 +4,7 @@ import { registrar } from "@/lib/servidor/registro";
 import { cargarComisionesAsesor, exigirAsesor } from "@/lib/asesor/servidor";
 import { fotoDePerfil } from "@/lib/equipo/perfil";
 import { cargarMetricasAsesor } from "@/lib/asesor/metricas";
+import { cargarTendenciaAsesor } from "@/lib/asesor/tendencia";
 import { cargarPremiosAsesor } from "@/lib/asesor/premiosServidor";
 import { sanitizarFilaResumen, type FilaResumenAsesor } from "@/lib/asesor/resumen";
 import { buscarAsociadoGeneral, buscarCliente, cerrarSesionAsesor, registrarClicPremios, revelarAcumulado } from "./actions";
@@ -38,9 +39,10 @@ export default async function AsesorPage() {
   });
 
   // Comisiones del periodo (corte el 15): null si no se pudieron cargar (queda en el registro).
-  const [comisiones, metricas, premios, fotoUrl] = await Promise.all([
+  const [comisiones, metricas, tendencia, premios, fotoUrl] = await Promise.all([
     cargarComisionesAsesor(supabase),
     cargarMetricasAsesor(supabase),
+    cargarTendenciaAsesor(supabase),
     cargarPremiosAsesor(supabase),
     fotoDePerfil(supabase, userId, nombre, rol === "admin"),
   ]);
@@ -51,6 +53,7 @@ export default async function AsesorPage() {
       filas={filas}
       comisiones={comisiones}
       metricas={metricas}
+      tendencia={tendencia}
       premios={premios}
       registrarClic={registrarClicPremios}
       accionSalir={cerrarSesionAsesor}

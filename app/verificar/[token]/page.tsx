@@ -31,7 +31,7 @@ export default async function VerificarCarnePage({ params }: { params: Promise<{
   const fotoUrl = datos?.activo && esTokenCarne(token) ? await urlFotoCarnePorToken(token) : null;
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-[520px] flex-col items-center justify-center gap-5 px-5 py-10">
+    <main id="contenido" tabIndex={-1} className="mx-auto flex min-h-screen w-full max-w-[520px] flex-col items-center justify-center gap-5 px-5 py-10">
       <Image
         src="/logos/vector/green-alliance-wordmark.svg"
         alt="Cooperativa Green Alliance"

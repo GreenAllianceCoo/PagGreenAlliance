@@ -140,7 +140,7 @@ describe("enviarAfiliacion · envío exitoso", () => {
       nomina_numero: "3001234567",
       foto_cedula_frente: `afiliacion-documentos/${RUTAS.foto_cedula_frente}`,
     });
-    expect(m.guardarFlash).toHaveBeenCalledWith(PERSONAL);
+    expect(m.guardarFlash).toHaveBeenCalledWith(PERSONAL, expect.stringMatching(/^GA-[2-9A-Z]{4}-[2-9A-Z]{4}$/));
     expect(m.borrarHuerfanas).not.toHaveBeenCalled();
     expect(m.registrar.mock.calls.some(([, d]) => d?.evento === "afiliacion_duplicada")).toBe(false);
   });
@@ -153,7 +153,7 @@ describe("enviarAfiliacion · cédula con solicitud pendiente (S-06)", () => {
 
   it("responde IGUAL que un envío exitoso: mismo flash y mismo redirect", async () => {
     await expect(enviarAfiliacion({}, formulario())).rejects.toThrow("REDIRECT:/afiliacion/enviada");
-    expect(m.guardarFlash).toHaveBeenCalledWith(PERSONAL);
+    expect(m.guardarFlash).toHaveBeenCalledWith(PERSONAL, expect.stringMatching(/^GA-[2-9A-Z]{4}-[2-9A-Z]{4}$/));
   });
 
   it("borra las fotos subidas SOLO si no hay una solicitud con ese id (borrarFotosSiHuerfanas)", async () => {

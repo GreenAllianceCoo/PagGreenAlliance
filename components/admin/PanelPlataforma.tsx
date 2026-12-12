@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { useAvisoGuardado } from "@/components/admin/AvisoGuardado";
 import {
   cambiarPausaCuenta,
   crearAviso,
@@ -29,6 +30,7 @@ function Resultado({ estado }: { estado: EstadoPlataforma }) {
 /** «Pausar el ingreso de asociados»: cierra /cuenta a los asociados (admins, secretarios y asesores siguen entrando). */
 export function PausaCuenta({ pausa }: { pausa: EstadoPausa }) {
   const [estado, accion] = useActionState(cambiarPausaCuenta, INICIAL);
+  useAvisoGuardado(estado.mensaje);
   const [mensaje, setMensaje] = useState(pausa.mensaje ?? "");
 
   return (
@@ -82,6 +84,7 @@ export function PausaCuenta({ pausa }: { pausa: EstadoPausa }) {
 /** «Avisos para los asociados»: se muestran una vez, en una ventana, la próxima vez que cada asociado entra. */
 export function AvisosAsociados({ avisos }: { avisos: AvisoAdmin[] }) {
   const [estado, accion] = useActionState(crearAviso, INICIAL);
+  useAvisoGuardado(estado.mensaje);
 
   return (
     <section aria-labelledby="avisos-titulo" className="flex flex-col gap-3.5 rounded-20 bg-admin-superficie p-5.5">
@@ -141,6 +144,7 @@ export function AvisosAsociados({ avisos }: { avisos: AvisoAdmin[] }) {
 
 function FilaAviso({ aviso }: { aviso: AvisoAdmin }) {
   const [estado, accion] = useActionState(desactivarAviso, INICIAL);
+  useAvisoGuardado(estado.mensaje);
   return (
     <li className="flex flex-col gap-1.5 rounded-14 p-3.5 shadow-[inset_0_0_0_1px_var(--ga-admin-borde)]">
       <span className="flex flex-wrap items-center gap-2">

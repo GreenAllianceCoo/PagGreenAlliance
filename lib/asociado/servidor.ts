@@ -7,6 +7,7 @@ import { MENSAJE_SIN_CUPO } from "@/lib/gradosCatalogo";
 import {
   caminoEstabilidad,
   vistaProcesoEjecutivo,
+  type FilaHistorialProceso,
   type FilaMiProceso,
   type VistaProcesoEjecutivo,
 } from "@/lib/procesoEjecutivo";
@@ -74,6 +75,17 @@ export async function cargarMiProceso(supabase: SupabaseClient): Promise<FilaMiP
     return null;
   }
   return (data as FilaMiProceso | null) ?? null;
+}
+
+/** P6: fecha en que el proceso del usuario en sesión llegó a cada etapa (vacío si falla o no existe la RPC). */
+export async function cargarMiHistorialProceso(supabase: SupabaseClient): Promise<FilaHistorialProceso[]> {
+  const { data, error } = await supabase.rpc("mi_historial_proceso");
+  if (error) {
+    // Antes de correr la migración 20261212100000 la función no existe: la línea sale sin fechas.
+    registrar("warn", { evento: "mi_historial_proceso_fallo", codigo: error.code });
+    return [];
+  }
+  return Array.isArray(data) ? (data as FilaHistorialProceso[]) : [];
 }
 
 /**

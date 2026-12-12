@@ -279,7 +279,7 @@ export function Cuenta({
     <div className="min-h-dvh bg-ga-fondo-suave pb-28 lg:pb-0">
       <EncabezadoCuenta nombre={nombre} seccion="inicio" accionSalir={accionSalir} />
 
-      <main className="flex flex-col gap-4 px-5 pb-6 pt-5 md:mx-auto md:max-w-2xl lg:max-w-none lg:gap-6 lg:px-14 lg:py-10">
+      <main id="contenido" tabIndex={-1} className="flex flex-col gap-4 px-5 pb-6 pt-5 md:mx-auto md:max-w-2xl lg:max-w-none lg:gap-6 lg:px-14 lg:py-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Fase 2: el título es el nombre, sin saludo. */}
           <h1 className="m-0 font-display text-30 font-semibold text-ga-navy lg:text-44">{nombre}</h1>

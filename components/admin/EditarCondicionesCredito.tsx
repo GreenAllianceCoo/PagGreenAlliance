@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState, type ReactNode } from "react";
+import { useAvisoGuardado } from "@/components/admin/AvisoGuardado";
 import { editarCondicionesCredito, type EstadoEditarCondiciones } from "@/app/admin/creditos/actions";
 import { formatearPesos } from "@/lib/cuenta";
 import { PLAZO_MAXIMO_MESES, totalSugerido } from "@/lib/credito";
@@ -42,6 +43,7 @@ export function EditarCondicionesCredito({ onResuelto, solicitudId, monto, total
     }
     return resultado;
   }, VACIO);
+  useAvisoGuardado(estado.mensaje);
 
   if (!abierto) {
     return (

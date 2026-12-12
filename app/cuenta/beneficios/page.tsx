@@ -31,7 +31,7 @@ export default async function BeneficiosPage({ searchParams }: { searchParams: P
   return (
     <div className="min-h-dvh bg-ga-fondo-suave pb-28 lg:pb-0">
       <EncabezadoCuenta nombre={nombre} seccion="beneficios" accionSalir={cerrarSesion} />
-      <main className="flex flex-col gap-5 px-5 pb-6 pt-5 md:mx-auto md:max-w-2xl lg:max-w-6xl lg:gap-6 lg:px-10 lg:py-10">
+      <main id="contenido" tabIndex={-1} className="flex flex-col gap-5 px-5 pb-6 pt-5 md:mx-auto md:max-w-2xl lg:max-w-6xl lg:gap-6 lg:px-10 lg:py-10">
         <div className="flex flex-col gap-1.5">
           <h1 className="m-0 font-display text-30 font-semibold text-ga-navy lg:text-44">Beneficios</h1>
           <p className="m-0 max-w-[640px] text-15 leading-150 text-ga-texto-2 lg:text-16">
