@@ -75,3 +75,26 @@ describe("app del asociado: al cerrar sesión", () => {
     expect(ingresar).toContain("<LimpiarDatosGuardados />");
   });
 });
+
+describe("app del asociado: las copias son de quien tiene la sesión", () => {
+  it("proxy.ts marca cada pantalla de /cuenta con una huella del usuario, no con sus datos", () => {
+    const proxy = readFileSync(join(raiz, "proxy.ts"), "utf8");
+    expect(proxy).toContain('"x-ga-usuario"');
+    expect(proxy).toMatch(/if \(user && esCuenta\) response\.headers\.set\(CABECERA_USUARIO, await huellaUsuario\(user\.id\)\)/);
+    expect(proxy).toContain('crypto.subtle.digest("SHA-256"');
+  });
+
+  it("el service worker solo guarda pantallas que dicen de quién son y borra las de otra persona", () => {
+    expect(sw).toContain('var CABECERA_USUARIO = "x-ga-usuario";');
+    expect(sw).toMatch(/if \(!usuario\) return Promise\.resolve\(false\)/);
+    expect(sw).toMatch(/if \(dueno === usuario\) return;\s*return borrarCuenta\(\)/);
+  });
+
+  it("sin internet solo muestra copias de la misma persona", () => {
+    expect(sw).toContain('guardada.headers.get(CABECERA_USUARIO) === dueno');
+  });
+
+  it("la versión subió para borrar las copias viejas, que no decían de quién eran", () => {
+    expect(sw).toContain('var VERSION = "v4";');
+  });
+});
