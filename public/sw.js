@@ -15,10 +15,16 @@
  *   Nunca se guarda una copia de /admin, /asesor, /convenio ni de la parte pública.
  * - Las peticiones de datos (Server Actions, RSC, Supabase) van directo a la red.
  *
+ * Cada pantalla de /cuenta llega con la cabecera x-ga-usuario (huella de quién
+ * tiene la sesión, la pone proxy.ts). Las copias guardadas son SIEMPRE de una
+ * sola persona: si llega una pantalla de otra, primero se borra todo lo de la
+ * anterior; y sin internet solo se muestra una copia de esa misma persona.
+ *
  * Al cerrar sesión, /ingresar borra estas copias (components/app/LimpiarDatosGuardados.tsx).
  * Sin sintaxis nueva: debe correr en Safari 12–14.
  */
-var VERSION = "v3";
+// v4: copias ligadas a quien tiene la sesión. Subir la versión borra todas las copias viejas.
+var VERSION = "v4";
 var CACHE_PAGINAS = "ga-cuenta-paginas-" + VERSION;
 var CACHE_RECURSOS = "ga-cuenta-recursos-" + VERSION;
 var CACHE_BASE = "ga-base-" + VERSION;
@@ -27,6 +33,9 @@ var ICONO = "/pwa/icono-blanco-192.png";
 var MAX_DIAS = 30;
 var MAX_RECURSOS = 400;
 var CABECERA_GUARDADO = "x-ga-guardado";
+var CABECERA_USUARIO = "x-ga-usuario";
+// Dentro de CACHE_PAGINAS: de quién son las copias (se borra junto con ellas).
+var LLAVE_DUENO = "/__ga-dueno-de-las-copias";
 // Rutas de /cuenta que no son pantallas (descargas): nunca se guardan.
 var EXCLUIDAS = ["/cuenta/carne/pdf"];
 
@@ -113,8 +122,8 @@ function guardarPaginaCompleta(pathname) {
         .clone()
         .text()
         .then(function (html) {
-          return guardarCopia(pathname, respuesta).then(function () {
-            return guardarRecursos(enlacesDeLaPagina(html));
+          return guardarCopia(pathname, respuesta).then(function (guardada) {
+            if (guardada) return guardarRecursos(enlacesDeLaPagina(html));
           });
         });
     })
@@ -172,14 +181,46 @@ function enlacesDeLaPagina(html) {
   return salida.slice(0, 120);
 }
 
-/** Guarda una copia de la respuesta con la fecha en que se guardó. */
+/** De quién son las copias guardadas ("" si no hay ninguna). */
+function duenoActual() {
+  return caches.open(CACHE_PAGINAS).then(function (cache) {
+    return cache.match(LLAVE_DUENO).then(function (r) {
+      return r ? r.text() : "";
+    });
+  });
+}
+
+/**
+ * Antes de guardar algo de `usuario`: si las copias son de otra persona (otra
+ * sesión en este teléfono), se borran todas, también la foto del carné.
+ */
+function asegurarDueno(usuario) {
+  return duenoActual().then(function (dueno) {
+    if (dueno === usuario) return;
+    return borrarCuenta()
+      .then(function () {
+        return caches.open(CACHE_PAGINAS);
+      })
+      .then(function (cache) {
+        return cache.put(LLAVE_DUENO, new Response(usuario, { headers: { "Content-Type": "text/plain" } }));
+      });
+  });
+}
+
+/** Guarda una copia de la respuesta con la fecha en que se guardó, solo si dice de quién es. */
 function guardarCopia(pathname, respuesta) {
-  return respuesta.blob().then(function (cuerpo) {
-    var cabeceras = new Headers(respuesta.headers);
-    cabeceras.set(CABECERA_GUARDADO, String(Date.now()));
-    var copia = new Response(cuerpo, { status: respuesta.status, statusText: respuesta.statusText, headers: cabeceras });
-    return caches.open(CACHE_PAGINAS).then(function (cache) {
-      return cache.put(llave(pathname), copia);
+  var usuario = respuesta.headers.get(CABECERA_USUARIO);
+  if (!usuario) return Promise.resolve(false);
+  return asegurarDueno(usuario).then(function () {
+    return respuesta.blob().then(function (cuerpo) {
+      var cabeceras = new Headers(respuesta.headers);
+      cabeceras.set(CABECERA_GUARDADO, String(Date.now()));
+      var copia = new Response(cuerpo, { status: respuesta.status, statusText: respuesta.statusText, headers: cabeceras });
+      return caches.open(CACHE_PAGINAS).then(function (cache) {
+        return cache.put(llave(pathname), copia).then(function () {
+          return true;
+        });
+      });
     });
   });
 }
@@ -210,10 +251,15 @@ function pedirPaginaCuenta(peticion, url) {
       return respuesta;
     })
     .catch(function () {
-      return caches.open(CACHE_PAGINAS).then(function (cache) {
+      // Sin internet: solo la copia de la persona dueña de las copias (la última
+      // que abrió la cuenta con internet en este teléfono), nunca la de otra.
+      return Promise.all([caches.open(CACHE_PAGINAS), duenoActual()]).then(function (r) {
+        var cache = r[0];
+        var dueno = r[1];
         var k = llave(url.pathname);
         return cache.match(k).then(function (guardada) {
-          if (guardada && vigente(guardada)) return guardada;
+          var deEsaPersona = guardada && dueno && guardada.headers.get(CABECERA_USUARIO) === dueno;
+          if (deEsaPersona && vigente(guardada)) return guardada;
           if (guardada) cache.delete(k);
           return sinConexion();
         });

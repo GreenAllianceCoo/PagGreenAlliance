@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-const CLAVE_CARNE = "ga-carne-guardado";
 const CARNE = "/cuenta/carne";
 /** El carné se vuelve a guardar en segundo plano si su copia tiene más de esto. */
 const REFRESCO_CARNE_MS = 6 * 60 * 60 * 1000;
@@ -24,23 +23,19 @@ function fechaGuardado(ms: number): string {
 function pedirGuardar(reg: ServiceWorkerRegistration, ruta: string) {
   if (!navigator.onLine) return;
   reg.active?.postMessage({ tipo: "guardar-pagina", ruta });
-  if (ruta === CARNE) marcarCarne();
 }
 
-function marcarCarne() {
-  try {
-    window.localStorage.setItem(CLAVE_CARNE, String(Date.now()));
-  } catch {
-    // Navegación privada sin almacenamiento: la cuenta igual funciona en línea.
-  }
-}
-
-function carneReciente(): boolean {
-  try {
-    return Date.now() - Number(window.localStorage.getItem(CLAVE_CARNE) || 0) < REFRESCO_CARNE_MS;
-  } catch {
-    return false;
-  }
+/**
+ * ¿Hay una copia reciente del carné? Se mira la copia misma (no una marca
+ * aparte): si en este teléfono entró otra persona, el service worker borró las
+ * copias de la anterior y el carné de quien entró se guarda de nuevo.
+ */
+function carneReciente(): Promise<boolean> {
+  if (typeof caches === "undefined") return Promise.resolve(false);
+  return caches
+    .match(CARNE)
+    .then((r) => Date.now() - Number(r?.headers.get("x-ga-guardado") || 0) < REFRESCO_CARNE_MS)
+    .catch(() => false);
 }
 
 /**
@@ -62,26 +57,29 @@ export function AppCuenta() {
 
   useEffect(() => {
     if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
-    let cancelado = false;
     // Si ya había service worker al cargar, él guardó esta pantalla al pedirla.
     const yaControlaba = !!navigator.serviceWorker.controller;
+    // Sin bandera de «cancelado»: Next/React pueden desmontar y volver a montar
+    // este efecto al hidratar, y pedir guardar dos veces no hace daño (el
+    // service worker solo guarda lo de quien tiene la sesión).
     navigator.serviceWorker
       .register("/sw.js", { scope: "/" })
       .then(() => navigator.serviceWorker.ready)
       .then((reg) => {
-        if (cancelado) return;
         setRegistro(reg);
         const actual = window.location.pathname;
         if (!yaControlaba) pedirGuardar(reg, actual);
-        else if (actual === CARNE) marcarCarne();
-        if (actual !== CARNE && !carneReciente()) pedirGuardar(reg, CARNE);
+        if (actual === CARNE) return;
+        // Después de la pantalla actual, para que el cambio de persona (si lo hubo) ya se haya hecho.
+        window.setTimeout(() => {
+          carneReciente().then((reciente) => {
+            if (!reciente) pedirGuardar(reg, CARNE);
+          });
+        }, 1500);
       })
       .catch(() => {
         // Sin service worker la cuenta funciona igual, solo que no sin internet.
       });
-    return () => {
-      cancelado = true;
-    };
   }, []);
 
   // Pantallas abiertas con un enlace interno (Next no las pide como página completa).
