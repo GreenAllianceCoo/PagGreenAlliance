@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { marcarAlertaAtendida, type EstadoMarcarAlerta } from "@/app/admin/alertas/actions";
 import type { FilaAlertaAdmin } from "@/lib/admin/alertas";
@@ -25,7 +26,7 @@ export function FilaAlerta({ alerta }: { alerta: FilaAlertaAdmin }) {
           <span
             className={
               "rounded-full px-2.5 py-0.5 text-12 font-semibold " +
-              (alerta.tipo === "retiro_anticipado"
+              (alerta.tipo === "retiro_anticipado" || alerta.tipo === "cambio_cuenta"
                 ? "bg-admin-rojo-fondo text-admin-rojo-2"
                 : "bg-admin-ambar-fondo text-admin-ambar")
             }
@@ -33,9 +34,17 @@ export function FilaAlerta({ alerta }: { alerta: FilaAlertaAdmin }) {
             {alerta.tipoTexto}
           </span>
         </span>
+        {alerta.tipo === "cambio_cuenta" ? (
+          <span className="text-13 text-admin-texto-2">
+            {alerta.cuentaActual ? `Cuenta actual: ${alerta.cuentaActual}. ` : ""}
+            <Link href={`/admin/asociados/${alerta.asociado.id}`} className="font-semibold text-admin-texto underline">
+              Ver ficha
+            </Link>
+          </span>
+        ) : null}
         <span className="text-13 text-admin-texto-3">
           {pendiente
-            ? `Avisó el ${alerta.creada}`
+            ? `${alerta.tipo === "cambio_cuenta" ? "Cambió el" : "Avisó el"} ${alerta.creada}`
             : `Atendida por ${alerta.atendidaPor ?? "un administrador"} · ${alerta.atendida}`}
         </span>
         {estado.error ? (
