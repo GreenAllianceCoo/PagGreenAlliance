@@ -1,0 +1,24 @@
+{
+  "titulos": [
+    ["Tu mundo de", "beneficios."],
+    ["Tu carné", "digital."],
+    ["Descubre los", "convenios."],
+    ["Todo en tu celular."]
+  ],
+  "persona_ficticia": "Daniela Ríos",
+  "convenios": ["dr-ribero", "amb-movil", "dream-go-visas", "locos-por-los-viajes", "racing-tours"],
+  "fichas": {
+    "dr-ribero": ["Dr. Ribero Dental", "Odontología estética"],
+    "amb-movil": ["AMB Móvil", "Tecnología"],
+    "dream-go-visas": ["Dream & Go Visas", "Trámite de visas"],
+    "locos-por-los-viajes": ["Locos por los Viajes", "Viajes y turismo"],
+    "racing-tours": ["Racing Tours", "Tours en Villa de Leyva"]
+  },
+  "llamada": "Afíliate hoy",
+  "sitio": "www.greenallianceco.com",
+  "verde": "1E6652",
+  "oscuro": "14493A",
+  "menta": "8FD6B5",
+  "navy": "1A3C57",
+  "semilla": 28
+}

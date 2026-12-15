@@ -1,0 +1,5 @@
+interface:
+  display_name: "Green Alliance Motion Studio"
+  short_description: "Crea reels, demos y animaciones de Green Alliance"
+  default_prompt: "Usa $motion-design-studio para producir un reel vertical de Green Alliance con sonido original y proyecto editable."
+  brand_color: "#1E6652"

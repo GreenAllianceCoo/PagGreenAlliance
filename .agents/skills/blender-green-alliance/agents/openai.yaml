@@ -1,0 +1,5 @@
+interface:
+  display_name: "Green Alliance Blender 3D"
+  short_description: "Tomas 3D verticales en Blender para reels de Green Alliance"
+  default_prompt: "Usa $blender-green-alliance para construir y renderizar una toma 3D vertical de Green Alliance, con colores de marca exactos y sonido en el montaje."
+  brand_color: "#1E6652"
