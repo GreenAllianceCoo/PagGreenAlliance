@@ -13,7 +13,7 @@ import { listarRecuperaciones } from "@/lib/admin/recuperaciones";
 export const metadata: Metadata = { title: "Alertas · Admin · Green Alliance" };
 
 /**
- * Bandeja de alertas (pieza 3m): retiro anticipado y renovación, recuperación de
+ * Bandeja de alertas (pieza 3m): retiro anticipado, renovación y cambio de cuenta bancaria, recuperación de
  * acceso y, en «Pendientes», las alertas automáticas (20261212000000).
  */
 export default async function AlertasPage({ searchParams }: { searchParams: Promise<{ estado?: string }> }) {
@@ -79,7 +79,7 @@ export default async function AlertasPage({ searchParams }: { searchParams: Prom
       ) : filas.length === 0 ? null : (
         <section aria-labelledby="pedidos-titulo" className="flex max-w-[820px] flex-col gap-2.5">
           <h2 id="pedidos-titulo" className="m-0 text-12 font-semibold text-admin-texto-3">
-            Retiro anticipado y renovación
+            Avisos de los asociados
           </h2>
           <div className="overflow-hidden rounded-20 bg-admin-superficie">
             {filas.map((a) => (

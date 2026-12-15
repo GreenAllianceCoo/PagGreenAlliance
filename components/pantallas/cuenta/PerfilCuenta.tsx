@@ -10,6 +10,8 @@ import { Input } from "@/components/ui/Input";
 import { LineaProceso } from "@/components/ui/LineaProceso";
 import { Modal } from "@/components/ui/Modal";
 import { WHATSAPP_URL } from "@/lib/config";
+import type { ResumenCuentaNomina } from "@/lib/cuentaNomina";
+import { CuentaBancaria, type AccionCambioCuenta } from "./CuentaBancaria";
 import type { EstadoAlertaAsociado } from "@/app/cuenta/actions-proceso";
 import type { ConteoCredito } from "@/lib/cuenta";
 import {
@@ -43,6 +45,10 @@ export type PerfilCuentaProps = {
   guardandoTelefono?: boolean;
   accionTelefono?: (formData: FormData) => void;
   mensajeTelefono?: string;
+  /** Cuenta bancaria (nómina) sin el número completo; null = sin cuenta registrada. */
+  cuentaNomina?: ResumenCuentaNomina | null;
+  /** `cambiarCuentaBancaria` (app/cuenta/actions-cuenta-bancaria.ts). */
+  accionCuenta?: AccionCambioCuenta;
   /** `pedirRetiroAnticipado` (app/cuenta/actions-proceso.ts). */
   accionRetiro?: AccionAlerta;
   /** `pedirRenovacion` (app/cuenta/actions-proceso.ts). */
@@ -234,6 +240,8 @@ export function PerfilCuenta({
   guardandoTelefono = false,
   accionTelefono,
   mensajeTelefono,
+  cuentaNomina = null,
+  accionCuenta,
   accionRetiro,
   accionRenovacion,
 }: PerfilCuentaProps) {
@@ -468,7 +476,7 @@ export function PerfilCuenta({
         </div>
       </div>
 
-      {/* «Mis datos» fusionado: el celular es lo único que el asociado puede cambiar. */}
+      {/* «Mis datos» fusionado: el asociado cambia su celular y su cuenta bancaria. */}
       <section
         aria-labelledby="mis-datos-titulo"
         id="mis-datos"
@@ -504,6 +512,7 @@ export function PerfilCuenta({
             {mensajeTelefono}
           </p>
         </form>
+        <CuentaBancaria cuenta={cuentaNomina} accion={accionCuenta} />
         <p className="m-0 text-14 leading-150 text-ga-texto-3">
           ¿Necesitas cambiar tu correo de ingreso? Solicítalo en «
           <Link href="/ingresar/recuperar" className="font-semibold text-ga-navy underline">

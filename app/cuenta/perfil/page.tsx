@@ -62,6 +62,7 @@ export default async function PerfilPage() {
       conteoCredito={solicitud?.conteo ?? null}
       plazoCreditoMeses={Number.parseInt(solicitud?.plazo ?? "3", 10) || 3}
       telefono={perfil?.telefono ?? ""}
+      cuentaNomina={perfil?.cuentaNomina ?? null}
     />
   );
 }

@@ -3,12 +3,13 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { normalizarCelularColombiano } from "@/lib/admin/whatsapp";
 import { formatearFecha } from "@/lib/cuenta";
 import { ETIQUETA_ALERTA, type TipoAlertaAsociado } from "@/lib/alertasAsociado";
+import { resumenCuentaNomina, textoCuentaNomina } from "@/lib/cuentaNomina";
 import { contarRecuperacionesPendientes } from "@/lib/admin/recuperaciones";
 import { contarAlertasAutomaticas } from "@/lib/admin/alertasAutomaticas";
 import { registrar } from "@/lib/servidor/registro";
 
 /**
- * Bandeja de «Alertas» de /admin (retiro anticipado y renovación;
+ * Bandeja de «Alertas» de /admin (retiro anticipado, renovación y cambio de cuenta bancaria;
  * spec-requerimientos-ricardo §6, pieza 3m). Con la sesión del admin (RLS:
  * alertas_select deja ver todas al admin).
  */
@@ -30,6 +31,8 @@ export type FilaAlertaAdmin = {
   creadaEl: string;
   atendida: string | undefined;
   atendidaPor: string | null;
+  /** Solo en «cambio_cuenta»: la cuenta actual sin el número completo («Davivienda · Ahorros · terminada en 5678»). */
+  cuentaActual: string | null;
   asociado: { id: string; nombre: string; cedula: string; whatsappUrl: string | null };
 };
 
@@ -54,7 +57,7 @@ export async function listarAlertas(
     ),
   ] as string[];
   const { data: perfiles } = ids.length
-    ? await supabase.from("perfiles").select("id, nombre_completo, cedula, telefono").in("id", ids)
+    ? await supabase.from("perfiles").select("id, nombre_completo, cedula, telefono, nomina_entidad, nomina_tipo, nomina_numero").in("id", ids)
     : { data: [] };
   const porId = new Map((perfiles ?? []).map((p) => [p.id as string, p]));
 
@@ -75,6 +78,13 @@ export async function listarAlertas(
         atendidaPor: a.atendida_por
           ? ((porId.get(a.atendida_por as string)?.nombre_completo as string | undefined) ?? null)
           : null,
+        cuentaActual:
+          tipo === "cambio_cuenta" && perfil
+            ? (() => {
+                const r = resumenCuentaNomina(perfil as Record<string, string | null>);
+                return r ? textoCuentaNomina(r) : null;
+              })()
+            : null,
         asociado: {
           id: a.asociado_id as string,
           nombre,
