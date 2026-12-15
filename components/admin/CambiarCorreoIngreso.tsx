@@ -4,6 +4,7 @@ import { useActionState, useEffect, useId, useState } from "react";
 import { cambiarCorreoIngreso, type EstadoCambiarCorreoIngreso } from "@/app/admin/asociados/actions";
 import type { FilaRecuperacion } from "@/lib/admin/recuperaciones";
 import { Field } from "@/components/ui/Field";
+import { Input } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
 import { Textarea } from "@/components/ui/Textarea";
 import { BotonEnviar } from "./BotonEnviar";
@@ -14,7 +15,7 @@ const INICIAL: EstadoCambiarCorreoIngreso = {};
 type Props = {
   asociadoId: string;
   nombre: string;
-  /** Solicitudes pendientes (H-03: elegir una, no escribir el correo). */
+  /** Solicitudes pendientes. Sin ninguna elegida, el admin escribe el correo nuevo (15-dic). */
   solicitudes: FilaRecuperacion[];
   /** RS-01: el admin no cambia su propio correo ni el de sus clientes desde aquí. */
   bloqueado?: boolean;
@@ -25,12 +26,15 @@ type Props = {
 
 /**
  * «Cambiar correo de ingreso» (recuperación de acceso, H-03): modal con selector
- * de solicitud elegida (no campo de correo libre), motivo obligatorio (5 a 300).
+ * de solicitud elegida o, sin solicitud (pedido de Sebas, 15-dic), un campo para
+ * escribir el correo nuevo; motivo obligatorio (5 a 300).
  * Foco al primer campo con error. Solo admin: la Server Action lo vuelve a exigir.
  */
 export function CambiarCorreoIngreso({ asociadoId, nombre, solicitudes, bloqueado = false, solicitudPrincipal, onResuelto }: Props) {
   const [abierto, setAbierto] = useState(false);
   const [solicitudElegida, setSolicitudElegida] = useState(solicitudPrincipal?.id ?? "");
+  // Controlado: el formulario se reinicia tras cada envío y así no se pierde lo escrito.
+  const [correoNuevo, setCorreoNuevo] = useState("");
   const [estado, accion] = useActionState(cambiarCorreoIngreso, INICIAL);
   const uid = useId();
   const tituloId = `cambiar-correo-${uid}`;
@@ -44,6 +48,7 @@ export function CambiarCorreoIngreso({ asociadoId, nombre, solicitudes, bloquead
 
   useEffect(() => {
     if (estado.errores?.solicitudId) document.getElementById(`${tituloId}-solicitud`)?.focus();
+    else if (estado.errores?.correoNuevo) document.getElementById(`${tituloId}-correo`)?.focus();
     else if (estado.errores?.confirmaCelular) document.getElementById(`${tituloId}-confirma`)?.focus();
     else if (estado.errores?.motivo || estado.error) document.getElementById(`${tituloId}-motivo`)?.focus();
   }, [estado, tituloId]);
@@ -72,21 +77,47 @@ export function CambiarCorreoIngreso({ asociadoId, nombre, solicitudes, bloquead
             Cambiar el correo de ingreso de {nombre}
           </h2>
           <p className="m-0 text-15 leading-150 text-ga-texto-2">
-            Elige una solicitud de recuperación. Hazlo solo después de verificar la identidad por otro medio. Avisaremos al
-            correo anterior y al nuevo, y el motivo queda en el historial.
+            Hazlo solo después de verificar la identidad por otro medio (por ejemplo, una llamada al celular del perfil).
+            El código para entrar le llegará al correo nuevo, cerramos sus sesiones abiertas, avisamos al correo anterior y
+            al nuevo, y el motivo queda en el historial.
           </p>
-          <CampoAdmin id={`${tituloId}-solicitud`} label="Solicitud de recuperación" error={estado.errores?.solicitudId}>
-            {(c) => (
-              <SelectAdmin {...c} value={solicitudElegida} onChange={(e) => setSolicitudElegida(e.target.value)}>
-                <option value="">Elige una solicitud</option>
-                {solicitudes.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.correoNuevo} ({s.creada}, celular {s.celularCoincide ? "coincide" : "NO coincide"})
-                  </option>
-                ))}
-              </SelectAdmin>
-            )}
-          </CampoAdmin>
+          {solicitudes.length > 0 ? (
+            <CampoAdmin id={`${tituloId}-solicitud`} label="Correo nuevo" error={estado.errores?.solicitudId}>
+              {(c) => (
+                <SelectAdmin {...c} value={solicitudElegida} onChange={(e) => setSolicitudElegida(e.target.value)}>
+                  {solicitudes.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      Solicitud: {s.correoNuevo} ({s.creada}, celular {s.celularCoincide ? "coincide" : "NO coincide"})
+                    </option>
+                  ))}
+                  <option value="">Escribir otro correo</option>
+                </SelectAdmin>
+              )}
+            </CampoAdmin>
+          ) : null}
+          {solicitudElegida === "" ? (
+            <Field
+              id={`${tituloId}-correo`}
+              label={solicitudes.length > 0 ? "Escribe el correo nuevo" : "Correo nuevo"}
+              error={estado.errores?.correoNuevo}
+            >
+              {(control) => (
+                <Input
+                  {...control}
+                  name="correoNuevo"
+                  value={correoNuevo}
+                  onChange={(e) => setCorreoNuevo(e.target.value)}
+                  type="email"
+                  inputMode="email"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  maxLength={254}
+                  placeholder="nombre@correo.com"
+                />
+              )}
+            </Field>
+          ) : null}
           {solicitudActual ? (
             <div className="flex flex-col gap-1.5 rounded-12 bg-admin-ambar-fondo p-3 text-14 text-admin-ambar">
               <p className="m-0 font-semibold">Correo nuevo: {solicitudActual.correoNuevo}</p>

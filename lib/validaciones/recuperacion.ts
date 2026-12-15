@@ -49,6 +49,19 @@ export const esquemaCambiarCorreoAdmin = z.object({
   motivo: esquemaMotivo("Escribe el motivo."),
 });
 
+/**
+ * «Cambiar correo de ingreso» SIN solicitud (pedido de Sebas, 15-dic): el admin
+ * escribe el correo nuevo. Mismo motivo obligatorio; la base repite las reglas.
+ */
+export const CAMPOS_CAMBIAR_CORREO_DIRECTO_ADMIN = ["asociadoId", "correoNuevo", "motivo"] as const;
+export type CampoCambiarCorreoDirectoAdmin = (typeof CAMPOS_CAMBIAR_CORREO_DIRECTO_ADMIN)[number];
+
+export const esquemaCambiarCorreoDirectoAdmin = z.object({
+  asociadoId: z.uuid({ error: "Falta el asociado." }),
+  correoNuevo: esquemaCorreo,
+  motivo: esquemaMotivo("Escribe el motivo."),
+});
+
 export const esquemaRechazarRecuperacion = z.object({
   solicitudId: z.uuid({ error: "Falta la solicitud." }),
   motivo: esquemaMotivo("Escribe el motivo."),

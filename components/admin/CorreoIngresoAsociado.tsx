@@ -40,7 +40,7 @@ export function CorreoIngresoAsociado({
       ) : null}
       {pendientes.length === 0 && !bloqueado ? (
         <p role="status" className="m-0 text-14 font-semibold text-admin-texto-2">
-          Solo se cambia el correo de ingreso cuando la persona pidió recuperar el acceso desde la pantalla de ingreso.
+          Es el correo al que le llega el código para entrar. Cámbialo solo después de verificar su identidad.
         </p>
       ) : null}
       {bloqueado ? (
@@ -52,7 +52,7 @@ export function CorreoIngresoAsociado({
         asociadoId={asociadoId}
         nombre={nombre}
         solicitudes={pendientes}
-        bloqueado={bloqueado || pendientes.length === 0}
+        bloqueado={bloqueado}
         solicitudPrincipal={pendientes[0] ?? null}
       />
       {historial.length > 0 ? (

@@ -25,7 +25,9 @@ import {
 import { esInstitucion } from "@/lib/validaciones/instituciones";
 import {
   esquemaCambiarCorreoAdmin,
+  esquemaCambiarCorreoDirectoAdmin,
   type CampoCambiarCorreoAdmin,
+  type CampoCambiarCorreoDirectoAdmin,
 } from "@/lib/validaciones/recuperacion";
 
 export type EstadoActualizarProceso = {
@@ -241,7 +243,7 @@ export async function habilitarCredito(
 // ---------------------------------------------------------------------------
 
 export type EstadoCambiarCorreoIngreso = {
-  errores?: Partial<Record<CampoCambiarCorreoAdmin | "confirmaCelular", string>>;
+  errores?: Partial<Record<CampoCambiarCorreoAdmin | CampoCambiarCorreoDirectoAdmin | "confirmaCelular", string>>;
   error?: string;
   mensaje?: string;
 };
@@ -258,6 +260,8 @@ const MENSAJES_CAMBIO_CORREO = [
   "La solicitud debe tener al menos 10 minutos de creada", // H-03
   "El correo de ingreso actual no coincide con el de la solicitud elegida", // H-03
   "La solicitud ya fue resuelta", // H-03
+  "El correo nuevo no es válido", // directo (15-dic)
+  "El correo de ingreso actual no coincide con el correo nuevo", // directo (15-dic)
 ];
 
 /**
@@ -269,6 +273,11 @@ const MENSAJES_CAMBIO_CORREO = [
  * correo de LA SOLICITUD (no del admin, service role) → cierra TODAS las sesiones
  * (SEC-REC-04) → deja el historial con admin_registrar_cambio_correo → avisa al anterior
  * y al nuevo (después). Campos: asociadoId, solicitudId, motivo y confirmaCelular.
+ *
+ * Cambio DIRECTO (pedido de Sebas, 15-dic): si no llega solicitudId, el admin escribió
+ * el correo nuevo (campo correoNuevo). Mismas reglas salvo la solicitud y su espera de
+ * 10 minutos: admin_validar_cambio_correo_directo antes de Auth y
+ * admin_registrar_cambio_correo_directo después (marca atendida/reemplazada las pendientes).
  */
 export async function cambiarCorreoIngreso(
   _previo: EstadoCambiarCorreoIngreso,
@@ -276,15 +285,33 @@ export async function cambiarCorreoIngreso(
 ): Promise<EstadoCambiarCorreoIngreso> {
   const { supabase, userId } = await exigirAdmin();
 
-  const resultado = esquemaCambiarCorreoAdmin.safeParse({
-    asociadoId: textoDe(formData, "asociadoId"),
-    solicitudId: textoDe(formData, "solicitudId"),
-    motivo: textoDe(formData, "motivo"),
-  });
-  if (!resultado.success) {
-    return { errores: erroresPorCampo<CampoCambiarCorreoAdmin>(resultado.error) };
+  // Sin solicitud elegida: el admin escribió el correo nuevo (pedido de Sebas, 15-dic).
+  const directo = textoDe(formData, "solicitudId") === "";
+  let asociadoId: string;
+  let motivo: string;
+  let solicitudId: string | null = null;
+  let correoEscrito = "";
+  if (directo) {
+    const r = esquemaCambiarCorreoDirectoAdmin.safeParse({
+      asociadoId: textoDe(formData, "asociadoId"),
+      correoNuevo: textoDe(formData, "correoNuevo"),
+      motivo: textoDe(formData, "motivo"),
+    });
+    if (!r.success) {
+      return { errores: erroresPorCampo<CampoCambiarCorreoDirectoAdmin>(r.error) };
+    }
+    ({ asociadoId, motivo, correoNuevo: correoEscrito } = r.data);
+  } else {
+    const r = esquemaCambiarCorreoAdmin.safeParse({
+      asociadoId: textoDe(formData, "asociadoId"),
+      solicitudId: textoDe(formData, "solicitudId"),
+      motivo: textoDe(formData, "motivo"),
+    });
+    if (!r.success) {
+      return { errores: erroresPorCampo<CampoCambiarCorreoAdmin>(r.error) };
+    }
+    ({ asociadoId, motivo, solicitudId } = r.data);
   }
-  const { asociadoId, solicitudId, motivo } = resultado.data;
   const confirmaCelular = textoDe(formData, "confirmaCelular") === "on";
 
   if (asociadoId === userId) {
@@ -294,34 +321,51 @@ export async function cambiarCorreoIngreso(
     return { error: "Hiciste muchos cambios seguidos. Intenta de nuevo en una hora." };
   }
 
-  // 1) Validar ANTES de tocar Auth (con la sesión del admin: el actor es quien llama).
-  // admin_validar_cambio_correo devuelve (o_solicitud_id, o_correo_nuevo, o_celular_coincide)
-  const { data: resultadoValidar, error: errorValidar } = await supabase.rpc("admin_validar_cambio_correo", {
-    p_asociado_id: asociadoId,
-    p_solicitud_id: solicitudId,
-    p_motivo: motivo,
-  });
-  if (errorValidar || !resultadoValidar || resultadoValidar.length === 0) {
-    const conocido = MENSAJES_CAMBIO_CORREO.find((m) => errorValidar?.message?.includes(m));
-    if (!conocido) {
-      registrar("error", { evento: "admin_cambio_correo_validar_fallo", codigo: errorValidar?.code });
-    }
-    return { error: conocido ? `${conocido}.` : "No pudimos guardar el cambio. Intenta de nuevo." };
-  }
-
-  const { o_correo_nuevo: correoNuevo, o_celular_coincide: celularCoincide } = resultadoValidar[0] as {
-    o_solicitud_id: string;
-    o_correo_nuevo: string;
-    o_celular_coincide: boolean;
+  const traducirError = (error: { code?: string; message?: string } | null, evento: string): string => {
+    const conocido = MENSAJES_CAMBIO_CORREO.find((m) => error?.message?.includes(m));
+    if (!conocido) registrar("error", { evento, codigo: error?.code });
+    return conocido ? `${conocido}.` : "No pudimos guardar el cambio. Intenta de nuevo.";
   };
 
-  // 2) SEC-REC-01: si el celular no coincide, confirmación aparte.
-  if (!celularCoincide && !confirmaCelular) {
-    return {
-      errores: {
-        confirmaCelular: "Confirma que verificaste la identidad por el celular del perfil, no por el escrito en la solicitud.",
-      },
+  // 1) Validar ANTES de tocar Auth (con la sesión del admin: el actor es quien llama).
+  let correoNuevo: string;
+  if (directo) {
+    // admin_validar_cambio_correo_directo devuelve el correo normalizado.
+    const { data, error } = await supabase.rpc("admin_validar_cambio_correo_directo", {
+      p_asociado_id: asociadoId,
+      p_correo_nuevo: correoEscrito,
+      p_motivo: motivo,
+    });
+    if (error || typeof data !== "string" || data === "") {
+      return { error: traducirError(error, "admin_cambio_correo_directo_validar_fallo") };
+    }
+    correoNuevo = data;
+  } else {
+    // admin_validar_cambio_correo devuelve (o_solicitud_id, o_correo_nuevo, o_celular_coincide)
+    const { data: resultadoValidar, error: errorValidar } = await supabase.rpc("admin_validar_cambio_correo", {
+      p_asociado_id: asociadoId,
+      p_solicitud_id: solicitudId,
+      p_motivo: motivo,
+    });
+    if (errorValidar || !resultadoValidar || resultadoValidar.length === 0) {
+      return { error: traducirError(errorValidar, "admin_cambio_correo_validar_fallo") };
+    }
+
+    const { o_correo_nuevo, o_celular_coincide: celularCoincide } = resultadoValidar[0] as {
+      o_solicitud_id: string;
+      o_correo_nuevo: string;
+      o_celular_coincide: boolean;
     };
+    correoNuevo = o_correo_nuevo;
+
+    // 2) SEC-REC-01: si el celular no coincide, confirmación aparte.
+    if (!celularCoincide && !confirmaCelular) {
+      return {
+        errores: {
+          confirmaCelular: "Confirma que verificaste la identidad por el celular del perfil, no por el escrito en la solicitud.",
+        },
+      };
+    }
   }
 
   const { data: perfil } = await supabase
@@ -331,7 +375,8 @@ export async function cambiarCorreoIngreso(
     .maybeSingle();
   const nombre = (perfil?.nombre_completo as string | undefined) ?? "asociado";
 
-  // 3) Cambio en Auth (service role, solo servidor). El correo viene de LA SOLICITUD.
+  // 3) Cambio en Auth (service role, solo servidor). El correo viene de LA SOLICITUD
+  //    o, en el cambio directo, del que escribió el admin (ya validado por la base).
   const admin = crearClienteAdmin();
   const { data: actual, error: errorLectura } = await admin.auth.admin.getUserById(asociadoId);
   if (errorLectura || !actual?.user) {
@@ -361,11 +406,17 @@ export async function cambiarCorreoIngreso(
   }
 
   // 5) Historial + solicitud atendida (con la sesión del admin).
-  const { error: errorHistorial } = await supabase.rpc("admin_registrar_cambio_correo", {
-    p_asociado_id: asociadoId,
-    p_solicitud_id: solicitudId,
-    p_motivo: motivo,
-  });
+  const { error: errorHistorial } = directo
+    ? await supabase.rpc("admin_registrar_cambio_correo_directo", {
+        p_asociado_id: asociadoId,
+        p_correo_nuevo: correoNuevo,
+        p_motivo: motivo,
+      })
+    : await supabase.rpc("admin_registrar_cambio_correo", {
+        p_asociado_id: asociadoId,
+        p_solicitud_id: solicitudId,
+        p_motivo: motivo,
+      });
   if (errorHistorial) {
     // El correo YA cambió: no se deshace; se deja el aviso en el registro del servidor.
     registrar("error", {
