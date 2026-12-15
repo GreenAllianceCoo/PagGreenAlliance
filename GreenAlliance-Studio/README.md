@@ -25,6 +25,12 @@ Edita los textos, la llamada, el dominio, los colores y el elenco en `proyectos/
 | 6–8 | Mi cuenta en el celular | device, phone_pose |
 | 8–10 | Logo y afiliación | closing |
 
+## Otros reels
+
+- `plantillas/sobres.py`: «Dos sobres, dos procesos» (idea 05), 13 s a 30 fps. Explica que la afiliación y el crédito son trámites distintos. Desde `plantillas/`: `python sobres.py --out ../exportaciones/sobres.mp4`. Para una vista previa: `--still 6.8 --out ../exportaciones/sobres.png`.
+
+
+
 El guion y las proyecciones se editan en `plantillas/reel.py`. La melodía, los acordes y los efectos se sintetizan en `plantillas/sonido.py`. Para video sin audio agrega `--mute` y comprueba con `--audio no`. Revisa la legibilidad en móvil, el encaje del escudo y del carné, el desplazamiento de la lista y el final de la música.
 
 ## Preparar otro equipo
