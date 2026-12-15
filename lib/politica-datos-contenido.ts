@@ -623,7 +623,7 @@ export const SECCIONES_POLITICA: SeccionPolitica[] = [
     "items": [
      "Correo electrónico: greenalliancecooperativa@gmail.com",
      "Dirección física: Cr 78 No. 16 D 71, Bogotá D.C.",
-     "Teléfono: 318 389 4034",
+     "Teléfono: 311 724 1942",
      "Página web: www.greenallianceco.com",
      "Horario de atención: [[PD]]"
     ]
@@ -893,7 +893,7 @@ export const SECCIONES_POLITICA: SeccionPolitica[] = [
      "Responsable: [[PD]]",
      "Cargo: [[PD]]",
      "Correo electrónico: greenalliancecooperativa@gmail.com",
-     "Teléfono: 318 389 4034",
+     "Teléfono: 311 724 1942",
      "Dirección: Cr 78 No. 16 D 71, Bogotá D.C."
     ]
    }
