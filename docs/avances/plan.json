@@ -1,6 +1,6 @@
 {
   "parametros": {
-    "actualizado": "2026-12-12",
+    "actualizado": "2026-12-15",
     "bloques_por_semana": 10,
     "nota_bloque": "1 bloque = 1 punto de peso ≈ media jornada de trabajo. Se puede cambiar en la hoja Resumen."
   },
@@ -2206,6 +2206,80 @@
       "origen": "Agregado",
       "agente": "Sebas",
       "nota": "12-dic: sin las migraciones fallan metas, seguimiento y embudo."
+    },
+    {
+      "id": "4.41",
+      "fase": 4,
+      "actividad": "App del asociado en iPhone: copias sin internet ligadas a la sesión (sw.js v4, cabecera x-ga-usuario desde proxy.ts) para que no abra la cuenta de otra persona",
+      "peso": 2,
+      "depende": [],
+      "estado": "Hecho",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "PR 68 fusionado 13-dic."
+    },
+    {
+      "id": "6.61",
+      "fase": 6,
+      "actividad": "Fusionar el PR de la app del asociado en iPhone (sin SQL)",
+      "peso": 1,
+      "depende": [
+        "4.41"
+      ],
+      "estado": "Hecho",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "PR 68 fusionado 13-dic."
+    },
+    {
+      "id": "4.42",
+      "fase": 4,
+      "actividad": "Cambio de cuenta bancaria del asociado desde /cuenta/perfil (RPC cambiar_mi_cuenta_nomina, historial, alerta en /admin/alertas y correo a admins)",
+      "peso": 3,
+      "depende": [],
+      "estado": "Hecho",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "PR 69 fusionado 15-dic."
+    },
+    {
+      "id": "6.62",
+      "fase": 6,
+      "actividad": "Correr la migración 20261215000000_cambiar_cuenta_bancaria.sql en el SQL Editor y fusionar el PR",
+      "peso": 1,
+      "depende": [
+        "4.42"
+      ],
+      "estado": "Hecho",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "15-dic: SQL aplicado y PR 69 fusionado (dicho por Sebas)."
+    },
+    {
+      "id": "4.43",
+      "fase": 4,
+      "actividad": "Visitas a la página (Vercel Web Analytics) en el Resumen del admin: visitantes, páginas vistas, por día, páginas top, origen, dispositivo y país; 7 o 30 días; caché 15 min y Suspense",
+      "peso": 3,
+      "depende": [
+        "4.42"
+      ],
+      "estado": "En curso",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "15-dic: código listo en PR abierto."
+    },
+    {
+      "id": "6.63",
+      "fase": 6,
+      "actividad": "Prender Analytics en Vercel, crear el token VERCEL_ANALYTICS_TOKEN y fusionar el PR (sin SQL)",
+      "peso": 1,
+      "depende": [
+        "4.43"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "15-dic: sin el token el cuadro de visitas no carga."
     }
   ],
   "pendientes": [
@@ -4177,6 +4251,72 @@
       "estado": "Pendiente",
       "gantt": "6.60",
       "nota": "12-dic"
+    },
+    {
+      "id": "P-180",
+      "categoria": "Funcionalidad",
+      "area": "App del asociado",
+      "tarea": "Copias sin internet ligadas a la sesión en iPhone; PR abierto",
+      "responsable": "sesión principal",
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "gantt": "4.41",
+      "nota": "13-dic · fusionado (PR 68/69)"
+    },
+    {
+      "id": "P-181",
+      "categoria": "Configuración",
+      "area": "Despliegue",
+      "tarea": "Fusionar el PR de la app del asociado en iPhone",
+      "responsable": "Sebas",
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "gantt": "6.61",
+      "nota": "13-dic · fusionado (PR 68/69)"
+    },
+    {
+      "id": "P-182",
+      "categoria": "Funcionalidad",
+      "area": "Cuenta del asociado",
+      "tarea": "Cambiar cuenta bancaria desde /cuenta/perfil con alerta y correo; PR abierto",
+      "responsable": "sesión principal",
+      "prioridad": "Media",
+      "estado": "Hecho",
+      "gantt": "4.42",
+      "nota": "15-dic · fusionado (PR 68/69)"
+    },
+    {
+      "id": "P-183",
+      "categoria": "Configuración",
+      "area": "Base de datos",
+      "tarea": "Correr migración 20261215000000_cambiar_cuenta_bancaria y fusionar el PR",
+      "responsable": "Sebas",
+      "prioridad": "Alta",
+      "estado": "Hecho",
+      "gantt": "6.62",
+      "nota": "15-dic · fusionado (PR 68/69)"
+    },
+    {
+      "id": "P-184",
+      "categoria": "Funcionalidad",
+      "area": "Panel admin",
+      "tarea": "Visitas de Vercel Web Analytics en el Resumen del admin; PR abierto",
+      "responsable": "sesión principal",
+      "prioridad": "Media",
+      "estado": "En curso",
+      "gantt": "4.43",
+      "nota": "15-dic"
+    },
+    {
+      "id": "P-185",
+      "categoria": "Configuración",
+      "area": "Vercel",
+      "tarea": "Prender Analytics, crear token VERCEL_ANALYTICS_TOKEN y fusionar el PR",
+      "responsable": "Sebas",
+      "prioridad": "Alta",
+      "estado": "Pendiente",
+      "gantt": "6.63",
+      "nota": "15-dic"
     }
   ],
   "bitacora": [
@@ -5257,6 +5397,27 @@
       "tareas": "4.40, 6.60 (P-178, P-179)",
       "cambio": "Mejoras de la página y tablero interactivo en PR 66",
       "detalle": "Metas del mes, embudo de afiliación y ranking de asesores; analítica de Vercel; seguimiento /afiliacion/estado; fechas en proceso ejecutivo; tendencia de 6 meses del asesor; avisos Guardado y esqueletos; videos livianos y caché 7 días; enlace Saltar al contenido. Sebas debe fusionar el PR 66, correr las migraciones 20261211400000 y 20261212100000 y prender Analytics en Vercel."
+    },
+    {
+      "fecha": "2026-12-15",
+      "agente": "sesión principal",
+      "tareas": "4.41, 6.61 (P-180, P-181)",
+      "cambio": "iPhone abría la cuenta de otra persona (PR abierto)",
+      "detalle": "Las copias sin internet (public/sw.js v4) quedan ligadas a quien tiene la sesión mediante la cabecera x-ga-usuario (huella del id, desde proxy.ts); si entra otra persona se borra lo de la anterior y el carné se vuelve a guardar. Sebas debe fusionar el PR; no hay SQL. (Reporte del 2026-12-13.)"
+    },
+    {
+      "fecha": "2026-12-15",
+      "agente": "sesión principal",
+      "tareas": "4.42, 6.62 (P-182, P-183)",
+      "cambio": "Cambio de cuenta bancaria del asociado (PR abierto)",
+      "detalle": "«Mis datos» muestra la cuenta (últimos 4 dígitos) y «Cambiar cuenta» abre el formulario en cascada de la afiliación. La RPC cambiar_mi_cuenta_nomina solo cambia la cuenta propia, guarda antes/después en «Cambios» y crea la alerta «Cambió su cuenta bancaria» más correo a admins. Sebas debe correr 20261215000000_cambiar_cuenta_bancaria.sql y fusionar el PR."
+    },
+    {
+      "fecha": "2026-12-15",
+      "agente": "sesión principal",
+      "tareas": "4.43, 6.63 (P-184, P-185)",
+      "cambio": "Visitas de Vercel Web Analytics en el Resumen del admin (PR abierto)",
+      "detalle": "Cuadro «Visitas a la página» en /admin (visitantes, páginas vistas, por día, páginas top, origen, dispositivo y país; 7 o 30 días). Lee la API oficial de Web Analytics desde el servidor con VERCEL_ANALYTICS_TOKEN, sin /admin, /cuenta ni /asesor, caché de 15 min y Suspense. Sebas debe prender Analytics en Vercel, crear el token, guardarlo como VERCEL_ANALYTICS_TOKEN y fusionar el PR. Sin SQL."
     }
   ]
 }
