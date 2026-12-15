@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { ResumenAdmin } from "@/components/admin/ResumenAdmin";
+import { EsqueletoVisitas, VisitasSitioServidor } from "@/components/admin/VisitasSitioServidor";
 import { contarAlertasPendientes } from "@/lib/admin/alertas";
 import { cargarMetricasAdmin } from "@/lib/admin/metricas";
 import { cargarResumenPagos } from "@/lib/admin/pagosResumen";
@@ -30,7 +32,15 @@ export default async function AdminPage() {
   ]);
   return (
     <AdminShell nombre={nombre} seccion="resumen" rol={rol}>
-      <ResumenAdmin metricas={metricas} tendencias={tendencias} semanas={semanas} pagos={pagos} embudo={embudo} metas={metas} ranking={ranking} alertasPendientes={alertasPendientes} soloLectura={rol === "secretario"} />
+      <ResumenAdmin metricas={metricas} tendencias={tendencias} semanas={semanas} pagos={pagos} embudo={embudo} metas={metas} ranking={ranking} alertasPendientes={alertasPendientes}
+        soloLectura={rol === "secretario"}
+        visitas={
+          // Visitas a la página (Vercel Web Analytics). Llega aparte: no frena el resto del Resumen.
+          <Suspense fallback={<EsqueletoVisitas />}>
+            <VisitasSitioServidor mostrarAyuda={rol === "admin"} />
+          </Suspense>
+        }
+      />
     </AdminShell>
   );
 }

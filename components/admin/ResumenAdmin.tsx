@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { TarjetaKpi } from "@/components/admin/TarjetaKpi";
 import { IconoSeccion } from "@/components/admin/IconoSeccion";
 import { IconoBilletera, IconoInstitucion, IconoPersonaMas, IconoPersonas, IconoRegalo, IconoReloj } from "@/components/ui/Iconos";
@@ -32,6 +33,8 @@ type Props = {
   alertasPendientes: number;
   /** El secretario ve las mismas cifras, sin enlaces a secciones que no tiene (Sorteo, Alertas). */
   soloLectura?: boolean;
+  /** «Visitas a la página» (Vercel Web Analytics), ya envuelto en <Suspense> por la página. */
+  visitas?: ReactNode;
 };
 
 /** Barra de relleno animada con `transform` (scaleX); sin movimiento con prefers-reduced-motion (globals.css). */
@@ -45,7 +48,7 @@ function Relleno({ parte, indice, clase = "bg-admin-verde" }: { parte: number; i
 }
 
 /** Pieza 3r (4.7): «Resumen de clientes». Solo cifras agregadas, sin datos personales ni tasa. */
-export function ResumenAdmin({ metricas, tendencias = null, semanas = null, pagos = null, embudo = null, metas = null, ranking = null, alertasPendientes, soloLectura = false }: Props) {
+export function ResumenAdmin({ metricas, tendencias = null, semanas = null, pagos = null, embudo = null, metas = null, ranking = null, alertasPendientes, soloLectura = false, visitas = null }: Props) {
   const encabezado = (
     <div className="flex flex-col gap-1">
       <h1 className="m-0 font-display text-30 font-semibold tracking-titular lg:text-34">Resumen de clientes</h1>
@@ -106,6 +109,8 @@ export function ResumenAdmin({ metricas, tendencias = null, semanas = null, pago
       <MetasMes metas={metas} puedeEditar={!soloLectura} />
 
       <TableroTendencias meses={tendencias} semanas={semanas} />
+
+      {visitas}
 
       {soloLectura ? null : <PagosResumen resumen={pagos} />}
 
