@@ -29,6 +29,7 @@ Edita los textos, la llamada, el dominio, los colores y el elenco en `proyectos/
 
 - `plantillas/sobres.py`: «Dos sobres, dos procesos» (idea 05), 13 s a 30 fps. Explica que la afiliación y el crédito son trámites distintos. Desde `plantillas/`: `python sobres.py --out ../exportaciones/sobres.mp4`. Para una vista previa: `--still 6.8 --out ../exportaciones/sobres.png`.
 - `plantillas/carne.py`: «Un carné con escenario» (idea 07), 12 s a 30 fps. El carné de muestra se vuelve escenario: maleta (Locos por los Viajes), celular (AMB Móvil) y espejo dental (Dr. Ribero), y cierra en Mi cuenta con el directorio. Desde `plantillas/`: `python carne.py --out ../exportaciones/carne.mp4`.
+- `plantillas/ideas.py`: ideas 03 «El escudo que armamos» (7 s), 04 «La pregunta que borraste» (12 s), 06 «Después de enviar» (10 s) y 09 «El pase entre compañeros» (9 s). Desde `plantillas/`: `python ideas.py 04 --out ../exportaciones/chat.mp4`. El chat, el formulario y el código de referido son ficticios.
 
 
 
