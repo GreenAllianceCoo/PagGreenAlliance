@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { esAdminPrincipal } from "@/lib/admin/principal";
 import { exigirAdmin } from "@/lib/admin/servidor";
 import { avisarCambioCedula } from "@/lib/correo/cedula";
 import { destinatariosAviso } from "@/lib/correo/destinatarios";
@@ -69,7 +70,7 @@ export async function cambiarCedulaAsociado(
   if (!actual || actual.rol !== "asociado" || actual.eliminado_at) {
     return { error: "No encontramos al asociado." };
   }
-  if (actual.asesor_id === userId) {
+  if (actual.asesor_id === userId && !(await esAdminPrincipal(supabase))) {
     return { error: "Es uno de tus clientes: otro administrador debe cambiar su cédula." };
   }
   // Mismo freno de frecuencia que el cambio de correo de ingreso.

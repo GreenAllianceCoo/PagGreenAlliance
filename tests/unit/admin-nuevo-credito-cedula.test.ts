@@ -70,6 +70,8 @@ type Escenario = {
   pendientes?: number;
   asesorDelAsociado?: string | null;
   errorRpc?: { code?: string; message: string } | null;
+  /** es_admin_principal() (15-dic): el principal sí cambia datos de sus clientes. */
+  principal?: boolean;
 };
 
 function crearSupabaseFalso(escenario: Escenario = {}) {
@@ -80,9 +82,18 @@ function crearSupabaseFalso(escenario: Escenario = {}) {
     pendientes = 0,
     asesorDelAsociado = null,
     errorRpc = null,
+    principal = false,
   } = escenario;
 
-  const rpc = vi.fn(async () => (errorRpc ? { data: null, error: errorRpc } : { data: ID_SOLICITUD, error: null }));
+  // El segundo parámetro solo existe para que toHaveBeenCalledWith acepte los argumentos.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const rpc = vi.fn(async (nombre: string, _args?: Record<string, unknown>) =>
+    nombre === "es_admin_principal"
+      ? { data: principal, error: null }
+      : errorRpc
+        ? { data: null, error: errorRpc }
+        : { data: ID_SOLICITUD, error: null },
+  );
 
   const from = vi.fn((tabla: string) => {
     const filtros: Record<string, unknown> = {};
@@ -340,7 +351,14 @@ describe("cambiarCedulaAsociado", () => {
     const cliente = crearSupabaseFalso({ asesorDelAsociado: ID_ADMIN });
     const { resultado } = await ejecutar(() => cambiarCedulaAsociado({}, formulario(CAMBIO)));
     expect(resultado?.error).toContain("otro administrador");
-    expect(cliente.rpc).not.toHaveBeenCalled();
+    expect(cliente.rpc).not.toHaveBeenCalledWith("admin_cambiar_cedula", expect.anything());
+  });
+
+  it("el administrador principal sí cambia la cédula de sus clientes (15-dic)", async () => {
+    const { rpc } = crearSupabaseFalso({ asesorDelAsociado: ID_ADMIN, principal: true });
+    const { resultado } = await ejecutar(() => cambiarCedulaAsociado({}, formulario(CAMBIO)));
+    expect(resultado?.mensaje).toBeTruthy();
+    expect(rpc).toHaveBeenCalledWith("admin_cambiar_cedula", { p_asociado_id: ID_ASOCIADO, p_cedula: "98765432", p_motivo: MOTIVO });
   });
 
   it("llama admin_cambiar_cedula con la cédula normalizada y avisa sin el motivo", async () => {

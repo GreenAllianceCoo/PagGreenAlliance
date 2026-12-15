@@ -1,5 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { esAdminPrincipal } from "@/lib/admin/principal";
 import { normalizarCelularColombiano } from "@/lib/admin/whatsapp";
 import { formatearFecha } from "@/lib/cuenta";
 import { registrar } from "@/lib/servidor/registro";
@@ -55,6 +56,8 @@ async function armarFilas(supabase: SupabaseClient, base: FilaBase[], adminId: s
   const { data: perfiles } = ids.length
     ? await supabase.from("perfiles").select("id, nombre_completo, asesor_id, telefono").in("id", ids)
     : { data: [] };
+  // El administrador principal sí puede atender a sus propios clientes (15-dic).
+  const principal = await esAdminPrincipal(supabase);
   const porId = new Map((perfiles ?? []).map((p) => [p.id as string, p]));
   return base.map((s) => {
     const perfil = porId.get(s.perfil_id);
@@ -77,7 +80,7 @@ async function armarFilas(supabase: SupabaseClient, base: FilaBase[], adminId: s
         : null,
       motivoResolucion: s.motivo_resolucion,
       whatsappUrl: numero ? `https://wa.me/${numero}` : null,
-      bloqueado: (perfil?.asesor_id as string | null | undefined) === adminId || s.perfil_id === adminId,
+      bloqueado: ((perfil?.asesor_id as string | null | undefined) === adminId && !principal) || s.perfil_id === adminId,
     };
   });
 }

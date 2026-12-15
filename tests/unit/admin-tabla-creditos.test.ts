@@ -360,7 +360,8 @@ describe("guardarCambiosTablaCreditos · una fila con error no detiene las demá
       { clave: `estado:${SOL_LUIS}`, ok: true },
     ]);
     expect(resultado?.mensaje).toBe("2 guardados, 2 con error.");
-    expect(rpc).toHaveBeenCalledTimes(1); // solo los datos de Ana
+    // solo los datos de Ana (es_admin_principal solo pregunta, no cambia nada)
+    expect(rpc.mock.calls.filter((c) => c[0] !== "es_admin_principal")).toHaveLength(1);
     expect(actualizaciones.map((a) => a.id)).toEqual([SOL_LUIS]);
   });
 
