@@ -35,6 +35,7 @@ import { dentroDelLimite } from "@/lib/servidor/limite";
 import { crearClienteAdmin } from "@/lib/supabase/admin";
 import {
   esquemaCambiarCorreoAdmin,
+  esquemaCambiarCorreoDirectoAdmin,
   esquemaRechazarRecuperacion,
   esquemaRecuperacion,
   MENSAJE_RECUPERACION_RECIBIDA,
@@ -87,6 +88,14 @@ describe("esquemas de recuperación de acceso", () => {
     expect(esquemaCambiarCorreoAdmin.safeParse({ ...base, motivo: "hola" }).success).toBe(false);
     expect(esquemaCambiarCorreoAdmin.safeParse({ ...base, asociadoId: "no-uuid" }).success).toBe(false);
     expect(esquemaCambiarCorreoAdmin.safeParse({ ...base, solicitudId: "" }).success).toBe(false);
+  });
+
+  it("cambio directo del admin: correo válido y motivo de 5 a 300", () => {
+    const base = { asociadoId: ID_ASOCIADO, correoNuevo: "Nuevo@Correo.com", motivo: "Verificado" };
+    const r = esquemaCambiarCorreoDirectoAdmin.safeParse(base);
+    expect(r.success && r.data.correoNuevo).toBe("nuevo@correo.com");
+    expect(esquemaCambiarCorreoDirectoAdmin.safeParse({ ...base, correoNuevo: "x" }).success).toBe(false);
+    expect(esquemaCambiarCorreoDirectoAdmin.safeParse({ ...base, motivo: "hola" }).success).toBe(false);
   });
 
   it("rechazo: solicitud uuid y motivo obligatorio", () => {
@@ -306,6 +315,65 @@ describe("cambiarCorreoIngreso (admin)", () => {
     const r = await cambiarCorreoIngreso({}, formulario(campos));
     expect(r.error).toMatch(/El correo cambió/);
     expect(avisarCambioCorreoIngreso).not.toHaveBeenCalled();
+  });
+
+  describe("cambio directo, sin solicitud (15-dic)", () => {
+    const directo = { asociadoId: ID_ASOCIADO, solicitudId: "", correoNuevo: " Otro@Correo.com ", motivo: "Verificado por llamada" };
+
+    beforeEach(() => {
+      rpcAdmin.mockImplementation(async (nombre: string) =>
+        nombre === "admin_validar_cambio_correo_directo"
+          ? validar.error
+            ? validar
+            : { data: "otro@correo.com", error: null }
+          : { data: "historial-id", error: null },
+      );
+    });
+
+    it("valida en la base, cambia Auth con el correo escrito, cierra sesiones, registra y avisa", async () => {
+      const r = await cambiarCorreoIngreso({}, formulario(directo));
+      expect(r.mensaje).toMatch(/Correo de ingreso cambiado/);
+      expect(rpcAdmin.mock.calls[0]).toEqual([
+        "admin_validar_cambio_correo_directo",
+        { p_asociado_id: ID_ASOCIADO, p_correo_nuevo: "otro@correo.com", p_motivo: "Verificado por llamada" },
+      ]);
+      expect(actualizar).toHaveBeenCalledWith(ID_ASOCIADO, { email: "otro@correo.com", email_confirm: true });
+      expect(rpcServicio).toHaveBeenCalledWith("cerrar_sesiones_usuario", { p_user_id: ID_ASOCIADO });
+      expect(rpcAdmin).toHaveBeenCalledWith("admin_registrar_cambio_correo_directo", {
+        p_asociado_id: ID_ASOCIADO,
+        p_correo_nuevo: "otro@correo.com",
+        p_motivo: "Verificado por llamada",
+      });
+      expect(rpcAdmin.mock.calls.map((c) => c[0])).not.toContain("admin_validar_cambio_correo");
+      expect(avisarCambioCorreoIngreso).toHaveBeenCalledWith({
+        nombre: "Ana Pérez",
+        anterior: "viejo@correo.com",
+        nuevo: "otro@correo.com",
+      });
+    });
+
+    it("correo inválido o sin motivo: error por campo y no toca nada", async () => {
+      const malo = await cambiarCorreoIngreso({}, formulario({ ...directo, correoNuevo: "no-es-correo" }));
+      expect(malo.errores?.correoNuevo).toBeTruthy();
+      const sinMotivo = await cambiarCorreoIngreso({}, formulario({ ...directo, motivo: "" }));
+      expect(sinMotivo.errores?.motivo).toBeTruthy();
+      expect(rpcAdmin).not.toHaveBeenCalled();
+      expect(actualizar).not.toHaveBeenCalled();
+    });
+
+    it("sigue la regla RS-01: no a sus clientes ni a sí mismo", async () => {
+      validar = { data: null, error: { message: "Otro administrador debe cambiar el correo de tus clientes" } };
+      expect((await cambiarCorreoIngreso({}, formulario(directo))).error).toMatch(/Otro administrador/);
+      const propio = await cambiarCorreoIngreso({}, formulario({ ...directo, asociadoId: ID_ADMIN }));
+      expect(propio.error).toMatch(/tu propio correo/);
+      expect(actualizar).not.toHaveBeenCalled();
+    });
+
+    it("si ya es su correo, no cambia nada", async () => {
+      rpcAdmin.mockImplementation(async () => ({ data: "viejo@correo.com", error: null }));
+      expect((await cambiarCorreoIngreso({}, formulario(directo))).error).toMatch(/ya es su correo/);
+      expect(actualizar).not.toHaveBeenCalled();
+    });
   });
 
   it("rechazar una solicitud pasa por la RPC con motivo", async () => {
