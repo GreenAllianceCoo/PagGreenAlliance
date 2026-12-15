@@ -310,10 +310,10 @@ def card_pose(t):
     settle=ease(t,3.33,4.12)
     x=540+18*sin((t-2.25)*3)
     y=1037+21*sin((t-2.25)*3)+settle*12
-    sc=(.05+.95*pop(t,1.74,2.46))*(1-.25*settle)
+    sc=.86*(.05+.95*pop(t,1.74,2.46))*(1-.2*settle)
     yaw=55*(1-k)+15*sin((t-2.45)*2.57)
     pitch=-18*(1-k)+9*cos((t-2.28)*2.48)
-    roll=-22*(1-k)-7+7*settle+3*sin((t-2.25)*2.56)
+    roll=-22*(1-k)-4+4*settle+2*sin((t-2.25)*2.56)
     return x,y,sc,roll,yaw,pitch
 
 def card(c,t):
@@ -369,13 +369,13 @@ def partners(c,t):
             fit(c,logo_tile(slug),0,0,264)
 
 def phone_pose(t):
-    p=ease(t,5.68,6.32)
+    p=ease(t,5.30,6.05)
     turn=ease(t,6.32,7.63)
     return (540, mix(2700,1000,p)+turn*14, .91+.058*turn, 15*(1-p)-4*turn,
             -24*(1-p)+11*turn, 8*(1-p)-5*turn)
 
 def device(c,t):
-    if t<5.68: return
+    if t<5.30: return
     x,y,s,r,ya,pi_=phone_pose(t)
     with transform(c,x,y,s,r):
         box(c,0,60,624,1220,111,paint('0F4730',.29,blur=45))

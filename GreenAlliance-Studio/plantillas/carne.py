@@ -52,16 +52,16 @@ def categories(c, t):
 
 def card_pose(t):
     k = out(t, .25, ENTER)
-    stage = ease(t, STAGE, STAGE+.9)*(1-ease(t, BACK, BACK+.8))
-    home = ease(t, BACK+.3, BACK+1.1)
+    stage = ease(t, STAGE, STAGE+.9)*(1-ease(t, BACK+.3, BACK+1.1))
+    home = ease(t, BACK+.55, BACK+1.35)
     x = mix(1500, 540, k)
     y = mix(1080, 1420, stage)
     yaw = 86*(1-k)+6*sin(1.7*t)*(1-stage)*(1-home)
-    pitch = 62*stage+5*cos(1.3*t)*(1-stage)*(1-home)
+    pitch = 48*stage+5*cos(1.3*t)*(1-stage)*(1-home)
     s = mix(.95, 1.05, stage)
     roll = -6*(1-k)
     # Al final el carné se guarda en la parte alta del celular.
-    x, y, s, roll = mix(x, 540, home), mix(y, 905, home), mix(s, .54, home), mix(roll, 0, home)
+    x, y, s, roll = mix(x, 540, home), mix(y, 925, home), mix(s, .6, home), mix(roll, 0, home)
     return x, y, s, roll, yaw*(1-home), pitch*(1-home)
 
 def card(c, t):
