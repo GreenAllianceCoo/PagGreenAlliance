@@ -20,8 +20,8 @@ export function enlaceWhatsapp(numero: string | undefined) {
 
 export const WHATSAPP_URL = enlaceWhatsapp(WHATSAPP_DIGITOS);
 
-/** Número de la cooperativa (318 389 4034) que se usa SOLO si no hay ninguno configurado arriba. */
-const WHATSAPP_RESPALDO = "3183894034";
+/** Número de la cooperativa (311 724 1942) que se usa SOLO si no hay ninguno configurado arriba. */
+const WHATSAPP_RESPALDO = "3117241942";
 
 /** §13.1: mensaje corto prellenado del pie de página. */
 export const MENSAJE_WHATSAPP_PIE = "Hola, quiero información sobre Green Alliance";
@@ -32,7 +32,7 @@ export function enlaceWhatsappConMensaje(numero: string | undefined, mensaje: st
   return base ? `${base}?text=${encodeURIComponent(mensaje)}` : null;
 }
 
-/** Enlace del pie: el número configurado o, si falta, el de la cooperativa (573183894034). */
+/** Enlace del pie: el número configurado o, si falta, el de la cooperativa (573117241942). */
 export const WHATSAPP_URL_PIE = enlaceWhatsappConMensaje(WHATSAPP_DIGITOS || WHATSAPP_RESPALDO, MENSAJE_WHATSAPP_PIE);
 
 /**

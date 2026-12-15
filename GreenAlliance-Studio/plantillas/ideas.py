@@ -23,6 +23,7 @@ from reel import (mix, unit, ease, out, pop, paint, gradient, light, box, fit, t
 
 VERDE, OSCURO, MENTA, NAVY = '1E6652', '14493A', '8FD6B5', '1A3C57'
 SITIO = 'greenallianceco.com'
+WHATSAPP = '311 724 1942'  # línea de la cooperativa, confirmada por Sebas (15-dic-2026)
 
 # ---------------------------------------------------------------- utilidades
 
@@ -343,8 +344,8 @@ def enviar(c, t):
             # Burbuja simple de mensaje
             box(c, -230, -56, 56, 40, 14, paint(WHITE))
             poly(c, [(-246, -38), (-236, -24), (-226, -38)], paint(WHITE))
-            label(c, 'Escríbenos', -150, -62, 44, NAVY, 400, 0)
-            label(c, 'por WhatsApp', -150, -14, 30, '486458', 400, 0, False)
+            label(c, 'Escríbenos por WhatsApp', -150, -66, 30, '486458', 420, 0, False)
+            label(c, WHATSAPP, -150, -14, 50, NAVY, 420, 0)
             box(c, 0, 92, 560, 3, 1, paint('E2EEE9'))
             label(c, SITIO, 0, 136, 32, VERDE, 560, display=False)
     closing_logo(c, t, 7.6, 1700, w=300)

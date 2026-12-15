@@ -148,7 +148,7 @@ export default function PoliticaDeDatosPage() {
                 greenalliancecooperativa@gmail.com
               </a>
             </li>
-            <li>Teléfono: 318 389 4034. WhatsApp: {WHATSAPP_NUMERO}.</li>
+            <li>Teléfono y WhatsApp: {WHATSAPP_NUMERO}.</li>
             <li>
               Página web: www.greenallianceco.com. Correo de soporte:{" "}
               <a className="enlace font-semibold" href={`mailto:${CORREO_CONTACTO}`}>
