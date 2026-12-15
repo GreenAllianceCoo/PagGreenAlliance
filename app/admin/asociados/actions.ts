@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
+import { esAdminPrincipal } from "@/lib/admin/principal";
 import { exigirAdmin, exigirAdminOSecretario } from "@/lib/admin/servidor";
 import { correoDeCedula } from "@/lib/ingreso/servidor";
 import { enviarCreditoHabilitado } from "@/lib/correo/credito";
@@ -492,7 +493,7 @@ export async function editarDatosAsociado(
   if (!perfil || perfil.rol !== "asociado" || perfil.eliminado_at) {
     return { error: "No encontramos al asociado." };
   }
-  if (perfil.asesor_id === userId) {
+  if (perfil.asesor_id === userId && !(await esAdminPrincipal(supabase))) {
     return { error: "Es uno de tus clientes: otro administrador debe editar sus datos." };
   }
 

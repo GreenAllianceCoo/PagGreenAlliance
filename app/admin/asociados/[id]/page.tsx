@@ -23,6 +23,7 @@ import { IconoVolver } from "@/components/ui/Iconos";
 import { exigirAdminOSecretario } from "@/lib/admin/servidor";
 import { urlFotoCarneDeAsociado } from "@/lib/carneFoto";
 import { cargarDatosEditablesAsociado, cargarDetalleProceso } from "@/lib/admin/asociados";
+import { esAdminPrincipal } from "@/lib/admin/principal";
 import { cargarCorreoIngresoAsociado } from "@/lib/admin/recuperaciones";
 
 export const metadata: Metadata = { title: "Asociado · Admin · Green Alliance" };
@@ -82,8 +83,10 @@ export default async function DetalleAsociadoPage({ params }: { params: Promise<
   }
   // El admin mueve el proceso de sus propios clientes (pedido de Sebas, 1-oct); solo el suyo no.
   const procesoBloqueado = asociado.id === userId;
-  // El cambio de correo de ingreso sigue exigiendo otro admin para sus clientes (toma de cuentas).
-  const correoBloqueado = procesoBloqueado || asociado.asesorId === userId;
+  // El cambio de correo de ingreso sigue exigiendo otro admin para sus clientes (toma de cuentas),
+  // salvo el administrador principal (pedido de Sebas, 15-dic).
+  const correoBloqueado =
+    procesoBloqueado || (asociado.asesorId === userId && !(esAdmin && (await esAdminPrincipal(supabase))));
 
   return (
     <AdminShell nombre={nombre} seccion="asociados" rol={rol}>

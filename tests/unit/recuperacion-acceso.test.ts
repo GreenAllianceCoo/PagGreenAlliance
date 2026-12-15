@@ -413,6 +413,7 @@ describe("listarRecuperaciones (bandeja del admin)", () => {
       return c;
     };
     const supabase = {
+      rpc: async () => ({ data: false, error: null }),
       from: (tabla: string) =>
         cadena(tabla === "perfiles" ? [{ id: ID_ASOCIADO, nombre_completo: "Ana", asesor_id: null, telefono: "3001112233" }] : [solicitud]),
     };

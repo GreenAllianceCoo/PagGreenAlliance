@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { esAdminPrincipal } from "@/lib/admin/principal";
 import { exigirAdmin } from "@/lib/admin/servidor";
 import {
   afiliacionVigenteDe,
@@ -37,7 +38,7 @@ async function revisarAsociado(
   if (asociadoId === userId) return "No puedes cambiar tus propias fotos; debe hacerlo otro administrador.";
   const { data } = await supabase.from("perfiles").select("rol, asesor_id, eliminado_at").eq("id", asociadoId).maybeSingle();
   if (!data || data.rol !== "asociado" || data.eliminado_at) return "No encontramos al asociado.";
-  if (data.asesor_id === userId) return "Es uno de tus clientes: otro administrador debe cambiar sus fotos.";
+  if (data.asesor_id === userId && !(await esAdminPrincipal(supabase))) return "Es uno de tus clientes: otro administrador debe cambiar sus fotos.";
   return null;
 }
 
