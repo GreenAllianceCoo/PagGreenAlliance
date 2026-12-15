@@ -365,7 +365,9 @@ const config: Config = {
         "ga-lista": "ga-lista 320ms cubic-bezier(.2,.7,.2,1) both",
         "ga-formulario": "ga-formulario 300ms cubic-bezier(.2,.7,.2,1) both",
         "ga-asesor-listo": "ga-asesor-listo 320ms cubic-bezier(.2,.7,.2,1) both",
-        "ga-pagina": "ga-pagina 400ms cubic-bezier(.2,.7,.2,1) both",
+        // «backwards» (no «both»): al terminar no deja un contexto de apilamiento en toda la página,
+        // así los paneles a pantalla completa (selfie en celular) quedan encima del botón de WhatsApp.
+        "ga-pagina": "ga-pagina 400ms cubic-bezier(.2,.7,.2,1) backwards",
         "ga-error-chico": "ga-error-chico 220ms cubic-bezier(.2,.7,.2,1) both",
       },
       spacing: {
