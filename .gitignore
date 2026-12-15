@@ -23,6 +23,7 @@ next-env.d.ts
 /.claude/skills/*
 # excepto las skills propias del repo (enlace a .agents/skills)
 !/.claude/skills/motion-design-studio
+!/.claude/skills/blender-green-alliance
 /.claude/settings.local.json
 
 # misc
