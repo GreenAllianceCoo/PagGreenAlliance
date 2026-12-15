@@ -4,11 +4,12 @@ import { useActionState, useEffect } from "react";
 import { Perfil, type PerfilProps } from "@/components/pantallas/Perfil";
 import { esquemaTelefono } from "@/lib/validaciones/perfil";
 import { actualizarTelefono, cerrarSesion, type EstadoTelefono } from "../actions";
+import { cambiarCuentaBancaria } from "../actions-cuenta-bancaria";
 import { pedirRenovacion, pedirRetiroAnticipado } from "../actions-proceso";
 
 type Props = Omit<
   PerfilProps,
-  "accionTelefono" | "accionSalir" | "errorTelefono" | "guardandoTelefono" | "mensajeTelefono" | "accionRetiro" | "accionRenovacion"
+  "accionTelefono" | "accionSalir" | "accionCuenta" | "errorTelefono" | "guardandoTelefono" | "mensajeTelefono" | "accionRetiro" | "accionRenovacion"
 >;
 
 /** Conecta /cuenta/perfil con «Guardar» (Mis datos), retiro anticipado, renovación y «Salir». */
@@ -38,6 +39,7 @@ export function PerfilCliente(props: Props) {
       mensajeTelefono={estado.mensaje}
       accionTelefono={accionTelefono}
       accionSalir={cerrarSesion}
+      accionCuenta={cambiarCuentaBancaria}
       accionRetiro={pedirRetiroAnticipado}
       accionRenovacion={pedirRenovacion}
     />

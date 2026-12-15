@@ -31,7 +31,9 @@ export async function avisarAdminsDeAlerta(datos: { tipo: TipoAlertaAsociado; no
       para: [...new Set(correos)],
       asunto: `Nueva alerta: ${etiqueta.toLowerCase()} · ${datos.nombreAsociado.replace(/[\r\n]+/g, " ")}`,
       texto: [
-        `${datos.nombreAsociado} pidió «${etiqueta}» desde su cuenta.`,
+        datos.tipo === "cambio_cuenta"
+          ? `${datos.nombreAsociado} cambió su cuenta bancaria desde su cuenta. Confírmalo con el asociado antes del próximo pago.`
+          : `${datos.nombreAsociado} pidió «${etiqueta}» desde su cuenta.`,
         "",
         `Revísala y márcala como atendida en ${await urlDelSitio("/admin/alertas")}`,
         "",

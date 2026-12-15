@@ -1,5 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { resumenCuentaNomina, type ResumenCuentaNomina } from "@/lib/cuentaNomina";
 import { reglaSolicitarCredito, type ReglaSolicitarCredito } from "@/lib/credito";
 import { hoyBogota, type FechaISO } from "@/lib/fechas";
 import { cupoCreditoDelGrado, type CupoCredito } from "@/lib/grados";
@@ -36,6 +37,8 @@ export type PerfilAsociado = {
   activo: boolean;
   /** Nombre del asesor (null = sin asesor). */
   asesorNombre: string | null;
+  /** Cuenta de nómina sin el número completo (null = no tiene registrada). */
+  cuentaNomina: ResumenCuentaNomina | null;
   proceso: VistaProcesoEjecutivo;
   /** Para la prop existente `caminoEstabilidad` del carné (undefined = no se dibuja). */
   caminoEstabilidad: ReturnType<typeof caminoEstabilidad>;
@@ -53,6 +56,9 @@ type FilaPerfil = {
   institucion: string | null;
   activo: boolean | null;
   asesor_id: string | null;
+  nomina_entidad: string | null;
+  nomina_tipo: string | null;
+  nomina_numero: string | null;
 };
 
 /** Nombre del asesor del asociado (service role, solo ese campo). */
@@ -120,7 +126,7 @@ export async function cargarPerfilAsociado(
   const hoy = opciones.hoy ?? hoyBogota();
   const { data, error } = await supabase
     .from("perfiles")
-    .select("nombre_completo, cedula, grado, telefono, rol, institucion, activo, asesor_id")
+    .select("nombre_completo, cedula, grado, telefono, rol, institucion, activo, asesor_id, nomina_entidad, nomina_tipo, nomina_numero")
     .eq("id", userId)
     .single();
   if (error || !data) {
@@ -145,6 +151,7 @@ export async function cargarPerfilAsociado(
     institucion: nombreInstitucion(perfil.institucion),
     activo: perfil.activo !== false,
     asesorNombre,
+    cuentaNomina: resumenCuentaNomina(perfil),
     proceso: vista,
     caminoEstabilidad: caminoEstabilidad(vista, hoy),
     cupo,
