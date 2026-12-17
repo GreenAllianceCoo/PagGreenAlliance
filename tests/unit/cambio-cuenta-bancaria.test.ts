@@ -1,5 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+vi.mock("server-only", () => ({}));
 import { ETIQUETA_ALERTA, TIPOS_ALERTA_ASOCIADO } from "@/lib/alertasAsociado";
+import { textoAvisoCambioCuenta } from "@/lib/correo/cuentaBancaria";
 import { resumenCuentaNomina, textoCuentaNomina } from "@/lib/cuentaNomina";
 import { esquemaCambioCuenta } from "@/lib/validaciones/perfil";
 
@@ -52,5 +54,19 @@ describe("tipo de alerta", () => {
   it("«cambio_cuenta» tiene su etiqueta para la bandeja del admin", () => {
     expect(TIPOS_ALERTA_ASOCIADO).toContain("cambio_cuenta");
     expect(ETIQUETA_ALERTA.cambio_cuenta).toBe("Cambió su cuenta bancaria");
+  });
+});
+
+describe("aviso al asociado cuando cambia su cuenta (auditoría 2026-12-17)", () => {
+  it("no lleva ningún dato de la cuenta y dice qué hacer si no fue él", () => {
+    const { asunto, texto } = textoAvisoCambioCuenta("Daniela Ríos");
+    expect(asunto).toContain("cuenta bancaria");
+    expect(texto).toContain("Hola, Daniela Ríos.");
+    expect(texto).toContain("Si no fuiste tú");
+    expect(texto).not.toContain("terminada en");
+  });
+
+  it("limpia saltos de línea del nombre", () => {
+    expect(textoAvisoCambioCuenta("Ana\r\nBcc: x").texto.split("\n")[0]).toBe("Hola, Ana Bcc: x.");
   });
 });
