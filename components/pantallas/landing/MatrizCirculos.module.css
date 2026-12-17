@@ -1,0 +1,125 @@
+.matriz {
+  --lado: 48px; /* Safari < 13.1 (sin clamp) */
+  --espacio: 20%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: calc(3 * var(--lado));
+  height: calc(3 * var(--lado));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+
+@supports (width: clamp(1px, 1vw, 2px)) {
+  .matriz { --lado: clamp(42px, 12vw, 72px); }
+}
+
+@media (min-width: 1024px) {
+  .matriz { --lado: 72px; }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .matriz { --lado: 60px; }
+}
+
+.casilla {
+  --x: calc((var(--columna) - 1) * var(--espacio));
+  --y: calc((var(--fila) - 1) * var(--espacio));
+  position: relative;
+}
+
+.casilla::before,
+.casilla::after,
+.punto {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 50%;
+  transform: translate(var(--x), var(--y));
+}
+
+.casilla::before {
+  content: "";
+  border: 2px dashed rgba(26, 60, 87, .22);
+}
+
+.punto {
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+/* El mismo SVG a triple tamaño en cada casilla. Las nueve ventanas muestran
+   tercios contiguos y, al juntarse, solo se redondea el contorno exterior. */
+.casilla:nth-child(1) { --esquinas: 62% 0 0 0; }
+.casilla:nth-child(3) { --esquinas: 0 62% 0 0; }
+.casilla:nth-child(7) { --esquinas: 0 0 0 62%; }
+.casilla:nth-child(9) { --esquinas: 0 0 62% 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .matriz {
+    --ciclo: 9s cubic-bezier(.4, 0, .2, 1) infinite;
+    animation: relieve var(--ciclo);
+  }
+
+  .casilla::after {
+    content: "";
+    z-index: 2;
+    background: white url("/logos/vector/green-alliance-isotipo.svg") no-repeat;
+    background-size: 300% 300%;
+    background-position: calc(var(--columna) * 50%) calc(var(--fila) * 50%);
+    animation: ensamblar var(--ciclo);
+  }
+
+  .casilla::before, .punto { animation: ocultar var(--ciclo); }
+  .casilla:nth-child(8) .punto { animation: ocultar var(--ciclo), derecha var(--ciclo); }
+  .casilla:nth-child(5) .punto { animation: ocultar var(--ciclo), abajo var(--ciclo); }
+
+  .matriz[data-pausada="true"],
+  .matriz[data-pausada="true"] .casilla::before,
+  .matriz[data-pausada="true"] .casilla::after,
+  .matriz[data-pausada="true"] .punto {
+    animation-play-state: paused;
+  }
+}
+
+/* Dos pasos del rompecabezas dejan libre el centro. Al final se desandan. */
+@keyframes derecha {
+  0%, 7%, 98%, 100% { transform: translate(0, var(--y)); }
+  14%, 92% { transform: translate(calc(100% + var(--espacio)), var(--y)); }
+}
+
+@keyframes abajo {
+  0%, 16%, 91%, 100% { transform: translate(0, 0); }
+  23%, 85% { transform: translate(0, calc(100% + var(--espacio))); }
+}
+
+@keyframes ocultar {
+  0%, 32%, 81%, 100% { opacity: 1; }
+  37%, 76% { opacity: 0; }
+}
+
+@keyframes ensamblar {
+  0%, 26%, 85%, 100% { opacity: 0; }
+  34%, 78% { opacity: 1; }
+  0%, 36%, 76%, 100% {
+    border-radius: 50%;
+    transform: translate(var(--x), var(--y));
+  }
+  49%, 63% {
+    border-radius: var(--esquinas, 0);
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes relieve {
+  0%, 26%, 85%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  35%, 77% { filter: drop-shadow(0 5px 4px #09483226); }
+  49%, 63% { filter: drop-shadow(0 13px 13px #09483238); }
+}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import { BotonWhatsappFlotante } from "@/components/ui/BotonWhatsappFlotante";
+import { RevelarAlDesplazar } from "@/components/ui/RevelarAlDesplazar";
 import { SCRIPT_REVELAR } from "@/lib/revelar";
 import { SCRIPT_TEMA } from "@/lib/tema";
 import "./globals.css";
@@ -54,7 +55,7 @@ export default function RootLayout({
     // suppressHydrationWarning: los scripts de abajo agregan `data-tema`
     // (lib/tema.ts) y `data-ga-revelar` (lib/revelar.ts) a <html> antes de
     // que React hidrate.
-    <html lang="es" className={`${manrope.variable} ${bricolage.variable}`} suppressHydrationWarning>
+    <html lang="es" data-scroll-behavior="smooth" className={`${manrope.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
         {/* Primero el tema, para que la página pinte ya en claro u oscuro. */}
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
@@ -82,6 +83,7 @@ export default function RootLayout({
             <script defer src="/_vercel/insights/script.js" />
           </>
         ) : null}
+        <RevelarAlDesplazar />
       </body>
     </html>
   );

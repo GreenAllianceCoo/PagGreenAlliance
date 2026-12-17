@@ -52,9 +52,19 @@ function claveMarcador(paso: number, i: number): ClaveMarcador {
 function usePasoComprobante() {
   const [paso, setPaso] = useState(1); // Arranca en «En revisión» (2 de 4), como el diseño.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setPaso((p) => (p + 1) % 4), 2600);
-    return () => clearInterval(id);
+    const preferencia = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let id: number | undefined;
+    function actualizar() {
+      window.clearInterval(id);
+      if (preferencia.matches) setPaso(1);
+      else id = window.setInterval(() => setPaso((p) => (p + 1) % PASOS.length), 2600);
+    }
+    actualizar();
+    preferencia.addEventListener?.("change", actualizar);
+    return () => {
+      window.clearInterval(id);
+      preferencia.removeEventListener?.("change", actualizar);
+    };
   }, []);
   return paso;
 }
@@ -81,7 +91,7 @@ export function ComprobanteSolicitud({ variante, className }: ComprobanteSolicit
       <div
         className={cx(
           "absolute flex items-center justify-center rounded-full border-2 border-dashed border-ga-ambar bg-ga-ambar-fondo-suave motion-safe:animate-ga-sello motion-reduce:rotate-[-10deg]",
-          esDesktop ? "-right-[26px] -top-[34px] h-[92px] w-[92px]" : "-top-6 right-3.5 h-[62px] w-[62px]",
+          esDesktop ? "-right-[26px] -top-[34px] h-[92px] w-[92px]" : "-top-9 right-3.5 h-13 w-13",
         )}
       >
         <Image
@@ -93,7 +103,7 @@ export function ComprobanteSolicitud({ variante, className }: ComprobanteSolicit
       </div>
 
       <div className={cx("flex flex-col", esDesktop ? "gap-3.5 px-[26px] pb-4.5 pt-6" : "gap-3 px-5 pb-3.5 pt-5")}>
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5 max-[409px]:flex-col max-[409px]:items-start max-[409px]:gap-1">
           <span className={cx("whitespace-nowrap font-display font-semibold text-ga-navy", esDesktop ? "text-22" : "text-20")}>
             {esDesktop ? "Tu solicitud" : "Así ves tu solicitud"}
           </span>
@@ -128,7 +138,7 @@ export function ComprobanteSolicitud({ variante, className }: ComprobanteSolicit
                 key={etiqueta}
                 className={cx(
                   "relative flex flex-col items-center gap-1.5 text-center leading-125",
-                  esDesktop ? "text-14" : "text-13",
+                  esDesktop ? "text-14" : "text-13 max-[389px]:text-[11px]",
                   i === paso ? "font-semibold text-ga-texto" : clave === "pend" ? "font-semibold text-ga-texto-3" : "font-semibold text-ga-texto",
                 )}
               >

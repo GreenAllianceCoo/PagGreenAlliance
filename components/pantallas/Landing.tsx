@@ -2,8 +2,9 @@ import Link from "next/link";
 import { ComprobanteSolicitud } from "@/components/pantallas/landing/ComprobanteSolicitud";
 import { EncabezadoSitio, PieSitio } from "@/components/pantallas/landing/EncabezadoYPie";
 import { ListaConvenios } from "@/components/pantallas/ListaConvenios";
-import { MatrizCirculos } from "@/components/pantallas/landing/MatrizCirculos";
 import { SeccionQuienesSomos } from "@/components/pantallas/landing/SeccionQuienesSomos";
+import { EscudoPortada } from "./landing/EscudoPortada";
+import portada from "./landing/Portada.module.css";
 import { IconoAbajo, IconoUbicacion, IconoWhatsapp } from "@/components/ui/Iconos";
 import type { Embajador } from "@/lib/equipo/publico";
 import type { Convenio } from "@/lib/mock";
@@ -41,7 +42,7 @@ const CONTENEDOR = "mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14
 // Clases de los botones «píldora» del hero: 56 px en todos los anchos (fase 2:
 // antes 58 px en escritorio).
 const PILDORA_BASE =
-  "inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full px-7 text-17 font-semibold no-underline transition duration-250 ease-ga active:scale-[.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:px-8";
+  "inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full px-7 text-17 font-semibold no-underline transition duration-250 ease-ga motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde lg:px-8";
 const PILDORA_PRIMARIA = `${PILDORA_BASE} bg-ga-verde text-white hover:bg-ga-verde-oscuro`;
 const PILDORA_SECUNDARIA = `${PILDORA_BASE} bg-ga-superficie text-ga-navy shadow-[inset_0_0_0_1.5px_var(--ga-navy)] hover:bg-ga-fondo-suave`;
 
@@ -109,16 +110,16 @@ export function Landing({ convenios, embajadores, whatsapp, whatsappUrl, correo,
               <span className="lg:hidden">Policía · Ejército</span>
               <span className="hidden lg:inline">Policía Nacional · Ejército Nacional</span>
             </span>
-            <h1 className="motion-safe:animate-ga-entrada m-0 [text-wrap:balance] font-display text-44 font-semibold leading-102 tracking-hero text-ga-navy [animation-delay:70ms] sm:text-56 lg:text-76 lg:leading-none xl:text-88">
+            <h1 className={`motion-safe:animate-ga-entrada m-0 [text-wrap:balance] font-display font-semibold leading-102 tracking-hero text-ga-navy [animation-delay:70ms] lg:leading-[1.06] ${portada.titulo}`}>
               Crédito entre compañeros, con{" "}
-              <span className="rounded-12 bg-ga-ambar-fondo-fuerte-fijo px-1.5 text-ga-navy-fijo lg:rounded-20 lg:px-3">reglas claras</span>
+              <span className={portada.resaltado}>reglas claras</span>
             </h1>
             <p className="motion-safe:animate-ga-entrada m-0 max-w-[520px] text-17 leading-155 text-ga-texto-2 [animation-delay:140ms] lg:text-20 xl:max-w-[620px] xl:text-22">
               Somos una cooperativa hecha por y para la familia policial y militar. Pides en línea, sabes tu tope
               desde el inicio y ves cada paso de tu solicitud.
             </p>
             {/* Fase 2: sin la cifra «Aprobados»; los botones bajan y respiran (más aire arriba). */}
-            <div className="motion-safe:animate-ga-entrada mt-3 flex flex-col gap-3 [animation-delay:210ms] sm:flex-row lg:mt-6 xl:mt-8">
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row lg:mt-6 xl:mt-8">
               {/* Con sesión activa, proxy.ts redirige /ingresar → /cuenta. */}
               <Link href="/ingresar" className={PILDORA_PRIMARIA}>
                 Solicitar crédito
@@ -132,31 +133,12 @@ export function Landing({ convenios, embajadores, whatsapp, whatsappUrl, correo,
             </div>
           </div>
 
-          {/* Ilustración: manchas orgánicas + matriz de círculos + comprobante vivo. Sin fotos de personas. */}
-          <div className="relative flex flex-col gap-4 lg:block lg:h-[560px] xl:h-[640px]">
-            <div className="relative flex h-[210px] items-center justify-center overflow-hidden rounded-20 bg-transparent sm:h-[260px] lg:absolute lg:inset-x-6 lg:top-0 lg:h-[380px] lg:overflow-visible xl:h-[440px]">
-              {/* Mancha navy: rectángulo redondeado en celular; forma orgánica en escritorio. */}
-              <div className="absolute inset-0 rounded-20 bg-ga-navy lg:hidden" aria-hidden />
-              <div
-                className="absolute hidden lg:right-[4%] lg:top-0 lg:block lg:h-[380px] lg:w-[420px] lg:bg-ga-navy xl:h-[440px] xl:w-[500px]"
-                style={{ borderRadius: "44% 56% 62% 38% / 52% 40% 60% 48%" }}
-                aria-hidden
-              />
-              {/* Mancha verde claro, orgánica en las dos versiones. */}
-              <div
-                className="absolute inset-4 bg-ga-verde-claro-fijo lg:inset-auto lg:right-[-6%] lg:top-0 lg:h-[300px] lg:w-[380px] xl:h-[350px] xl:w-[450px]"
-                style={{ borderRadius: "52% 48% 44% 56% / 55% 45% 55% 45%" }}
-                aria-hidden
-              />
-              <div className="absolute left-4 top-4 h-6 w-6 rounded-full bg-ga-ambar-fondo-fuerte-fijo lg:left-[8%] lg:top-[6%] lg:h-16 lg:w-16 xl:h-20 xl:w-20" aria-hidden />
-              <MatrizCirculos celda={44} espacio={7} className="relative z-10 lg:hidden" />
-              <MatrizCirculos celda={64} espacio={8} className="relative z-10 hidden lg:block xl:hidden" />
-              <MatrizCirculos celda={72} espacio={12} className="relative z-10 hidden xl:block" />
-            </div>
-            <ComprobanteSolicitud variante="movil" className="lg:hidden" />
+          <div className="relative flex min-w-0 flex-col gap-6 lg:gap-4">
+            <EscudoPortada />
+            <ComprobanteSolicitud variante="movil" className={`${portada.comprobante} lg:hidden`} />
             <ComprobanteSolicitud
               variante="desktop"
-              className="hidden lg:absolute lg:bottom-0 lg:right-0 lg:block lg:w-[400px] xl:w-[460px]"
+              className={`${portada.comprobante} hidden lg:block lg:w-[400px] lg:self-end xl:w-[460px]`}
             />
           </div>
         </section>

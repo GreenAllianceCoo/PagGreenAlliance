@@ -1,0 +1,139 @@
+.titulo {
+  /* Safari < 13.1 no entiende clamp(): se queda con la cifra fija de antes. */
+  font-size: 44px;
+  font-size: clamp(36px, 11.25vw, 56px);
+}
+
+@media (min-width: 640px) {
+  .titulo { font-size: 56px; font-size: clamp(36px, 11.25vw, 56px); }
+}
+
+@media (min-width: 1024px) {
+  .titulo { font-size: 76px; font-size: clamp(58px, 5.65vw, 88px); }
+}
+
+@media (min-width: 1280px) {
+  .titulo { font-size: 88px; font-size: clamp(58px, 5.65vw, 88px); }
+}
+
+/* Colores «fijos»: el resaltado se ve igual en modo claro y oscuro (como
+   bg-ga-ambar-fondo-fuerte-fijo / text-ga-navy-fijo de tailwind.config.ts). */
+.resaltado {
+  padding: 0 .13em;
+  border-radius: .22em;
+  color: var(--ga-navy);
+  background: linear-gradient(#ffe3a8, #ffe3a8) left center / 100% 100% no-repeat;
+  white-space: nowrap;
+}
+
+.escena {
+  --curva: cubic-bezier(.2, .72, .22, 1);
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 560px;
+  /* Mantiene el espacio reservado incluso en Safari sin aspect-ratio. */
+}
+
+.escena::before {
+  content: "";
+  display: block;
+  padding-top: max(216px, 64.2857%);
+}
+
+.halo {
+  position: absolute;
+  /* top/right/bottom/left en vez de `inset` (Safari < 14.1). */
+  top: 2%;
+  right: 4%;
+  bottom: -8%;
+  left: 6%;
+  border-radius: 52% 48% 38% 62% / 54% 52% 48% 46%;
+  background: radial-gradient(ellipse at 13% 17%, #fff0ca, transparent 50%),
+    linear-gradient(134deg, #f5f2d9, #c1ead4 55%, #8fd6b5);
+  transform: rotate(-9deg);
+}
+
+.orbitas {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: #519d83;
+  overflow: visible;
+}
+
+.etiqueta {
+  display: flex;
+  position: absolute;
+  align-items: center;
+  padding: .45em 1.1em .45em .5em;
+  border-radius: 99px;
+  color: var(--ga-navy);
+  background: white;
+  box-shadow: 0 10px 24px -9px #163f354d, 0 1px 3px #163f350f;
+  font-size: 13px;
+  font-size: clamp(11px, 2.6vw, 15px);
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.etiqueta svg {
+  /* margen en vez de `gap` en flex (Safari < 14.1). */
+  flex-shrink: 0;
+  margin-right: .6em;
+  width: 2.2em;
+  height: 2.2em;
+  padding: .45em;
+  border-radius: 50%;
+  color: var(--ga-verde-oscuro);
+  background: var(--ga-verde-claro);
+}
+
+.convenios { top: 0; right: 0; }
+.creditos { bottom: 0; left: 0; }
+.creditos svg { color: #96620d; background: var(--ga-ambar-fondo); }
+
+@media (max-width: 540px) {
+  .convenios { top: -3%; }
+  .creditos { bottom: -3%; }
+}
+
+@media (min-width: 1024px) {
+  .escena { width: min(100%, 480px); }
+  .etiqueta { font-size: 12px; }
+}
+
+@media (min-width: 1280px) {
+  .escena { width: 100%; }
+  .etiqueta { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .resaltado { animation: subrayar 520ms 350ms ease-out backwards; }
+  .halo { animation: fondo 850ms var(--curva) backwards; }
+  .orbitas { animation: orbita 1s 80ms var(--curva) backwards; }
+  .etiqueta { animation: aparecer 510ms 630ms var(--curva) backwards; }
+  .creditos { animation-delay: 740ms; }
+  .comprobante { animation: aparecer 580ms 490ms cubic-bezier(.2, .72, .22, 1) backwards; }
+  .comprobante > :first-child { animation-delay: 800ms; }
+}
+
+@keyframes subrayar {
+  from { background-size: 0% 100%; }
+}
+
+@keyframes fondo {
+  from { opacity: 0; transform: rotate(4deg) scale(.82); }
+}
+
+@keyframes orbita {
+  from { opacity: 0; transform: rotate(-16deg) scale(.86); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+}
