@@ -350,8 +350,11 @@ const config: Config = {
       animation: {
         "ga-sello-chico": "ga-sello-chico 220ms cubic-bezier(.2,.7,.2,1) both",
         "ga-flash": "ga-flash 100ms linear both",
-        "ga-hoja": "ga-hoja 380ms cubic-bezier(.2,.7,.2,1) both",
-        "ga-modal": "ga-modal 300ms cubic-bezier(.2,.7,.2,1) both",
+        // `backwards` (no `both`): al terminar, el panel queda sin `transform`.
+        // Si se queda con translateY(0), Safari no deja poner en pantalla
+        // completa el video que va adentro (detalle de un convenio).
+        "ga-hoja": "ga-hoja 380ms cubic-bezier(.2,.7,.2,1) backwards",
+        "ga-modal": "ga-modal 300ms cubic-bezier(.2,.7,.2,1) backwards",
         "ga-entrada": "ga-entrada 650ms cubic-bezier(.2,.7,.2,1) both",
         "ga-sello": "ga-sello 600ms cubic-bezier(.34,1.3,.64,1) both",
         "ga-sacude": "ga-sacude 240ms linear",
