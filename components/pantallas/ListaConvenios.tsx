@@ -89,6 +89,14 @@ function LogoTarjeta({ convenio }: { convenio: Convenio }) {
 }
 
 /**
+ * Portada (primer cuadro, .jpg) de los videos del propio sitio: «/convenios/x.mp4»
+ * → «/convenios/x.jpg». Los enlaces externos se quedan sin portada.
+ */
+export function portadaDeVideo(src: string): string | undefined {
+  return /^\/convenios\/[^/]+\.mp4$/i.test(src) ? src.replace(/\.mp4$/i, ".jpg") : undefined;
+}
+
+/**
  * Detalle de un convenio (pieza 3n): modal centrado en escritorio y hoja inferior en
  * celular, con descripción, servicios en viñetas, sedes (solo si tiene), NIT y
  * «Escribir por WhatsApp» (enlace wa.me directo, sin backend).
@@ -122,10 +130,13 @@ function DetalleConvenio({
           // Sin autoplay; el arrastre de la hoja vive solo en el «grip», no captura los gestos del video.
           // Alto fijo (no aspect-ratio): Safari < 15 lo ignora y el video vertical, al reproducirse,
           // crecía más que la pantalla y dejaba los controles fuera de la vista.
+          // Portada + preload="metadata": en Safari viejo, con preload="none" y sin portada
+          // el recuadro quedaba vacío y sin controles visibles hasta pasar el mouse.
           <video
             controls
             playsInline
-            preload="none"
+            preload="metadata"
+            poster={portadaDeVideo(medio.src)}
             aria-label={`Video de ${convenio.nombre}`}
             className="block h-[220px] w-full rounded-22 bg-ga-navy object-contain sm:h-[315px]"
           >
