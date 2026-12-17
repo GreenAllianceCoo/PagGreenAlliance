@@ -6,13 +6,22 @@
  * la sesión del asociado (solo SU fila): valida, guarda, deja antes/después en
  * el historial y crea la alerta para /admin/alertas. Después se avisa por
  * correo a los admins, sin ningún número de cuenta.
+ *
+ * Auditoría de seguridad 2026-12-17 (SEC-CB-01/02): además se avisa al propio
+ * asociado en su correo de ingreso (si no fue él, se entera antes del próximo
+ * pago) y hay un límite de 3 cambios por día por asociado, para que una sesión
+ * robada no pueda cambiar la cuenta una y otra vez ni llenar de correos a los
+ * admins.
  */
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { asociadoActivo } from "@/lib/asociado/activo";
 import { MENSAJE_CUENTA_INACTIVA } from "@/lib/asociado/inactivo";
 import { cuentaPausada, MENSAJE_CUENTA_PAUSADA } from "@/lib/asociado/pausa";
 import { avisarAdminsDeAlerta } from "@/lib/correo/alertas";
+import { avisarCambioCuentaAlAsociado } from "@/lib/correo/cuentaBancaria";
 import { resumenCuentaNomina, type ResumenCuentaNomina } from "@/lib/cuentaNomina";
+import { dentroDelLimite } from "@/lib/servidor/limite";
 import { registrar } from "@/lib/servidor/registro";
 import { createClient } from "@/lib/supabase/server";
 import { erroresPorCampo, textoDe } from "@/lib/validaciones/comunes";
@@ -27,6 +36,8 @@ export type EstadoCambioCuenta = {
 };
 
 const MENSAJE_GENERICO = "No pudimos cambiar tu cuenta. Intenta de nuevo.";
+const LIMITE_CAMBIOS_DIA = 3;
+const MENSAJE_LIMITE = "Ya cambiaste tu cuenta varias veces hoy. Intenta mañana o escríbenos por WhatsApp.";
 
 /** Textos de `raise exception` de cambiar_mi_cuenta_nomina() que ya están listos para mostrar. */
 const MENSAJES_DE_LA_BASE = [
@@ -58,6 +69,9 @@ export async function cambiarCuentaBancaria(
   if (!user) return { error: "Tu sesión venció. Vuelve a ingresar." };
   if (!(await asociadoActivo(supabase, user.id))) return { error: MENSAJE_CUENTA_INACTIVA };
   if (await cuentaPausada(supabase)) return { error: MENSAJE_CUENTA_PAUSADA };
+  if (!(await dentroDelLimite("cambio-cuenta-bancaria", user.id, LIMITE_CAMBIOS_DIA, 24 * 60 * 60))) {
+    return { error: MENSAJE_LIMITE };
+  }
 
   const { entidad, tipo, numero } = resultado.data;
   const { error } = await supabase.rpc("cambiar_mi_cuenta_nomina", {
@@ -73,6 +87,7 @@ export async function cambiarCuentaBancaria(
 
   const { data: perfil } = await supabase.from("perfiles").select("nombre_completo").eq("id", user.id).single();
   await avisarAdminsDeAlerta({ tipo: "cambio_cuenta", nombreAsociado: perfil?.nombre_completo ?? "Un asociado" });
+  after(() => avisarCambioCuentaAlAsociado({ correo: user.email, nombre: perfil?.nombre_completo ?? "" }));
 
   revalidatePath("/cuenta/perfil");
   return {

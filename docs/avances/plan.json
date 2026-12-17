@@ -1,6 +1,6 @@
 {
   "parametros": {
-    "actualizado": "2026-12-15",
+    "actualizado": "2026-12-17",
     "bloques_por_semana": 10,
     "nota_bloque": "1 bloque = 1 punto de peso ≈ media jornada de trabajo. Se puede cambiar en la hoja Resumen."
   },
@@ -2280,6 +2280,43 @@
       "origen": "Agregado",
       "agente": "Sebas",
       "nota": "15-dic: sin el token el cuadro de visitas no carga."
+    },
+    {
+      "id": "6.64",
+      "fase": 6,
+      "actividad": "Auditoría de seguridad completa (security maxxing) y corrección del cambio de cuenta bancaria del asociado (aviso al correo de ingreso y límite de 3 cambios por día)",
+      "peso": 2,
+      "depende": [],
+      "estado": "Hecho",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "17-dic: sin fallas críticas ni altas."
+    },
+    {
+      "id": "6.65",
+      "fase": 6,
+      "actividad": "Actualizar vitest (dependencia de desarrollo con avisos críticos; solo afecta la máquina de desarrollo)",
+      "peso": 1,
+      "depende": [
+        "6.64"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "sesión principal",
+      "nota": "17-dic: hallazgo de la auditoría de seguridad."
+    },
+    {
+      "id": "6.66",
+      "fase": 6,
+      "actividad": "Revisar que el token de Vercel Analytics tenga fecha de vencimiento y alcance solo al equipo green-alliance-coop",
+      "peso": 1,
+      "depende": [
+        "6.63"
+      ],
+      "estado": "Pendiente",
+      "origen": "Agregado",
+      "agente": "Sebas",
+      "nota": "17-dic: hallazgo de la auditoría de seguridad; se hace al crear el token (6.63)."
     }
   ],
   "pendientes": [
@@ -4317,6 +4354,39 @@
       "estado": "Pendiente",
       "gantt": "6.63",
       "nota": "15-dic"
+    },
+    {
+      "id": "P-186",
+      "categoria": "Seguridad",
+      "area": "Cuenta bancaria",
+      "tarea": "Auditoría de seguridad completa y corrección del cambio de cuenta bancaria (aviso por correo y límite de 3 cambios por día)",
+      "responsable": "sesión principal",
+      "prioridad": "Media",
+      "estado": "Hecho",
+      "gantt": "6.64",
+      "nota": "17-dic: sin fallas críticas ni altas."
+    },
+    {
+      "id": "P-187",
+      "categoria": "Seguridad",
+      "area": "Dependencias",
+      "tarea": "Actualizar vitest (avisos críticos, solo entorno de desarrollo)",
+      "responsable": "sesión principal",
+      "prioridad": "Baja",
+      "estado": "Pendiente",
+      "gantt": "6.65",
+      "nota": "17-dic."
+    },
+    {
+      "id": "P-188",
+      "categoria": "Configuración",
+      "area": "Vercel",
+      "tarea": "Poner fecha de vencimiento al token de Vercel Analytics y limitarlo al equipo green-alliance-coop",
+      "responsable": "Sebas",
+      "prioridad": "Media",
+      "estado": "Pendiente",
+      "gantt": "6.66",
+      "nota": "17-dic."
     }
   ],
   "bitacora": [
@@ -5418,6 +5488,13 @@
       "tareas": "4.43, 6.63 (P-184, P-185)",
       "cambio": "Visitas de Vercel Web Analytics en el Resumen del admin (PR abierto)",
       "detalle": "Cuadro «Visitas a la página» en /admin (visitantes, páginas vistas, por día, páginas top, origen, dispositivo y país; 7 o 30 días). Lee la API oficial de Web Analytics desde el servidor con VERCEL_ANALYTICS_TOKEN, sin /admin, /cuenta ni /asesor, caché de 15 min y Suspense. Sebas debe prender Analytics en Vercel, crear el token, guardarlo como VERCEL_ANALYTICS_TOKEN y fusionar el PR. Sin SQL."
+    },
+    {
+      "fecha": "2026-12-17",
+      "agente": "sesión principal",
+      "tareas": "6.64, 6.65, 6.66 (P-186, P-187, P-188)",
+      "cambio": "Auditoría de seguridad completa y arreglo del cambio de cuenta bancaria",
+      "detalle": "Auditoría con security maxxing sin fallas críticas ni altas. El cambio de cuenta bancaria del asociado ahora avisa al correo de ingreso y se limita a 3 cambios por día. Trabajo nuevo: actualizar vitest (dependencia de desarrollo con avisos críticos) y que Sebas revise que el token de Vercel Analytics venza y alcance solo al equipo green-alliance-coop."
     }
   ]
 }
