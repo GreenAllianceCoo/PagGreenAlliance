@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { RelieveCarne } from "./RelieveCarne";
+import styles from "./Carne.module.css";
 import { enmascararCedula } from "@/lib/mascara";
 
 export type CarneVirtualProps = {
@@ -16,6 +18,8 @@ export type CarneVirtualProps = {
   hrefConvenios?: string;
   /** URL firmada y corta de la foto del asociado (la arma el servidor). Sin ella no se dibuja foto. */
   fotoUrl?: string | null;
+  /** El carné se asienta al abrir la vista del QR y queda quieto para la lectura. */
+  verificacion?: boolean;
 };
 
 /**
@@ -34,34 +38,23 @@ export function CarneVirtual({
   hrefQr = "/cuenta/carne",
   hrefConvenios = "#convenios",
   fotoUrl = null,
+  verificacion = false,
 }: CarneVirtualProps) {
-  return (
-    <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-6">
+  const tarjeta = (
     <section
       aria-label="Carné de asociado"
-      className="relative flex w-full max-w-[700px] flex-col gap-4 overflow-hidden rounded-28 bg-ga-verde-oscuro p-5.5 text-white lg:p-9"
+      className={`${styles.superficie} flex flex-col gap-4 rounded-28 p-5.5 lg:p-9`}
     >
-      {/* Manchas decorativas */}
-      <span
-        aria-hidden="true"
-        className="absolute -right-[50px] -top-14 h-[190px] w-[190px] bg-ga-verde"
-        style={{ borderRadius: "58% 42% 55% 45% / 48% 58% 42% 52%" }}
-      />
-      <span
-        aria-hidden="true"
-        className="absolute -bottom-[60px] -left-10 h-[150px] w-[150px] bg-ga-verde-mancha"
-        style={{ borderRadius: "44% 56% 62% 38% / 52% 40% 60% 48%" }}
-      />
-      <div className="relative flex items-start justify-between gap-3">
+      <div className="relative flex flex-wrap items-center justify-between gap-3">
         <Image
           src="/logos/blanco/green-alliance-wordmark-blanco.svg"
           alt="Cooperativa Green Alliance"
           width={4118}
           height={669}
-          className="h-[34px] w-auto max-w-[60%]"
+          className="h-auto w-[48%] max-w-[210px]"
         />
         {activo !== undefined ? (
-          <span className="shrink-0 whitespace-nowrap rounded-full bg-ga-menta px-2.5 py-1 text-13 font-semibold text-ga-navy-chip-oscuro">
+          <span className="whitespace-nowrap rounded-full bg-ga-menta px-2.5 py-1 text-13 font-semibold text-ga-navy-chip-oscuro">
             {activo ? "Asociado activo" : "Asociado inactivo"}
           </span>
         ) : null}
@@ -105,26 +98,37 @@ export function CarneVirtual({
       </dl>
       <span className="relative text-14 text-ga-menta-suave">Muéstralo en cada empresa en convenio.</span>
     </section>
-    <aside className="flex flex-col gap-3 lg:rounded-28 lg:bg-ga-superficie lg:p-[26px]">
-      <h2 className="m-0 hidden font-display text-20 font-semibold text-ga-navy lg:block">Para usarlo en un convenio</h2>
-      <p className="m-0 hidden text-15 leading-150 text-ga-texto-2 lg:block">
-        Abre esta pantalla y muéstrasela a la empresa en convenio junto con tu documento. El carné no es un documento de identidad.
-      </p>
-      <Link
-        href={hrefConvenios}
-        className="flex h-12 items-center justify-center rounded-full border-1.5 border-ga-navy text-15 font-semibold text-ga-navy no-underline transition-colors duration-250 hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
-      >
-        Ver empresas en convenio
-      </Link>
-      {hrefQr ? (
+  );
+
+  return (
+    <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-6">
+      {verificacion ? (
+        <div className={styles.verificacion}>{tarjeta}</div>
+      ) : (
+        <div data-revelar className={`${styles.entrada} w-full max-w-[700px]`}>
+          <RelieveCarne>{tarjeta}</RelieveCarne>
+        </div>
+      )}
+      <aside className="flex flex-col gap-3 lg:rounded-28 lg:bg-ga-superficie lg:p-[26px]">
+        <h2 className="m-0 hidden font-display text-20 font-semibold text-ga-navy lg:block">Para usarlo en un convenio</h2>
+        <p className="m-0 hidden text-15 leading-150 text-ga-texto-2 lg:block">
+          Abre esta pantalla y muéstrasela a la empresa en convenio junto con tu documento. El carné no es un documento de identidad.
+        </p>
         <Link
-          href={hrefQr}
-          className="flex h-12 items-center justify-center rounded-full bg-ga-verde text-15 font-semibold text-white no-underline transition-colors duration-250 hover:bg-ga-verde-oscuro hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
+          href={hrefConvenios}
+          className="flex h-12 items-center justify-center rounded-full border-1.5 border-ga-navy text-15 font-semibold text-ga-navy no-underline transition-colors duration-250 hover:bg-ga-fondo-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
         >
-          Ver carné con QR
+          Ver empresas en convenio
         </Link>
-      ) : null}
-    </aside>
+        {hrefQr ? (
+          <Link
+            href={hrefQr}
+            className="flex h-12 items-center justify-center rounded-full bg-ga-verde text-15 font-semibold text-white no-underline transition duration-250 motion-safe:active:scale-[.98] hover:bg-ga-verde-oscuro hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ga-verde"
+          >
+            Ver carné con QR
+          </Link>
+        ) : null}
+      </aside>
     </div>
   );
 }

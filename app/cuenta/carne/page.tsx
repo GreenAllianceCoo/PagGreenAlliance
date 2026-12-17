@@ -66,6 +66,7 @@ export default async function CarneQrPage() {
         grado={perfil?.gradoNombre ?? "Sin asignar"}
         institucion={perfil?.institucion ?? undefined}
         activo={perfil ? perfil.activo : undefined}
+        verificacion
         hrefQr={null}
         hrefConvenios="/cuenta#convenios"
         fotoUrl={foto?.url ?? null}
